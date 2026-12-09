@@ -3,6 +3,7 @@ import { readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const BASE = process.env.MERIDIAN_BASE ?? '/';
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const referenceArt = JSON.parse(await readFile(new URL('./reference-art.json', import.meta.url), 'utf8'));
 const files = [];
@@ -41,9 +42,9 @@ await writeFile(
   join(dist, 'sw.js'),
   `
 const CACHE = ${JSON.stringify(cache)};
-const FILES = ${JSON.stringify(files.map((f) => (f === 'index.html' ? '/' : '/' + f)))};
+const FILES = ${JSON.stringify(files.map((f) => (f === 'index.html' ? BASE : BASE + f)))};
 const MUSIC_CACHE = ${JSON.stringify(musicCache)};
-const MUSIC = new Set(${JSON.stringify(music.map((f) => '/' + f))});
+const MUSIC = new Set(${JSON.stringify(music.map((f) => BASE + f))});
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url, {cache:'reload'})))));
 });
@@ -92,11 +93,11 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/rooms/')) return;
+  if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith(${JSON.stringify(BASE + 'rooms/')})) return;
   event.respondWith((async () => {
     if (!MUSIC.has(url.pathname)) {
       const cache = await caches.open(CACHE);
-      const cached = await cache.match(request.mode === 'navigate' ? '/' : request, {ignoreVary:true});
+      const cached = await cache.match(request.mode === 'navigate' ? ${JSON.stringify(BASE)} : request, {ignoreVary:true});
       if (cached) {
         return cached.redirected
           ? new Response(cached.body, { status: cached.status, statusText: cached.statusText, headers: cached.headers })

@@ -9,10 +9,13 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "audit:visual": "playwright test",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "build:pages": "tsc --noEmit && vite build --base=/project-meridian/ && node scripts/notices.mjs && MERIDIAN_BASE=/project-meridian/ node scripts/pages-base.mjs && MERIDIAN_BASE=/project-meridian/ node scripts/offline.mjs"
   },
   "dependencies": {
     "@fontsource-variable/cinzel": "^5.3.0",
+    "@fontsource-variable/noto-sans-kr": "^5.3.2",
+    "@fontsource-variable/noto-serif-kr": "^5.3.2",
     "@fontsource-variable/source-sans-3": "^5.3.1",
     "@meridian/content": "workspace:*",
     "@meridian/sim-core": "workspace:*",

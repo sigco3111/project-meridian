@@ -9,13 +9,13 @@ export function foundingSettler(state: GameState) {
 
 export function describeRefit(current: UnitDef, target: UnitDef, army: boolean) {
   const multiplier = army ? 3 : 1;
-  return 'Attack ' + current.attack * multiplier + ' → ' + target.attack * multiplier +
-    ' · Defense ' + current.defense * multiplier + ' → ' + target.defense * multiplier +
-    (current.move !== target.move ? ' · Movement ' + current.move + ' → ' + target.move : '') +
-    (current.sightBonus !== target.sightBonus ? ' · Extra sight ' + (current.sightBonus ?? 0) + ' → ' + (target.sightBonus ?? 0) : '') +
+  return '공격: ' + current.attack * multiplier + ' → ' + target.attack * multiplier +
+    ' · 방어 ' + current.defense * multiplier + ' → ' + target.defense * multiplier +
+    (current.move !== target.move ? ' · 이동 ' + current.move + ' → ' + target.move : '') +
+    (current.sightBonus !== target.sightBonus ? ' · 추가 시야 ' + (current.sightBonus ?? 0) + ' → ' + (target.sightBonus ?? 0) : '') +
     ((current.cargoCapacity ?? 0) !== (target.cargoCapacity ?? 0)
-      ? ' · Cargo ' + (current.cargoCapacity ?? 0) + ' → ' + (target.cargoCapacity ?? 0) + (target.cargoCapacity ? '' : ', cannot carry troops') : '') +
-    (current.rangedShot && !target.rangedShot ? ' · Loses bow shot' : '');
+      ? ' · 적재 ' + (current.cargoCapacity ?? 0) + ' → ' + (target.cargoCapacity ?? 0) + (target.cargoCapacity ? '' : ', 병력 수송 불가') : '') +
+    (current.rangedShot && !target.rangedShot ? ' · 활 사격 불가' : '');
 }
 
 export function oceanResearch(civ: Civilization) {
@@ -23,17 +23,17 @@ export function oceanResearch(civ: Civilization) {
   if (!required || civ.unlockedTechs.includes(required)) return;
   const tech = TECHS_BY_ID[required]!;
   const missing = tech.prerequisites.filter(id => !civ.unlockedTechs.includes(id));
-  return 'Research ' + [...missing.map(id => TECHS_BY_ID[id]!.name),tech.name].join(', then ') + ' for deep ocean travel';
+  return '연구: ' + [...missing.map(id => TECHS_BY_ID[id]!.name),tech.name].join(', 그다음 ') + ' (깊은 대양 항해용)';
 }
 
 export function unitStatus(unit: Unit) {
-  if (unit.transportId) return 'Embarked';
-  if (unit.resting) return 'Resting';
+  if (unit.transportId) return '승선 중';
+  if (unit.resting) return '휴식 중';
   if (unit.autoExplore) return 'Auto-exploring';
-  if (unit.march) return 'Marching';
-  if (unit.fortified) return 'Fortified';
-  if (unit.skippedMoves) return 'Skipped this turn';
-  return unit.movesLeft > 0 ? 'Ready' : 'Out of moves';
+  if (unit.march) return '행군 중';
+  if (unit.fortified) return '방어 태세';
+  if (unit.skippedMoves) return '이번 턴 건너뜀';
+  return unit.movesLeft > 0 ? 'Ready' : '이동력 소진';
 }
 
 export function awaitsOrders(unit: Unit | undefined) {

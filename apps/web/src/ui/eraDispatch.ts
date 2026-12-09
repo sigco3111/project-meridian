@@ -17,33 +17,33 @@ export function showEraDispatch(
   const era = eras[human.era - 1]!, key = era.toLowerCase() as keyof typeof nation.eraBonuses;
   const title = document.getElementById('era-title')!, finish = dialog.querySelector<HTMLButtonElement>('#era-continue')!;
   const receipt = document.getElementById('era-result')!;
-  title.textContent = arrival ? 'The ' + era + ' Era' : 'Review your forces';
-  document.getElementById('era-date')!.textContent = nation.name + ' · ' + campaignDate(state) + ' · Turn ' + state.turn;
+  title.textContent = arrival ? '' + era + ' 시대' : '병력 검토';
+  document.getElementById('era-date')!.textContent = nation.name + ' · ' + campaignDate(state) + ' · 턴 ' + state.turn;
   dialog.querySelector<HTMLImageElement>('#era-seal')!.src = '/assets/ui/eras/frames/era_' + key + '.png';
   document.getElementById('era-arrival')!.hidden = !arrival;
   if (arrival) {
     dialog.querySelector<HTMLImageElement>('#era-painting')!.src = '/assets/ui/eras/' + key + '-panorama.webp';
     document.getElementById('era-bonus')!.textContent = TECHS_BY_ID[human.pendingEraTech!]!.name +
-      ' brings ' + nation.name + ' into the ' + era + ' Era. ' + eraBonus(nation, era) + '.';
+      '이(가) 이끕니다: ' + nation.name + ' — 진입: ' + era + ' 시대. ' + eraBonus(nation, era) + '.';
   }
   receipt.textContent = '';
-  finish.textContent = arrival ? 'Continue' : 'Return to map';
+  finish.textContent = arrival ? 'Continue' : '지도로 돌아가기';
   finish.onclick = () => dialog.close();
   let pending = false;
   dialog.oncancel = event => { if (pending) event.preventDefault(); };
   function render() {
     const live = getState(), civ = live.civs[live.activeCivIndex]!;
     const roster = unitUpgradeRoster(live, civ.id);
-    document.getElementById('era-gold')!.textContent = civ.gold.toLocaleString('en-US') + ' gold';
+    document.getElementById('era-gold')!.textContent = civ.gold.toLocaleString('en-US') + ' 금';
     const help = document.getElementById('era-instructions')!;
-    help.textContent = 'Upgrade on home territory. Units keep their health and experience and spend their remaining movement.';
+    help.textContent = '본국 영토에서 업그레이드하세요. 유닛은 체력과 경험을 유지하고 남은 이동력을 소모합니다.';
     if (!roster.length) {
       const next = Object.values(live.units).filter(u => u.ownerCivId === civ.id)
         .map(u => UNITS_BY_ID[u.typeId]!).filter(u => u.upgradesTo)
         .map(from => ({from, to: UNITS_BY_ID[from.upgradesTo!]!}))
         .sort((a,b) => a.to.era - b.to.era || a.to.cost - b.to.cost)[0];
-      help.textContent = next?.to.unlockTech ? 'Research ' + TECHS_BY_ID[next.to.unlockTech]!.name + ' to upgrade ' +
-        next.from.name + ' to ' + next.to.name + '.' : 'Your current forces have no further unit upgrades.';
+      help.textContent = next?.to.unlockTech ? '연구: ' + TECHS_BY_ID[next.to.unlockTech]!.name + ' — 업그레이드 대상: ' +
+        next.from.name + ' → ' + next.to.name + '.' : '현재 병력에는 더 이상의 업그레이드가 없습니다.';
     }
     const cities = Object.values(live.cities);
     document.getElementById('era-units')!.replaceChildren(...roster.map(({unit,target,costGold,reason}) => {
@@ -51,33 +51,33 @@ export function showEraDispatch(
       portrait.src = unitPortrait(target.id, unit.isArmy); portrait.alt = '';
       const name = document.createElement('strong'), detail = document.createElement('small');
       const current = UNITS_BY_ID[unit.typeId]!, strength = document.createElement('span');
-      name.textContent = current.name + (unit.isArmy ? ' army' : '') + ' → ' + target.name;
+      name.textContent = current.name + (unit.isArmy ? ' 군단' : '') + ' → ' + target.name;
       strength.textContent = describeRefit(current,target,unit.isArmy);
       const city = cities.find(c => c.pos.x === unit.pos.x && c.pos.y === unit.pos.y);
-      detail.textContent = (city?.name ?? 'Tile (' + unit.pos.x + ', ' + unit.pos.y + ')') + ' · ' +
-        (unit.veteranTier ? 'Veteran ' + unit.veteranTier + ' · ' : '') + unit.hp + '/' + unit.maxHp + ' HP' + (reason ? ' · ' + reason : '');
+      detail.textContent = (city?.name ?? '타일 (' + unit.pos.x + ', ' + unit.pos.y + ')') + ' · ' +
+        (unit.veteranTier ? '베테랑 ' + unit.veteranTier + ' · ' : '') + unit.hp + '/' + unit.maxHp + ' 체력' + (reason ? ' · ' + reason : '');
       copy.append(name,strength,detail);
       const buy = document.createElement('button');
-      buy.className = 'hud-btn'; buy.disabled = !!reason; buy.textContent = 'Upgrade · ' + costGold + ' gold';
-      buy.setAttribute('aria-label', name.textContent + ', ' + detail.textContent + ', upgrade for ' + costGold + ' gold');
+      buy.className = 'hud-btn'; buy.disabled = !!reason; buy.textContent = '업그레이드 · ' + costGold + ' 금';
+      buy.setAttribute('aria-label', name.textContent + ', ' + detail.textContent + ', 업그레이드 비용 ' + costGold + ' 금');
       buy.onclick = async () => {
         if (pending) return;
         const {events, recordError} = upgrade(unit.id,target.id);
         if (recordError !== undefined) {
-          receipt.textContent = 'Order not recorded. Your unit was not upgraded. ' + recordError;
+          receipt.textContent = '명령이 기록되지 않았습니다. 유닛이 업그레이드되지 않았습니다. ' + recordError;
         } else if (!events.some(e => e.type === 'UNIT_UPGRADED' && e.unitId === unit.id)) {
-          receipt.textContent = 'Upgrade unavailable. Review the current requirements.';
+          receipt.textContent = '업그레이드 불가. 현재 요구 조건을 검토하세요.';
         } else {
-          const success = target.name + ' refitted for ' + costGold + ' gold.';
+          const success = target.name + ' 개장, 비용 ' + costGold + ' 금.';
           if (save) {
             pending = true;
             for (const button of dialog.querySelectorAll('button')) button.disabled = true;
-            receipt.textContent = 'Saving refit…';
+            receipt.textContent = '개장 저장 중…';
             try {
               await save();
               receipt.textContent = success;
             } catch {
-              receipt.textContent = 'The refit was applied but could not be saved. Use Save to try again.';
+              receipt.textContent = '개장은 적용되었으나 저장하지 못했습니다. 저장을 눌러 다시 시도하세요.';
             } finally {
               pending = false;
               finish.disabled = false;

@@ -18,8 +18,8 @@ export function openScenarioAtlas(options: {start:(id:Scenario['id']) => void; i
   const index = byId('atlas-index');
   const close = () => dialog.close();
   byId('atlas-close').onclick = close;
-  byId('atlas-title').textContent = state ? 'Scenario orders' : 'Scenario atlas';
-  byId('atlas-count').textContent = state ? '' : SCENARIOS.length + ' campaigns';
+  byId('atlas-title').textContent = state ? '시나리오 명령' : '시나리오 도감';
+  byId('atlas-count').textContent = state ? '' : SCENARIOS.length + ' 캠페인';
   index.hidden = !!state;
   index.replaceChildren();
   function show(s:Scenario) {
@@ -35,18 +35,18 @@ export function openScenarioAtlas(options: {start:(id:Scenario['id']) => void; i
       const row = document.createElement('li'), mark = document.createElement('img');
       const reading = progress[i];
       mark.src = '/assets/ui/folio/' + (reading?.done ? 'checked' : 'socket') + '.webp';
-      mark.alt = reading ? reading.done ? 'Met' : 'Outstanding' : '';
+      mark.alt = reading ? reading.done ? '달성' : '미달성' : '';
       const label = document.createElement('span');
       label.textContent = goal.label + (reading && goal.target > 1 ? ' (' + reading.value + '/' + goal.target + ')' : '');
       row.append(mark,label);
       return row;
     }));
     const best = bestTurn(s.id);
-    byId('atlas-record').textContent = 'Distinction by turn ' + s.distinctionTurn + (best ? ' · Best ' + best : ' · No turn limit');
+    byId('atlas-record').textContent = '특별 기한 턴 ' + s.distinctionTurn + (best ? ' · 최고 ' + best : ' · 턴 제한 없음');
     const sheet = dialog.querySelector<HTMLElement>('.atlas-brief')!;
     sheet.scrollTop = 0;
     const play = byId('atlas-play');
-    play.textContent = state ? 'Return to map' : 'Play as ' + civ.name;
+    play.textContent = state ? '지도로 돌아가기' : '플레이: ' + civ.name;
     play.onclick = () => { close(); if ('start' in options) options.start(s.id); };
   }
   if (!state) for (const s of SCENARIOS) {
@@ -55,7 +55,7 @@ export function openScenarioAtlas(options: {start:(id:Scenario['id']) => void; i
     const name = document.createElement('strong'), theme = document.createElement('small');
     const best = bestTurn(s.id);
     name.textContent = s.name;
-    theme.textContent = s.theme + (best ? best <= s.distinctionTurn ? ' · Distinction' : ' · Completed' : '');
+    theme.textContent = s.theme + (best ? best <= s.distinctionTurn ? ' · 특별 표창' : ' · 완료' : '');
     tab.append(name,theme); tab.onclick = () => show(s); index.append(tab);
   }
   const id = state?.scenarioId ?? ('initial' in options ? options.initial : undefined);

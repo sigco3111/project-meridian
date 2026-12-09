@@ -579,6 +579,8 @@ export class IsoMapView {
     await Promise.all([
       document.fonts.load('bold 12px "Cinzel Variable"'),
       document.fonts.load('bold 10px "Source Sans 3 Variable"'),
+      document.fonts.load('bold 12px "Noto Sans KR Variable"', '가나다라마바사아자차카타파하 승리 도시 유닛 점령'),
+      document.fonts.load('bold 12px "Noto Serif KR Variable"', '가나다라마바사아자차카타파하'),
     ]);
     await document.fonts.ready;
     const view = new IsoMapView(
@@ -698,8 +700,8 @@ export class IsoMapView {
         }
         if (ev.type === 'RANGED_ATTACK_RESOLVED') {
           const hitText = ev.damage
-            ? `−${ev.damage} HP${ev.defenderHpAfter ? ` (${ev.defenderHpAfter} left)` : ' · Defeated'}`
-            : 'Miss';
+            ? `−${ev.damage} HP${ev.defenderHpAfter ? ` (${ev.defenderHpAfter} left)` : ' · 격파됨'}`
+            : '빗나감';
           const good = ev.damage > 0 ? attacker?.ownerCivId === this.humanId : attacker?.ownerCivId !== this.humanId;
           this.spawnCombatFx(ev.target, good, hitText);
         } else {
@@ -721,10 +723,10 @@ export class IsoMapView {
                 : `Defeated${hpNote}`
               : defenderIsHuman
                 ? ev.attackerWon
-                  ? `Lost unit${hpNote}`
+                  ? `유닛 손실${hpNote}`
                   : `Defended${hpNote}`
                 : ev.attackerWon
-                  ? `Attacker won${hpNote}`
+                  ? `공격자 승리${hpNote}`
                   : `Repelled${hpNote}`;
           this.spawnCombatFx(ev.target, good, text);
         }
@@ -851,12 +853,12 @@ export class IsoMapView {
     const civ = this.state.civs.find(c => c.isHuman)!;
     const cityChance = campSettlementChance(civ);
     const options = [];
-    if (cityChance) options.push(Math.round(cityChance * 100) + '% chance of a city (3+ tiles from every city)');
+    if (cityChance) options.push(Math.round(cityChance * 100) + '% 새 도시 확률 (모든 도시에서 3타일 이상)');
     if (getAvailableTechs(this.state, civ.id).length)
-      options.push(Math.round(BALANCE.barbarians.campResearchChance * 100) + '% chance of science');
+      options.push(Math.round(BALANCE.barbarians.campResearchChance * 100) + '% 과학 확률');
     const bounty = DISCOVERIES.camp.find(reward => reward.kind === 'gold')!.amount;
-    return 'On occupation, collect ' + bounty + ' gold.' +
-      (options.length ? ' You also have a ' + options.join(' or a ') + '.' : '');
+    return '점령 시 획득: ' + bounty + ' 금.' +
+      (options.length ? ' 추가 확률: ' + options.join(' 또는 ') + '.' : '');
   }
 
   private combatReadout(unitId: string, target: GridCoord, inRange: boolean): CombatReadout | null {
@@ -871,11 +873,11 @@ export class IsoMapView {
       const attacker = this.state.units[unitId]!;
       const bow = UNITS_BY_ID[attacker.typeId]?.rangedShot;
       context = owner && owner.treaty !== 'war' ? owner.name + ' · ' + owner.stance
-        : this.moveMode === 'group' ? 'Groups move together. Units attack individually.' :
+        : this.moveMode === 'group' ? '그룹은 함께 이동합니다. 공격은 유닛별로 합니다.' :
           bow && odds.shot && chebyshevDistance(attacker.pos, target, this.state.map.width) > bow.range
-            ? 'Outside bow range' : 'Attack unavailable this turn';
+            ? '활 사거리 밖' : '이번 턴 공격 불가';
     }
-    if (surprise && this.moveMode === 'attack') context = 'Attacking starts a war with ' + owner?.name + '.';
+    if (surprise && this.moveMode === 'attack') context = '공격하면 전쟁이 시작됩니다: ' + owner?.name + '.';
     if (!defender && !odds.shot && UNITS_BY_ID[this.state.units[unitId]!.typeId]?.domain === 'land' &&
         this.state.map.tiles[getTileIndex(target.x, target.y, this.state.map.width)]?.hasBarbarianCamp)
       context += ' · ' + this.campRewardHint();
@@ -902,7 +904,7 @@ export class IsoMapView {
       });
     }
 
-    const labelText = label ?? (attackerWon ? 'Victory!' : 'Defeated');
+    const labelText = label ?? (attackerWon ? '승리!' : '격파됨');
     const dmgLabel = new Text({
       resolution: this.textResolution,
       text: labelText,
@@ -1188,7 +1190,7 @@ export class IsoMapView {
   private bindInput(): void {
     const canvas = this.app.canvas;
     canvas.tabIndex = 0;
-    canvas.setAttribute('aria-label', 'World map');
+    canvas.setAttribute('aria-label', '세계 지도');
     canvas.setAttribute('aria-describedby', 'map-keys');
     const pointers = new Map<number, ScreenPoint>();
     let tapStart: ScreenPoint | null = null;
@@ -1346,7 +1348,7 @@ export class IsoMapView {
           (this.app.screen.height / 2 - this.world.y) / this.zoom,
         );
         document.getElementById('map-position')!.textContent =
-          'Tile ' +
+          '타일 ' +
           wrapX(tile.x, this.state.map.width) +
           ', ' +
           tile.y +
@@ -1660,57 +1662,57 @@ export class IsoMapView {
     const surprise = selectedUnit && (!this.moveMode || this.moveMode === 'attack') && surpriseWarTarget(this.state, selectedUnit, picked);
     if (surprise) {
       this.app.canvas.dataset.hover = 'attack';
-      details.push('Attack to review a declaration of war');
+      details.push('공격하여 선전포고 검토');
     }
-    if (target) details.push(target.troop ? 'Select garrison' :
-      (this.reachable.has(picked.x + ',' + picked.y) ? 'Move to ' : 'Open ') + target.city.name);
+    if (target) details.push(target.troop ? '주둔군 선택' :
+      (this.reachable.has(picked.x + ',' + picked.y) ? '이동: ' : '열기: ') + target.city.name);
     for (const home of Object.values(this.state.cities)) {
       if (!visible && home.ownerCivId !== human.id) continue;
       for (const route of home.tradeRoutes ?? []) {
         if (caravanTile(route) !== getTileIndex(tile.x, tile.y, this.state.map.width)) continue;
-        const service = caravanService(this.state,home.ownerCivId,route.path).train ? 'rail freight' : 'caravan';
+        const service = caravanService(this.state,home.ownerCivId,route.path).train ? '철도 화물' : 'caravan';
         details.push(home.ownerCivId === human.id
-          ? home.name + ' ' + service + ' · ' + (route.step < route.path.length - 1 ? 'to ' + this.state.cities[route.destinationId]!.name : 'returning home')
-          : 'Foreign ' + service);
+          ? home.name + ' ' + service + ' · ' + (route.step < route.path.length - 1 ? '→ ' + this.state.cities[route.destinationId]!.name : '귀환 중')
+          : '외국 ' + service);
       }
     }
     if (tile.terrain === 'ocean') {
       const domain = selectedUnit && UNITS_BY_ID[selectedUnit.typeId]?.domain;
       const research = oceanResearch(human);
       if (domain !== 'air' && research) details.push(research);
-      else if (domain === 'naval') details.push('Deep ocean · use Move to sail');
-      else if (selectedUnit?.transportId) details.push('Select the transport to sail');
-      else if (domain !== 'air') details.push('Board a transport ship to cross deep ocean');
+      else if (domain === 'naval') details.push('깊은 대양 · 이동으로 항해');
+      else if (selectedUnit?.transportId) details.push('항해할 수송선 선택');
+      else if (domain !== 'air') details.push('깊은 대양을 건너려면 수송선에 승선');
     } else if (selectedUnit && !selectedUnit.transportId && UNITS_BY_ID[selectedUnit.typeId]?.domain === 'land' && terrainDef?.domain === 'naval') {
-      if (terrainDef.embarkTech && human.unlockedTechs.includes(terrainDef.embarkTech)) details.push('Coastal passage · use Move to sail');
-      else details.push('Board a transport, or research Navigation for coastal passage');
+      if (terrainDef.embarkTech && human.unlockedTechs.includes(terrainDef.embarkTech)) details.push('연안 항해 · 이동으로 항해');
+      else details.push('수송선에 승선하거나, 연안 항해를 위해 항해술 연구');
     }
     if (tile.terrain === 'mountain') {
       const type = selectedUnit && UNITS_BY_ID[selectedUnit.typeId];
-      if (type?.domain === 'air') details.push('Aircraft can fly over');
+      if (type?.domain === 'air') details.push('항공기는 상공 비행 가능');
       else if (this.moveMode === 'group' && selectedUnit &&
         getMoveGroup(this.state, selectedUnit).some(u => !UNITS_BY_ID[u.typeId]!.crossesMountains))
-        details.push('This group needs a route around the peak');
-      else details.push(type?.crossesMountains ? 'Climbing ends movement for the turn' : 'Riflemen and Infantry can climb');
+        details.push('이 그룹은 봉우리를 우회하는 경로가 필요');
+      else details.push(type?.crossesMountains ? '등반 시 그 턴 이동 종료' : '소총병과 보병은 등반 가능');
     }
     const defense = visible ? siteDefense(this.state, tile) : null;
-    if (tile.hasBarbarianCamp) details.push('Barbarian camp · ' + this.campRewardHint());
-    if (defense) details.push(defense.name + ' · Base defense ' + defense.base.strength + ' · ' + defense.hp + '/' + defense.base.hp + ' HP');
-    if (tile.hasRuins) details.push('Ancient ruins · Move a unit here to investigate');
-    if (tile.hasVillage) details.push('Village · Move a unit here to receive a gift');
+    if (tile.hasBarbarianCamp) details.push('야만인 야영지 · ' + this.campRewardHint());
+    if (defense) details.push(defense.name + ' · 기본 방어 ' + defense.base.strength + ' · ' + defense.hp + '/' + defense.base.hp + ' 체력');
+    if (tile.hasRuins) details.push('고대 유적 · 유닛을 보내 조사');
+    if (tile.hasVillage) details.push('마을 · 유닛을 보내 선물 받기');
     if (tile.improvement) {
       const improvement = IMPROVEMENTS_BY_ID[tile.improvement]!;
       const yieldName = {food:'food', prod:'production', trade:'trade'}[improvement.yield];
-      details.push(improvement.name + ' · +' + improvement.bonus + ' ' + yieldName + ' when worked');
+      details.push(improvement.name + ' · +' + improvement.bonus + ' ' + yieldName + ' (작업 시)');
     }
     const resource = this.revealedResource(tile);
     if (resource) details.push(resourceSummary(this.state, human.id, resource.id) +
-      (tile.connectedResource ? ' · this deposit supplies ' + depositCopies(tile) : resource.category !== 'bonus' && tile.ownerCivId === human.id ? ' · not connected yet' : ''));
-    if (tile.hasRiver) details.push('River · +1 trade with a road after Engineering');
-    if (tile.hasRoad) details.push(tile.terrain === 'mountain' ? 'Supply route' : tile.hasRailroad ? 'Railroad / 1/6 move along track' : 'Road / 1/2 move');
+      (tile.connectedResource ? ' · 이 매장지 공급: ' + depositCopies(tile) : resource.category !== 'bonus' && tile.ownerCivId === human.id ? ' · 아직 미연결' : ''));
+    if (tile.hasRiver) details.push('강 · 공학 이후 도로와 함께 교역 +1');
+    if (tile.hasRoad) details.push(tile.terrain === 'mountain' ? '보급로' : tile.hasRailroad ? '철도 / 선로 따라 이동력 1/6' : '도로 / 이동력 1/2');
     if (tile.ownerCivId) {
       const owner = this.state.civs.find(c => c.id === tile.ownerCivId);
-      details.push((CIVS_BY_ID[owner?.templateId ?? '']?.name ?? 'Barbarians') + ' territory');
+      details.push((CIVS_BY_ID[owner?.templateId ?? '']?.name ?? 'Barbarians') + ' 영토');
     }
 
     const forces = new Map<string, number>();
@@ -1720,7 +1722,7 @@ export class IsoMapView {
         if (unit.transportId || unit.pos.x !== picked.x || unit.pos.y !== picked.y) continue;
         if (unit.ownerCivId !== human.id) foreignUnit = true;
         const owner = unitAllegiance(this.state, human.id, unit.ownerCivId);
-        const unitName = UNITS_BY_ID[unit.typeId]!.name + (unit.isArmy ? ' Army' : '');
+        const unitName = UNITS_BY_ID[unit.typeId]!.name + (unit.isArmy ? ' 군단' : '');
         const stance = unit.ownerCivId === human.id ? 'Yours' : owner.stance;
         const label = owner.name + ' · ' + unitName + ' · ' + stance;
         forces.set(label, (forces.get(label) ?? 0) + 1);
@@ -1781,7 +1783,7 @@ export class IsoMapView {
       }
       const mid = point(0.5);
       if (i + 1 < path.length && turns[i] !== turns[i + 1]) {
-        const stop = new Text({text: 'Turn ' + (this.state.turn + turns[i]! - 1), style: this.pathLabel.style, resolution: this.textResolution});
+        const stop = new Text({text: '턴 ' + (this.state.turn + turns[i]! - 1), style: this.pathLabel.style, resolution: this.textResolution});
         stop.anchor.set(.5, 1);
         stop.position.set(b.x, b.y - 4);
         this.pathMarkers.addChild(stop);
@@ -1791,15 +1793,15 @@ export class IsoMapView {
     this.pathGraphic.stroke({ color: 0x3a2818, alpha: 0.65, width: 2 });
     const dest = points[points.length - 1]!;
     const later = turns[turns.length - 1]! - 1;
-    const eta = later === 0 ? 'This turn' : later === 1 ? 'Next turn' : 'In ' + later + ' turns';
-    this.pathLabel.text = boardShip ? 'Board ' + UNITS_BY_ID[boardShip.typeId]!.name :
-      swap ? 'Swap places' :
-      shot ? 'Shoot from here' : attack ? 'Attack this turn' : estimate ? eta + ' (est.)' : eta;
+    const eta = later === 0 ? '이번 턴' : later === 1 ? '다음 턴' : '' + later + '턴 후';
+    this.pathLabel.text = boardShip ? '승선: ' + UNITS_BY_ID[boardShip.typeId]!.name :
+      swap ? '자리 바꾸기' :
+      shot ? '여기서 사격' : attack ? '이번 턴 공격' : estimate ? eta + ' (추정)' : eta;
     if (!boardShip && !swap && !attack && !estimate && UNITS_BY_ID[unit.typeId]!.domain === 'land') {
       const from = path.at(-2) ?? unit.pos, to = path.at(-1)!;
       const terrainAt = (p: GridCoord) => this.state.map.tiles[getTileIndex(p.x,p.y,this.state.map.width)]!.terrain;
-      if (terrainAt(to) === 'coast' && terrainAt(from) !== 'coast') this.pathLabel.text = 'Embark · ' + eta;
-      if (terrainAt(from) === 'coast' && terrainAt(to) !== 'coast') this.pathLabel.text = 'Land · ' + eta;
+      if (terrainAt(to) === 'coast' && terrainAt(from) !== 'coast') this.pathLabel.text = '승선 · ' + eta;
+      if (terrainAt(from) === 'coast' && terrainAt(to) !== 'coast') this.pathLabel.text = '상륙 · ' + eta;
     }
     this.pathLabel.position.set(dest.x, dest.y - 17);
     this.pathLabel.visible = true;
@@ -2417,7 +2419,7 @@ export class IsoMapView {
               const turns = Math.ceil(city.loyalty / loss);
               const warning = new Text({
                 resolution: this.textResolution,
-                text: deadline || 'Loyalty falling · ' + turns + (turns === 1 ? ' turn' : ' turns'),
+                text: deadline || '충성심 하락 · ' + turns + (turns === 1 ? '턴' : '턴 후'),
                 style: {
                   fontSize: 11,
                   fill: 0xffe2a9,
@@ -2435,7 +2437,7 @@ export class IsoMapView {
               resolution: this.textResolution,
               text: String(city.population),
               style: {
-                fontFamily: ['Source Sans 3 Variable', 'Georgia', 'serif'],
+                fontFamily: ['Source Sans 3 Variable', 'Noto Sans KR Variable', 'Georgia', 'serif'],
                 fontSize: 13,
                 fill: 0xfff3d5,
                 fontWeight: 'bold',
@@ -2447,7 +2449,7 @@ export class IsoMapView {
               resolution: this.textResolution,
               text: city.name,
               style: {
-                fontFamily: ['Cinzel Variable', 'Georgia', 'serif'],
+                fontFamily: ['Cinzel Variable', 'Noto Serif KR Variable', 'Georgia', 'serif'],
                 fontSize: 12,
                 fill: 0x241910,
                 fontWeight: 'bold',
@@ -2619,13 +2621,13 @@ export class IsoMapView {
           const garrison = city?.ownerCivId === humanCiv.id && !foreign ? city : undefined;
           const rallied = this.rallyIds.size ? stack.filter(u => this.rallyIds.has(u.id)).length : 0;
           const showName = active || ((rallied || garrison) && stack.length === 1);
-          const identity = [rallied && (stack.length === 1 ? 'Rally' : 'Rally · ' + rallied + '/' + stack.length), garrison && 'Garrison', showName && unitName, labelled.isArmy && 'Army', embarked && 'Coastal passage',
-            stack.length > 1 && `${stack.length} units`].filter(Boolean).join(' · ');
-          const health = active || foreign || labelled.hp < labelled.maxHp ? `HP ${labelled.hp}/${labelled.maxHp}` : '';
+          const identity = [rallied && (stack.length === 1 ? '집결' : '집결 · ' + rallied + '/' + stack.length), garrison && '주둔', showName && unitName, labelled.isArmy && '군단', embarked && '연안 항해',
+            stack.length > 1 && `${stack.length} 유닛`].filter(Boolean).join(' · ');
+          const health = active || foreign || labelled.hp < labelled.maxHp ? `체력 ${labelled.hp}/${labelled.maxHp}` : '';
           const status = labelled.ownerCivId === humanCiv.id ? unitStatus(labelled) : '';
-          const statusText = active || status !== 'Ready' ? status : '';
+          const statusText = active || status !== 'Ready' ? (status === 'Ready' ? '명령 대기' : status) : '';
           const badgeText = foreign
-            ? [stack.length > 1 ? stack.length + ' units' : unitName + (labelled.isArmy ? ' Army' : ''), health].join(' · ')
+            ? [stack.length > 1 ? stack.length + ' 유닛' : unitName + (labelled.isArmy ? ' 군단' : ''), health].join(' · ')
             : [identity || unitName, [health, statusText].filter(Boolean).join(' · ')].filter(Boolean).join('\n');
           let uBadge = this.unitBadges.get(unitKey);
           if (!uBadge) {
@@ -2636,11 +2638,11 @@ export class IsoMapView {
             plate.scale.set(.25);
             const label = new Text({
               resolution: this.textResolution,
-              style: { fontSize: 14, lineHeight: 16, fill: 0xffffff, align: 'center', fontWeight: 'bold', fontFamily: ['Source Sans 3 Variable', 'sans-serif'] },
+              style: { fontSize: 14, lineHeight: 16, fill: 0xffffff, align: 'center', fontWeight: 'bold', fontFamily: ['Source Sans 3 Variable', 'Noto Sans KR Variable', 'sans-serif'] },
             });
             label.anchor.set(.5, 1);
             const heading = new Text({ resolution: this.textResolution,
-              style: { fontFamily: ['Source Sans 3 Variable', 'sans-serif'], fontSize: 15, fontWeight: 'bold', fill: 0xffffff } });
+              style: { fontFamily: ['Source Sans 3 Variable', 'Noto Sans KR Variable', 'sans-serif'], fontSize: 15, fontWeight: 'bold', fill: 0xffffff } });
             heading.anchor.set(.5, 1);
             const swatch = new Graphics().roundRect(0, 0, 7, 10, 1).fill(0xffffff);
             uBadge.addChild(plate, label, heading, swatch);
@@ -2651,7 +2653,7 @@ export class IsoMapView {
           const concentration = stack.length > 1 || labelled.isArmy;
           uBadge.visible = !this.strategic || active || concentration || !!rallied;
           label.text = this.strategic && !active && !rallied && concentration
-            ? (foreign ? allegiance.name + ' · ' : '') + (stack.length > 1 ? stack.length + ' units' : 'Army') : badgeText;
+            ? (foreign ? allegiance.name + ' · ' : '') + (stack.length > 1 ? stack.length + ' 유닛' : 'Army') : badgeText;
           label.tint = rallied || active || stackReady ? 0xffdf78 : foreign ? 0xfff4da : 0xc8bea6;
           label.y = -4;
           heading.visible = swatch.visible = foreign && (!this.strategic || active);

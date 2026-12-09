@@ -50,7 +50,7 @@ export class TileYieldOverlay extends Graphics {
         left += layout.length === 1 ? iconSize : 2 * iconSize;
         if (amount > 3) {
           const count = strip.addChild(new Text({text: String(amount), resolution: 3,
-            style: {fontFamily: 'Source Sans 3 Variable', fontSize: 12, fontWeight: 'bold',
+            style: {fontFamily: 'Source Sans 3 Variable, Noto Sans KR Variable', fontSize: 12, fontWeight: 'bold',
               fill: 0xfff4da, stroke: {color: 0x3c3021, width: 3, join: 'round'}}}));
           count.anchor.set(0, 0.5);
           count.position.set(left, iconSize / 2);

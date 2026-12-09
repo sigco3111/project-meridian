@@ -6,8 +6,8 @@ export function advisorSeal(name: string, picks: { office: AdvisorOffice; reason
   const badge = document.createElement('button');
   badge.className = 'research-seals';
   const advisors = picks.map(pick => offices[pick.office]).join(', ');
-  badge.setAttribute('aria-label', name + ' recommended by ' + advisors + '. Read advice.');
-  badge.dataset.tip = 'Recommended by ' + advisors;
+  badge.setAttribute('aria-label', name + ' 추천: ' + advisors + '. 조언 읽기.');
+  badge.dataset.tip = '추천: ' + advisors;
   badge.popoverTargetElement = panel;
   for (const pick of picks) {
     const face = document.createElement('img');
@@ -16,10 +16,10 @@ export function advisorSeal(name: string, picks: { office: AdvisorOffice; reason
     badge.append(face);
   }
   badge.onclick = () => {
-    panel.querySelector('h3')!.replaceChildren('Advice on ', codexLink(entryKey, name));
+    panel.querySelector('h3')!.replaceChildren('조언: ', codexLink(entryKey, name));
     panel.querySelector('dl')!.replaceChildren(...picks.flatMap(pick => {
       const office = document.createElement('dt'), reason = document.createElement('dd');
-      office.textContent = offices[pick.office] + ' advisor';
+      office.textContent = offices[pick.office] + ' 조언자';
       reason.textContent = pick.reason;
       return [office, reason];
     }));

@@ -7,33 +7,33 @@ import { codexLink } from './codexLinks.js';
 import './campaignGuide.css';
 
 const lessons = {
-  capital: ['Found your capital', 'Found City settles this square. You can also move your settler first.'],
-  relocate: ['Find open land', 'Choose Move and take the settler to another tile. Its site survey updates when it arrives.'],
-  results: ['What your orders produced', ''],
-  next: ['Choose your next move', 'Open your capital to review its queue and worked plots. When a unit is ready, you can send it out to explore.'],
-  orders: ['Choose your next order', 'Pick any open order. You can return to the map and decide later.'],
-  research: ['Choose a discovery', 'View details opens the Codex. Choose Start research to begin, or select an advisor portrait for advice.'],
-  production: ['Give the workshop an order', 'Choose Queue beside a project. Buy beside a unit recruits it immediately for gold while the workshop keeps building. A Temple earns culture and an insight into Code of Laws.'],
-  workers: ['Work a plot', 'Select a plot to pin a citizen there. Its yields go to this city each turn.'],
-  growth: ['Improve a tile', 'Preview a numbered plot, then choose Build. A Farm on connected Spices gives you a second copy to trade, even if the plot is unworked.'],
-  holdings: ['Read your city survey', 'Check the city’s buildings and wonders here. The survey lists the resources it connects to your empire.'],
-  trade: ['Send a caravan', 'After Currency, outfit a caravan here, then choose a reachable city. A domestic route brings food home. Foreign trade pays gold. The wagon lays roads as it travels.'],
-  rail: ['Commission a railway', 'Send a caravan to pave a route. With Railroads and Coal, choose Commission railway beside its destination. Crews lay one tile per turn for 8 gold. Troops can travel six connected rail tiles per movement point.'],
-  loyalty: ['Read the border survey', 'Match the letters on the survey to nearby cities. Choose Show claims on map to see which neighbor is pressing on your border.'],
-  earthworks: ['Survey an earthwork', 'Select an eligible hill or mountain to preview the new terrain and gold price. Funding the work permanently reshapes the plot and clears its existing improvement.'],
-  government: ['Weigh the trade-offs', 'Compare what each form adds and costs per city each turn. Adopt one now, or choose Decide later and return through Government in the research tree.'],
-  upgrades: ['Review your forces', 'Check each unit’s price and requirements. Bring troops home with movement left to upgrade them. You can revisit this list through Unit upgrades on the map.'],
-  rally: ['Gather your forces', 'Mark the units you want, then choose a destination on the map. Each takes its own route. Choosing a foreign city gathers troops nearby for separate attack orders.'],
-  espionage: ['Plan a spy mission', 'After Writing, choose a known city and compare the fee, odds and effect before committing. An attempt puts that city on alert. Friends and allies are protected.'],
-  units: ['Give a field order', 'Only one military unit can occupy an open-field tile (cities can hold multiple garrisons, and civilians like Settlers can share a tile). Move onto an adjacent ready friendly unit to swap places, or choose Attack / Shoot for enemies.'],
-  destination: ['Choose a destination', 'Blue tiles are reachable this turn; gold tiles swap places with an adjacent ready friendly unit. Choose a farther tile to queue a march.'],
-  turn: ['End your turn', 'End Turn puts your cities to work and lets the other civilizations act.'],
-  combat: ['Check the odds', 'Point to an enemy to see how its terrain affects each side. The odds stay here while a target is in range.'],
-  diplomacy: ['Meet a foreign court', 'The Court record shows what this leader has agreed to. Open Relationship to see what shapes their opinion of you.'],
-  council: ['Consult an advisor', 'Select a portrait to read that advisor’s proposal. You decide whether to issue the order.'],
-  victory: ['Choose a victory path', 'Select a path to see its win conditions and current goal. Choose Pin to map to follow that goal as you play.'],
-  history: ['Revisit an event', 'Choose a civilization to filter its reports, or choose All events to read the full chronicle.'],
-  map: ['Read a map tile', 'The tile readout shows terrain, yields and any forces on the square you inspect.'],
+  capital: ['수도 건설', '도시 건설은 이 칸에 정착합니다. 먼저 정착민을 옮겨도 됩니다.'],
+  relocate: ['빈 땅 찾기', '이동을 선택해 정착민을 다른 타일로 데려가세요. 도착하면 부지 조사가 갱신됩니다.'],
+  results: ['명령의 결과', ''],
+  next: ['다음 행동 선택', '수도를 열어 대기열과 작업 토지를 검토하세요. 유닛이 준비되면 탐험에 보낼 수 있습니다.'],
+  orders: ['다음 명령 선택', '열려 있는 명령을 고르세요. 지도로 돌아가 나중에 결정해도 됩니다.'],
+  research: ['발견 선택', '자세히 보기는 대백과를 엽니다. 연구 시작을 고르거나 조언자 초상을 눌러 조언을 받으세요.'],
+  production: ['작업장에 명령', '프로젝트 옆의 대기를 선택하세요. 유닛 옆의 구매는 작업장이 계속 짓는 동안 금으로 즉시 모집합니다. 신전은 문화와 성문법 통찰을 줍니다.'],
+  workers: ['토지 작업', '토지를 선택해 시민을 고정하세요. 그 산출이 매 턴 이 도시로 갑니다.'],
+  growth: ['타일 개선', '번호 토지를 미리 보고 건설을 선택하세요. 연결된 향신료의 농장은 토지를 작업하지 않아도 교역할 두 번째를 줍니다.'],
+  holdings: ['도시 조사 읽기', '도시의 건물과 불가사의를 여기서 확인하세요. 조사는 제국에 연결되는 자원을 나열합니다.'],
+  trade: ['상인 보내기', '화폐 이후 여기서 상인을 꾸리고 도달 가능한 도시를 고르세요. 국내 노선은 식량을, 해외 교역은 금을 가져옵니다. 마차는 이동하며 도로를 깝니다.'],
+  rail: ['철도 부설 의뢰', '상인을 보내 경로를 포장하세요. 철도와 석탄이 있으면 목적지 옆의 철도 부설 의뢰를 선택하세요. 작업반은 턴당 1타일을 금 8로 깝니다. 병력은 연결된 철도 타일을 이동력 1당 6칸 이동합니다.'],
+  loyalty: ['국경 조사 읽기', '조사의 문자를 주변 도시와 맞춰 보세요. 지도에서 주장 보기를 선택해 어떤 이웃이 국경을 압박하는지 확인하세요.'],
+  earthworks: ['토목 측량', '대상 언덕이나 산을 선택해 새 지형과 금 가격을 미리 보세요. 자금을 대면 토지가 영구히 바뀌고 기존 개선이 사라집니다.'],
+  government: ['득실 저울질', '각 형태가 도시당 매 턴 더하고 빼는 것을 비교하세요. 지금 채택하거나, 나중에 결정을 골라 연구 트리의 정부로 돌아오세요.'],
+  upgrades: ['병력 검토', '각 유닛의 가격과 요구 조건을 확인하세요. 이동력을 남긴 채 병력을 데려오면 업그레이드할 수 있습니다. 지도의 유닛 업그레이드로 이 목록을 다시 볼 수 있습니다.'],
+  rally: ['병력 모으기', '원하는 유닛을 표시하고 지도에서 목적지를 고르세요. 각자 자기 경로로 갑니다. 외국 도시를 고르면 병력이 근처에 모여 공격 명령을 따로 받습니다.'],
+  espionage: ['첩보 임무 계획', '문자 이후 아는 도시를 고르고 실행 전에 수수료·성공률·효과를 비교하세요. 시도는 그 도시를 경계하게 합니다. 우호국과 동맹은 보호됩니다.'],
+  units: ['야전 명령', '개활지 타일에는 군사 유닛 하나만 설 수 있습니다(도시는 여러 주둔 가능, 정착민 같은 민간인은 타일 공유 가능). 인접한 준비된 아군 위로 이동하면 자리를 바꾸고, 적에게는 공격 / 사격을 선택하세요.'],
+  destination: ['목적지 선택', '파란 타일은 이번 턴 도달 가능, 금색 타일은 인접 아군과 자리 바꾸기입니다. 더 먼 타일을 고르면 행군이 등록됩니다.'],
+  turn: ['턴 종료', '턴 종료는 도시들을 일하게 하고 다른 문명들이 행동하게 합니다.'],
+  combat: ['승률 확인', '적을 가리키면 지형이 양측에 미치는 영향이 보입니다. 목표가 사거리 안에 있는 동안 승률이 여기 남습니다.'],
+  diplomacy: ['외국 궁정 만나기', '궁정 기록은 이 지도자가 합의한 것을 보여 줍니다. 관계를 열어 그들의 호감을 결정하는 요소를 보세요.'],
+  council: ['조언자 상담', '초상을 선택해 그 조언자의 제안을 읽으세요. 명령 여부는 당신이 정합니다.'],
+  victory: ['승리 경로 선택', '경로를 선택해 승리 조건과 현재 목표를 보세요. 지도에 고정을 눌러 플레이 중 그 목표를 따라가세요.'],
+  history: ['사건 다시 보기', '문명을 선택해 그 보고만 보거나, 모든 사건으로 전체 연대기를 읽으세요.'],
+  map: ['지도 타일 읽기', '타일 정보는 조사한 칸의 지형·산출·병력을 보여 줍니다.'],
 } as const;
 type Lesson = keyof typeof lessons;
 const reading: Record<Lesson, string> = {
@@ -75,7 +75,7 @@ export class CampaignGuide {
     this.locate.type = 'button';
     this.locate.id = 'guide-locate';
     this.locate.className = 'hud-btn hud-btn-primary';
-    this.locate.textContent = 'Show me';
+    this.locate.textContent = '보여 주기';
     this.locate.onclick = () => {
       if (!this.current) return;
       this.located.add(this.current);
@@ -158,9 +158,9 @@ export class CampaignGuide {
     const dialog = byId('guide-invitation') as HTMLDialogElement;
     const state = this.state();
     byId('guide-first-turn').textContent = foundingSettler(state)
-      ? 'Choose Found City to settle here, or move your settler to another plot. Then choose production and research.' +
-        (state.campaignOptions?.startingForces === 'Escorted' ? ' Your warrior can explore or guard the capital.' : '')
-      : 'Your capital is already settled. Choose what it should build and pick a discovery to research. Send a warrior to explore, then choose End Turn when you’re ready.';
+      ? '도시 건설로 여기에 정착하거나 정착민을 다른 토지로 옮기세요. 그다음 생산과 연구를 선택하세요.' +
+        (state.campaignOptions?.startingForces === 'Escorted' ? ' 전사는 탐험하거나 수도를 지킬 수 있습니다.' : '')
+      : '수도는 이미 정착했습니다. 지을 것과 연구할 발견을 고르세요. 전사를 탐험에 보낸 뒤 준비되면 턴 종료를 선택하세요.';
     dialog.querySelector('details[open]')?.removeAttribute('open');
     dialog.returnValue = '';
     dialog.showModal();
@@ -303,11 +303,11 @@ export class CampaignGuide {
     const docked = hint && hint.key === this.inspection;
     this.current = this.marked.length || docked ? hint?.key : undefined;
     this.markMap(this.current === 'destination');
-    byId('settings-guide').textContent = this.enabled ? 'Turn off tutorial hints' : 'Turn on tutorial hints';
+    byId('settings-guide').textContent = this.enabled ? '튜토리얼 힌트 끄기' : '튜토리얼 힌트 켜기';
     // Only a map briefing needs a locator. Inline hints already sit beside their controls.
     const briefing = !!this.current && !dialog && !hint?.before && !this.located.has(this.current);
     if (briefing) {
-      this.locate.textContent = 'Show me';
+      this.locate.textContent = '보여 주기';
       if (!this.locate.isConnected) this.panel.append(this.locate);
     } else this.locate.remove();
     if (!hint || !this.current) { this.panel.hidden = true; return; }
@@ -327,45 +327,45 @@ export class CampaignGuide {
     const tour = byId('guide-tour');
     tour.hidden = !(opening && this.current === 'capital');
     if (opening && this.current === 'capital')
-      copy = 'Settle here, or choose Move to survey another tile.';
+      copy = '여기에 정착하거나, 이동을 선택해 다른 타일을 조사하세요.';
     if (this.current === 'orders' && !dialog)
-      copy = 'Select the action in the bottom right to open your next order.';
+      copy = '오른쪽 아래의 행동을 선택해 다음 명령을 여세요.';
     if (opening && this.current === 'production')
-      copy = 'Compare what each project does and how long it takes. Choose Queue to start it.';
+      copy = '각 프로젝트의 효과와 소요 시간을 비교하세요. 대기를 선택해 시작하세요.';
     if (opening && this.current === 'units') {
-      title = 'Explore with your unit';
-      copy = this.selected() ? 'Choose Move, then a nearby blue tile to explore the land around your capital.' :
-        'Choose Give orders in the bottom right to select a ready unit.';
+      title = '유닛으로 탐험';
+      copy = this.selected() ? '이동을 선택한 뒤 가까운 파란 타일을 골라 수도 주변을 탐험하세요.' :
+        '오른쪽 아래의 명령 내리기를 선택해 준비된 유닛을 고르세요.';
     }
     if (opening && this.current === 'destination')
-      copy = 'Choose Show me to locate a reachable tile. Select that tile to send your unit there.';
+      copy = '보여 주기를 선택해 도달 가능한 타일을 찾으세요. 그 타일을 선택해 유닛을 보내세요.';
     if (this.current === 'next' && dialog?.id === 'turn-decisions') {
       const city = Object.values(state.cities).find(c => c.ownerCivId === human.id && !c.productionQueue.length &&
         c.lastCompletedProduction && c.lastCompletedProduction.turn >= state.turn - 1);
       copy = city?.lastCompletedProduction
-        ? `${city.name} finished ${orderName(city.lastCompletedProduction)}. Choose its next project, or go back to the map to explore.`
-        : 'Choose an open order to set your next goal, or go back to the map to explore.';
+        ? `${city.name}이(가) ${orderName(city.lastCompletedProduction)}을(를) 완료했습니다. 다음 프로젝트를 고르거나 지도로 돌아가 탐험하세요.`
+        : '열려 있는 명령을 골라 다음 목표를 정하거나, 지도로 돌아가 탐험하세요.';
     }
     if (this.current === 'results') {
       const capital = Object.values(state.cities).find(c => c.ownerCivId === human.id && c.isCapital);
       const project = capital?.productionQueue[0];
       const tech = human.activeTechId && TECHS_BY_ID[human.activeTechId];
       const production = capital && project
-        ? `${capital.name} has ${capital.productionProgress}/${getProductionItemCost(project.kind,project.id,human)} production toward ${orderName(project)}.`
-        : capital?.lastCompletedProduction ? `${capital.name} finished ${orderName(capital.lastCompletedProduction)}.` : 'Open your capital to choose a project.';
-      const science = tech ? `${tech.name} has ${human.techProgress}/${researchCost(human,tech,state)} science.` : 'Open research to choose a discovery.';
+        ? `${capital.name}: ${orderName(project)} 생산 ${capital.productionProgress}/${getProductionItemCost(project.kind,project.id,human)}.`
+        : capital?.lastCompletedProduction ? `${capital.name} finished ${orderName(capital.lastCompletedProduction)}.` : '수도를 열어 프로젝트를 선택하세요.';
+      const science = tech ? `${tech.name}: 과학 ${human.techProgress}/${researchCost(human,tech,state)}.` : '연구를 열어 발견을 선택하세요.';
       copy = production + ' ' + science;
     }
     if (this.current === 'research' && human.activeTechId)
-      copy = 'View details opens the Codex. Choose Switch research to change discoveries, or select an advisor portrait for advice.';
+      copy = '자세히 보기는 대백과를 엽니다. 연구 전환으로 발견을 바꾸거나 조언자 초상을 눌러 조언을 받으세요.';
     if (this.current === 'earthworks' && !byId('growth-preview').hidden)
-      copy = 'Compare the yields and defensive cover. Spend gold to make this change permanent. You can leave the preview to keep the plot as it is.';
+      copy = '산출과 방어 엄폐를 비교하세요. 금을 쓰면 이 변경이 영구적이 됩니다. 미리보기를 나가면 토지가 그대로 유지됩니다.';
     if (this.current === 'growth' && !byId('growth-preview').hidden)
-      copy = 'Compare the yield change, then choose Build to use this growth opportunity on the selected plot.';
+      copy = '산출 변화를 비교한 뒤 건설을 선택해 선택한 토지에 이 성장 기회를 쓰세요.';
     if (opening && this.current === 'destination' && this.located.has('destination'))
-      copy = 'Select the marked tile to move there. With the map focused, press Enter.';
+      copy = '표시된 타일을 선택해 이동하세요. 지도에 초점이 있으면 Enter를 누르세요.';
     if (this.current === 'destination' && !this.tileBounds())
-      copy = 'Choose a blue-washed tile to move this turn, or a farther destination for a multi-turn march.';
+      copy = '파랗게 물든 타일을 골라 이번 턴에 이동하거나, 더 먼 목적지를 골라 여러 턴 행군하세요.';
     const guideReading = byId('guide-reading');
     const article = opening && this.current === 'capital' ? undefined : reading[this.current];
     guideReading.hidden = !article;
@@ -391,7 +391,7 @@ export class CampaignGuide {
     const visible = tile && tile.top >= 0 && tile.bottom <= innerHeight && tile.left >= 0 && tile.right <= innerWidth;
     if (tile && !visible) {
       if (!this.locate.isConnected) {
-        this.locate.textContent = 'Locate tile';
+        this.locate.textContent = '타일 찾기';
         this.panel.append(this.locate);
       }
     } else this.locate.remove();

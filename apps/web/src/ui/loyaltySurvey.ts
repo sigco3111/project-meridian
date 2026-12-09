@@ -29,7 +29,7 @@ export function frontierClaims(state: GameState, city: City) {
     if (!group) {
       group = {
         source,
-        name: source?.name ?? (civ ? 'Unidentified settlement' : 'Unclaimed land'),
+        name: source?.name ?? (civ ? '미확인 정착지' : '무주지'),
         nation: def?.name ?? '',
         color: def?.color ?? '#817762',
         mark: String.fromCharCode(65 + groups.size),
@@ -68,28 +68,28 @@ export function renderLoyalty(state: GameState, city: City, onMap: (target: City
     node(
       'strong',
       city.isCapital
-        ? 'Capital protection'
+        ? '수도 보호'
         : delta < 0
-          ? 'Loyalty falling'
+          ? '충성심 하락'
           : delta > 0
-            ? 'Loyalty recovering'
-            : 'Loyalty holding',
+            ? '충성심 회복'
+            : '충성심 유지',
     ),
     node(
       'p',
       city.isCapital
-        ? 'A capital stays loyal to its owner. Its land claims still count around other cities.'
-        : 'Next loyalty check · ' +
+        ? '수도는 소유자에게 충성을 유지합니다. 영유 주장은 다른 도시 주변에서 여전히 계산됩니다.'
+        : '다음 충성심 확인 · ' +
             city.loyalty +
             ' → ' +
             outlook.projected +
             ' / 100' +
             (outlook.loss
-              ? '. At this rate the city joins ' +
+              ? '. 이 속도면 도시가 합류합니다: ' +
                 rival +
-                ' in ' +
+                ' — 소요: ' +
                 turns +
-                (turns === 1 ? ' turn.' : ' turns.')
+                (turns === 1 ? '턴.' : '턴.')
               : '.'),
     ),
   );
@@ -102,50 +102,50 @@ export function renderLoyalty(state: GameState, city: City, onMap: (target: City
         'p',
         rival
           ? rival +
-              ' controls ' +
+              '이(가) 지배: ' +
               leading![1] +
-              ' adjoining plots. Its nearby cities project ' +
+              ' 인접 토지. 인근 도시들이 투사하는 문화: ' +
               outlook.rivalCulture +
-              ' culture onto this town against ' +
+              ' — 이 마을에 가해지며, 당신 쪽은 ' +
               outlook.homeCulture +
-              ' from yours.'
+              '입니다.'
           : leading
             ? nation(leading[0]) +
-              ' controls ' +
+              '이(가) 지배: ' +
               leading[1] +
-              ' adjoining plots. One rival needs three to exert loyalty pressure (allies and declared friends never do).'
-            : 'No rival holds an adjoining plot. One rival needs three to exert loyalty pressure (allies and declared friends never do).',
+              ' 인접 토지. 라이벌 하나가 충성심 압박을 가하려면 3개가 필요합니다(동맹과 선언된 우호국은 하지 않습니다).'
+            : '인접 토지를 가진 라이벌이 없습니다. 라이벌 하나가 충성심 압박을 가하려면 3개가 필요합니다(동맹과 선언된 우호국은 하지 않습니다).',
       ),
     );
     if (rival)
       factors.append(
         node(
           'p',
-          'Culture pressure · ' +
+          '문화 압박 · ' +
             Math.max(0, outlook.culturalPressure) +
-            ' before defenses. Each garrisoned combat unit offsets 3 (up to 6). Loss is capped at 15 before building protection.',
+            ' (방어 전). 주둔 전투 유닛 하나당 3 상쇄(최대 6). 손실은 건물 보호 전 15로 제한됩니다.',
         ),
       );
     factors.append(
       node(
         'p',
-        'Garrison · ' +
+        '주둔 · ' +
           outlook.garrison +
-          ' combat ' +
+          ' 전투 ' +
           (outlook.garrison === 1 ? 'unit' : 'units') +
           ' (' +
           outlook.garrisonProtection +
-          ' protection). Buildings · ' +
+          ' 보호). 건물 · ' +
           outlook.buildingProtection +
-          ' protection.',
+          ' 보호.',
       ),
     );
     if (outlook.loss)
       factors.append(
         node(
           'p',
-          'Station a combat unit here to offset pressure.' +
-            (city.buildings.includes('courthouse') ? '' : ' A Courthouse also helps protect the city.'),
+          '압박을 상쇄하려면 전투 유닛을 주둔시키세요.' +
+            (city.buildings.includes('courthouse') ? '' : ' 법원도 도시 보호에 도움이 됩니다.'),
         ),
       );
   }
@@ -172,7 +172,7 @@ export function renderLoyalty(state: GameState, city: City, onMap: (target: City
     state.map.tiles[getTileIndex(city.pos.x, city.pos.y, state.map.width)]!,
     '◆',
     '#493719',
-    city.name + ' · city center',
+    city.name + ' · 도심',
   );
   const legend = document.getElementById('loyalty-claims')!;
   legend.replaceChildren();
@@ -203,14 +203,14 @@ export function renderLoyalty(state: GameState, city: City, onMap: (target: City
       .reduce((n, g) => n + g.plots.length, 0);
     const button = document.createElement('button');
     button.className = 'hud-btn';
-    button.textContent = 'Locate ' + target.name;
+    button.textContent = '지도에서 찾기: ' + target.name;
     button.onclick = () => onMap(target);
-    const condition = target.isCapital ? 'This capital is protected.' :
-      total >= 3 ? 'Those claims meet the three-plot requirement for loyalty pressure.' :
-      'Three claims from your empire are needed for loyalty pressure.';
-    const footprint = `${city.name} claims ${count} adjoining ${count === 1 ? 'plot' : 'plots'} at ${target.name}.`;
-    reach.append(node('p', `${footprint} Your empire holds ${total} in sight. ${condition}`), button);
+    const condition = target.isCapital ? '이 수도는 보호받고 있습니다.' :
+      total >= 3 ? '이 주장들은 충성심 압박의 3토지 조건을 충족합니다.' :
+      '충성심 압박에는 당신 제국의 영유 주장 3개가 필요합니다.';
+    const footprint = `${city.name}이(가) ${target.name} 인접 토지 ${count}개를 주장합니다.`;
+    reach.append(node('p', `${footprint} 제국이 시야에 둔 것: ${total}. ${condition}`), button);
   }
   if (!reach.children.length)
-    reach.append(node('p', 'This city holds no surveyed plots beside a known foreign city.'));
+    reach.append(node('p', '이 도시에는 아는 외국 도시 옆의 답사된 토지가 없습니다.'));
 }

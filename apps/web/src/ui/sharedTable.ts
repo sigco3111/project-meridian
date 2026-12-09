@@ -60,12 +60,12 @@ async function request(path:string,token:string,body?:unknown): Promise<Status> 
     headers:{Authorization:'Bearer '+token,...(body ? {'Content-Type':'application/json'}:{})},
     body:body ? JSON.stringify(body):undefined, signal:AbortSignal.timeout(12000)});
   const data = await response.json().catch(()=>null);
-  if (!response.ok || !data?.code) throw new Error(data?.error || 'Room service is unavailable. Try again shortly.');
+  if (!response.ok || !data?.code) throw new Error(data?.error || '방 서비스를 사용할 수 없습니다. 잠시 후 다시 시도하세요.');
   return data;
 }
 async function localStatus(table:Table, includeState:boolean): Promise<Status> {
   const game = await loadLocal(table.id);
-  if (!game) throw new Error('This campaign is no longer saved on this device.');
+  if (!game) throw new Error('이 캠페인은 더는 이 기기에 저장되어 있지 않습니다.');
   const ended = !!game.state.winner || game.state.civs.slice(0,table.nations.length).every(c=>isEliminated(game.state,c));
   const winnerSeat = game.state.civs.findIndex(c => c.id === game.state.winner?.civId);
   const seat = ended ? (winnerSeat >= 0 && winnerSeat < table.nations.length ? winnerSeat : 0) : game.state.activeCivIndex;
@@ -79,7 +79,7 @@ export function bindSharedTable(enter:(game:Launch)=>void) {
   const body = document.getElementById('table-body')!, message = document.getElementById('table-message')!;
   const close = document.getElementById('table-close')!;
   let timer = 0, screen = 0;
-  function heading(title:string,kicker='Campaign table',nation?:string) {
+  function heading(title:string,kicker='캠페인 테이블',nation?:string) {
     screen++;
     clearTimeout(timer);
     body.replaceChildren();
@@ -97,7 +97,7 @@ export function bindSharedTable(enter:(game:Launch)=>void) {
     el.onclick=async () => {
       if (el.disabled) return;
       el.disabled=true; body.inert=true; close.setAttribute('aria-disabled','true'); message.textContent='';
-      try { await work(); } catch(e) {message.textContent=e instanceof Error ? e.message:'Please try again.';}
+      try { await work(); } catch(e) {message.textContent=e instanceof Error ? e.message:'다시 시도해 주세요.';}
       finally {el.disabled=false;body.inert=false;close.removeAttribute('aria-disabled');}
     };
     body.append(el); return el;
@@ -109,10 +109,10 @@ export function bindSharedTable(enter:(game:Launch)=>void) {
     return field;
   }
   function roster(nations:string[], roles?:string[]) {
-    const list=document.createElement('ul'); list.className='table-roster'; list.setAttribute('aria-label','Seated civilizations');
+    const list=document.createElement('ul'); list.className='table-roster'; list.setAttribute('aria-label','착석한 문명');
     nations.forEach((n,i)=>{
       const item=document.createElement('li'),head=document.createElement('img'),copy=document.createElement('span'),role=document.createElement('small');
-      head.src=portrait(n);head.alt='';role.textContent=roles?.[i] ?? (i===0 ? 'Host':'Player '+(i+1));
+      head.src=portrait(n);head.alt='';role.textContent=roles?.[i] ?? (i===0 ? '호스트':'플레이어 '+(i+1));
       copy.append(name(n),role);item.append(head,copy);list.append(item);
     });
     body.append(list);
@@ -147,20 +147,20 @@ export function bindSharedTable(enter:(game:Launch)=>void) {
         try { save(recapKey,s.revision); } catch { /* Keep the recap available once in this session. */ }
         return entries;
       },
-      label:(table.token ? 'Room '+table.id : 'Hot seat')+' · '+name(s.nations[s.seat]!),
+      label:(table.token ? '방 '+table.id : '핫시트')+' · '+name(s.nations[s.seat]!),
       showRoster() {
-        heading('Campaign table',table.token ? 'Room '+table.id : 'Hot seat',s.nations[s.seat]);
+        heading('캠페인 테이블',table.token ? '방 '+table.id : '핫시트',s.nations[s.seat]);
         const nations=state.civs.filter(c=>c.templateId!=='barbarians');
-        roster(nations.map(c=>c.templateId),nations.map((c,i)=>isEliminated(state,c) ? 'Eliminated' :
-          i===s.seat ? 'Your seat' : i<s.nations.length ? 'Player '+(i+1) : 'AI'));
-        text('p','End Turn passes the atlas to the next player. Your unfinished orders stay in this browser.');
-        close.setAttribute('aria-label','Close campaign table');
+        roster(nations.map(c=>c.templateId),nations.map((c,i)=>isEliminated(state,c) ? '멸망' :
+          i===s.seat ? '내 자리' : i<s.nations.length ? '플레이어 '+(i+1) : 'AI'));
+        text('p','턴 종료는 도감을 다음 플레이어에게 넘깁니다. 미완료 명령은 이 브라우저에 남습니다.');
+        close.setAttribute('aria-label','캠페인 테이블 닫기');
         dialog.showModal();
       },
       record(order) {
-        if (orders.length >= 256) throw new Error('The order sheet is full. End the turn to send it.');
+        if (orders.length >= 256) throw new Error('명령서가 가득 찼습니다. 턴을 끝내 보내세요.');
         const updated=[...orders,order];
-        if (JSON.stringify(updated).length>90*1024) throw new Error('The order sheet is full. End the turn to send it.');
+        if (JSON.stringify(updated).length>90*1024) throw new Error('명령서가 가득 찼습니다. 턴을 끝내 보내세요.');
         save(draftKey,{revision:s.revision,orders:updated});
         orders.push(order);
       },
@@ -183,14 +183,14 @@ export function bindSharedTable(enter:(game:Launch)=>void) {
     enter({state,history,shared});
   }
   async function visit(table:Table) {
-    heading(table.token ? 'Room '+table.id : 'Pass the atlas');
+    heading(table.token ? '방 '+table.id : '도감 넘기기');
     const generation=screen;
     async function refresh() {
       let s:Status;
       try {s=table.token ? await request(table.id,table.token) : await localStatus(table,false);}
       catch(e) {
         if (screen !== generation) return;
-        message.textContent=e instanceof Error ? e.message:'Connection interrupted.';
+        message.textContent=e instanceof Error ? e.message:'연결이 끊겼습니다.';
         timer=window.setTimeout(refresh,12000);
         return;
       }
@@ -201,21 +201,21 @@ export function bindSharedTable(enter:(game:Launch)=>void) {
         body.replaceChildren();body.dataset.tableState=fingerprint;
         const nation=s.nations[s.seat]!;
         document.querySelector<HTMLImageElement>('#table-portrait')!.src=portrait(nation);
-        document.getElementById('table-kicker')!.textContent=table.token ? 'Private campaign · '+name(nation) : 'Hot seat · Turn '+s.turn;
-        document.getElementById('table-title')!.textContent=table.token ? 'Room '+table.id : 'Pass to '+name(nation);
+        document.getElementById('table-kicker')!.textContent=table.token ? '비공개 캠페인 · '+name(nation) : '핫시트 · 턴 '+s.turn;
+        document.getElementById('table-title')!.textContent=table.token ? '방 '+table.id : '넘기기: '+name(nation);
         if (s.phase==='lobby') {
-          text('p','Share the code with your friends. The host starts when everyone is seated.');
-          text('strong',s.nations.length+' of 6 seated');
+          text('p','친구들과 코드를 공유하세요. 모두 착석하면 호스트가 시작합니다.');
+          text('strong',s.nations.length+' / 6명 착석');
           roster(s.nations);
-          button('Copy room code',async()=>{await navigator.clipboard.writeText(table.id);message.textContent='Room code copied.';});
-          if (s.seat===0 && s.nations.length>=2) button('Start campaign · '+(6-s.nations.length)+' AI',async()=>{
+          button('방 코드 복사',async()=>{await navigator.clipboard.writeText(table.id);message.textContent='방 코드가 복사되었습니다.';});
+          if (s.seat===0 && s.nations.length>=2) button('캠페인 시작 · AI '+(6-s.nations.length)+'',async()=>{
             await request(table.id+'/start',table.token!,{}); await visit(table);
           },true);
         } else {
-          text('p',s.phase==='finished' ? 'The campaign has ended.' : ready ? (table.token ?
-            'Your orders are due for turn '+s.turn+'.' : 'Give the device to the player leading '+name(nation)+'. Open the map when ready.') :
-            name(s.nations[s.active]!)+' is taking turn '+s.turn+'. You can return later using this browser.');
-          if (ready) button(s.phase==='finished' ? 'View outcome' : 'Open my map',async () => {
+          text('p',s.phase==='finished' ? '캠페인이 끝났습니다.' : ready ? (table.token ?
+            '턴 명령 마감: '+s.turn+'.' : '기기를 건넬 플레이어: '+name(nation)+'. 준비되면 지도를 여세요.') :
+            name(s.nations[s.active]!)+'이(가) 턴 진행 중: '+s.turn+'. 이 브라우저로 나중에 돌아올 수 있습니다.');
+          if (ready) button(s.phase==='finished' ? '결과 보기' : '내 지도 열기',async () => {
             const play=table.token ? await request(table.id+'/play',table.token) : await localStatus(table,true);
             if (!play.state || play.seat !== s.seat || play.revision !== s.revision) return visit(table);
             launch(table,play);
@@ -227,60 +227,60 @@ export function bindSharedTable(enter:(game:Launch)=>void) {
     await refresh();
   }
   function setup(mode:'local'|'create'|'join') {
-    heading(mode==='local' ? 'Hot seat' : mode==='create' ? 'Create a room':'Join a room');
-    text('p',mode==='local' ? 'Seat two to six players on this device. AI leads the remaining civilizations.' :
-      mode==='create' ? 'Invite up to five friends. AI fills the open seats when you start. Rooms last 30 days after the last handoff.' :
-      'Enter the six-character code from your host. This browser will remember your seat.');
+    heading(mode==='local' ? '핫시트' : mode==='create' ? '방 만들기':'방 참가');
+    text('p',mode==='local' ? '이 기기에 2~6명이 자리합니다. AI가 나머지 문명을 이끕니다.' :
+      mode==='create' ? '최대 5명의 친구를 초대하세요. 시작할 때 AI가 빈자리를 채웁니다. 방은 마지막 인계 후 30일간 유지됩니다.' :
+      '호스트에게 받은 6자리 코드를 입력하세요. 이 브라우저가 자리를 기억합니다.');
     if (mode==='join') {
       const input=document.createElement('input');
-      input.maxLength=6; input.autocomplete='off'; input.spellcheck=false; input.placeholder='Room code'; input.setAttribute('aria-label','Room code');
+      input.maxLength=6; input.autocomplete='off'; input.spellcheck=false; input.placeholder='방 코드'; input.setAttribute('aria-label','방 코드');
       input.oninput=()=>{input.value=input.value.toUpperCase().replace(/\s/g,'');}; body.append(input);
-      const find=button('Find room',async()=>{
+      const find=button('방 찾기',async()=>{
         const code=input.value.trim().toUpperCase();
-        if (!/^[A-Z2-9]{6}$/.test(code)) throw new Error('Enter a six-character room code.');
+        if (!/^[A-Z2-9]{6}$/.test(code)) throw new Error('6자리 방 코드를 입력하세요.');
         const known=tables().find(t=>t.id===code);
         if (known) return visit(known);
         const token=random();
         const listing=await request(code+'/seats',token);
-        heading('Room '+code,'Choose a seat');
+        heading('방 '+code,'자리 선택');
         roster(listing.nations);
-        const field=nationField('Your civilization',listing.nations);
-        button('Claim my seat',async()=>{
+        const field=nationField('내 문명',listing.nations);
+        button('자리 차지하기',async()=>{
           const s=await request(code+'/join',token,{nation:field.value});
           const table={id:code,token,nations:s.nations};
           remember(table);await visit(table);
         },true);
-        button('Back',()=>setup('join'));
+        button('뒤로',()=>setup('join'));
       },true);
       input.onkeydown=e=>{if(e.key==='Enter')find.click();};
-      button('Back',home);input.focus();return;
+      button('뒤로',home);input.focus();return;
     }
-    const first=nationField(mode==='local' ? 'Player 1':'Your civilization');
+    const first=nationField(mode==='local' ? '플레이어 1':'내 문명');
     const fields=[first];
     if (mode==='local') {
-      const second=nationField('Player 2');
+      const second=nationField('플레이어 2');
       second.value=CIV_LIST.find(c=>c.id!==first.value)!.id;
       fields.push(second);
-      const add=button('Add player',()=>{
+      const add=button('플레이어 추가',()=>{
         const taken=fields.map(f=>f.value);
-        const f=nationField('Player '+(fields.length+1));
+        const f=nationField('플레이어 '+(fields.length+1));
         f.value=CIV_LIST.find(c=>!taken.includes(c.id))!.id;
         fields.push(f);
         add.before(f.previousElementSibling!,f);
         add.hidden=fields.length===6;
         remove.hidden=false;
       });
-      const remove=button('Remove last player',()=>{
+      const remove=button('마지막 플레이어 제거',()=>{
         const f=fields.pop()!;
         f.previousElementSibling!.remove();f.remove();add.hidden=false;remove.hidden=fields.length===2;
       });
       remove.hidden=true;
     }
-    button(mode==='local' ? 'Start hot seat' : 'Create private room',async()=>{
+    button(mode==='local' ? '핫시트 시작' : '비공개 방 만들기',async()=>{
       let table:Table;
       if (mode==='local') {
         const nations=fields.map(f=>f.value);
-        if (new Set(nations).size!==nations.length) throw new Error('Each player needs a different civilization.');
+        if (new Set(nations).size!==nations.length) throw new Error('각 플레이어는 서로 다른 문명이 필요합니다.');
         table={id:'local-'+random().slice(0,12),nations};
         await saveLocal(table.id,{...startMatch(crypto.getRandomValues(new Uint32Array(1))[0]!,nations),revision:0});
       } else {
@@ -290,23 +290,23 @@ export function bindSharedTable(enter:(game:Launch)=>void) {
       }
       remember(table);await visit(table);
     },true);
-    button('Back',home);
+    button('뒤로',home);
   }
   function home() {
     heading('Multiplayer');
-    text('p',online ? 'Play a friend by room code, or take turns on one device.' : 'Take turns leading rival civilizations on this device.');
-    if (online) {button('Create a room',()=>setup('create'),true);button('Join a room',()=>setup('join'));}
-    button('Hot seat',()=>setup('local'),!online);
+    text('p',online ? '방 코드로 친구와 플레이하거나, 한 기기에서 돌아가며 플레이하세요.' : '이 기기에서 돌아가며 라이벌 문명을 이끌어 보세요.');
+    if (online) {button('방 만들기',()=>setup('create'),true);button('방 참가',()=>setup('join'));}
+    button('핫시트',()=>setup('local'),!online);
     const saved=tables().filter(t=>online || !t.token);
-    if (saved.length) text('h3','Your campaigns');
+    if (saved.length) text('h3','내 캠페인');
     for (const t of saved) {
-      const title=t.token ? 'Room '+t.id:t.nations.map(name).join(' & ');
+      const title=t.token ? '방 '+t.id:t.nations.map(name).join(' & ');
       button(title,()=>visit(t));
-      const remove=button('Forget',()=>{
-        heading('Forget this campaign?');
-        text('p',t.token ? 'Removing this seat from this browser ends your access to room '+t.id+'.' : 'This removes the saved hot seat campaign for '+title+'.');
-        button('Keep campaign',home,true);
-        button('Forget campaign',async()=>{
+      const remove=button('잊기',()=>{
+        heading('이 캠페인을 잊을까요?');
+        text('p',t.token ? '이 브라우저에서 이 자리를 지우면 방 접근이 끊깁니다: '+t.id+'.' : '저장된 핫시트 캠페인을 지웁니다: '+title+'.');
+        button('캠페인 유지',home,true);
+        button('캠페인 잊기',async()=>{
           save('seats',tables().filter(row=>row.id!==t.id));
           await deleteCompressedJson(t.id).catch(() => undefined);
           for (const key of [t.id,...Array.from({length:6},(_,i)=>[t.id+'.draft.'+i,t.id+'.recap.'+i]).flat()]) localStorage.removeItem(prefix+key);

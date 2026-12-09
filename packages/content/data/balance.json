@@ -89,7 +89,7 @@
     "cooldownTurns": 20
   },
   "barbarians": {
-    "campResearchChance": 0.10,
+    "campResearchChance": 0.1,
     "campSettlementChance": 0.01,
     "mongolSettlementChance": 0.24,
     "spawnFromTurn": 20,
@@ -110,7 +110,12 @@
     "capitalTurns": 30,
     "switchMarginPercent": 10,
     "styleEdgePercent": 5,
-    "yieldGrowthPercent": [2.3, 2.5, 1.2, 0.6]
+    "yieldGrowthPercent": [
+      2.3,
+      2.5,
+      1.2,
+      0.6
+    ]
   },
   "culture": {
     "greatPersonStep": 27,
@@ -123,26 +128,26 @@
     "achievements": [
       {
         "id": "wonder_quarter",
-        "name": "Wonder Quarter",
+        "name": "불가사의 지구",
         "kind": "wondersInCity",
         "count": 4
       },
       {
         "id": "festival_circuit",
-        "name": "Festival Circuit",
+        "name": "축제 순회",
         "kind": "festivals",
         "count": 5
       },
       {
         "id": "temples_everywhere",
-        "name": "A Temple in Every Town",
+        "name": "모든 도시의 신전",
         "kind": "buildingCities",
         "building": "temple",
         "count": 5
       },
       {
         "id": "on_the_airwaves",
-        "name": "On the Airwaves",
+        "name": "전파를 타고",
         "kind": "buildingCities",
         "building": "broadcast_tower",
         "count": 3

@@ -6,9 +6,9 @@ import { holdingText, resourceHolding, resourceUse } from './resourceGuide.js';
 
 export function describeSide(side: DealSide) {
   const items = side.resources.map(id => RESOURCES_BY_ID[id]!.name);
-  if (side.gold) items.unshift(side.gold + ' gold');
-  if (side.charts) items.push('survey charts');
-  if (side.liftEmbargo) items.push('lift embargo');
+  if (side.gold) items.unshift(side.gold + ' 금');
+  if (side.charts) items.push('측량 지도');
+  if (side.liftEmbargo) items.push('금수 해제');
   return new Intl.ListFormat('en').format(items);
 }
 
@@ -16,8 +16,8 @@ export function renderDealTable(state: GameState, human: Civilization, rival: Ci
   const form = document.querySelector<HTMLFormElement>('#dip-form')!;
   const note = document.getElementById('dip-trade-note')!;
   form.hidden = war;
-  note.textContent = war ? 'Make peace to reopen the negotiating table.' :
-    'Gold and charts change hands now. A supply agreement delivers one copy of each resource and shares city locations for ' + TRADE_DURATION + ' turns.';
+  note.textContent = war ? '협상탁을 다시 열려면 평화를 맺으세요.' :
+    '금과 지도는 즉시 교환됩니다. 공급 협정은 자원을 각 1개씩 공급하고 도시 위치를 공유합니다. 기간: ' + TRADE_DURATION + '턴.';
   if (war) return;
   function column(id: string, heading: string, owner: Civilization) {
     const field = form.querySelector<HTMLFieldSetElement>(id)!;
@@ -32,33 +32,33 @@ export function renderDealTable(state: GameState, human: Civilization, rival: Ci
     gold.step = '1';
     gold.max = String(Math.floor(owner.gold));
     gold.value = '0';
-    gold.setAttribute('aria-label', heading + ' in gold');
+    gold.setAttribute('aria-label', heading + ' 금 보유');
     const treasury = document.createElement('small');
-    treasury.textContent = owner.gold + ' available';
+    treasury.textContent = owner.gold + ' 가능';
     label.append('Gold', gold, treasury);
     field.replaceChildren(legend, label);
     const chart = document.createElement('input'), chartLabel = document.createElement('label');
     const tiles = newChartTiles(state, owner, owner.id === human.id ? rival : human);
     chart.type = 'checkbox';
-    chart.setAttribute('aria-label', heading + ' survey charts');
+    chart.setAttribute('aria-label', heading + ' 측량 지도');
     chart.disabled = !tiles;
     chartLabel.className = 'dip-good dip-charts';
     const chartArt = document.createElement('img');
     chartArt.alt = ''; chartArt.src = '/assets/diplomacy/survey-charts.webp';
-    chartLabel.append(chart, chartArt, 'Survey charts');
+    chartLabel.append(chart, chartArt, '측량 지도');
     const chartCount = document.createElement('small');
-    chartCount.textContent = tiles ? tiles + ' new ' + (tiles === 1 ? 'tile' : 'tiles') : 'Already mapped';
+    chartCount.textContent = tiles ? tiles + ' 새 타일 ' + (tiles === 1 ? 'tile' : 'tiles') : '이미 탐사됨';
     chartLabel.append(chartCount);
     field.append(chartLabel);
     const pair = relation(state, human.id, rival.id);
     const hasActiveEmbargo = (pair.embargoes?.[owner.id] ?? 0) > state.turn;
     const embargo = document.createElement('input');
     embargo.type = 'checkbox';
-    embargo.setAttribute('aria-label', heading + ' lift embargo');
+    embargo.setAttribute('aria-label', heading + ' 금수 해제');
     if (hasActiveEmbargo) {
       const embLabel = document.createElement('label');
       embLabel.className = 'dip-good dip-embargo';
-      embLabel.append(embargo, 'Lift embargo');
+      embLabel.append(embargo, '금수 해제');
       field.append(embLabel);
     }
     const checks = new Map<ResourceId, HTMLInputElement>();
@@ -77,7 +77,7 @@ export function renderDealTable(state: GameState, human: Civilization, rival: Ci
       copies.textContent = '×' + amount;
       line.append(check, img, res.name, copies);
       // What the good does, and whether this side can spare it.
-      const standing = owner.isHuman ? holdingText(resourceHolding(state, owner.id, res.id)) : (amount > 1 ? 'they have spares' : 'their only copy');
+      const standing = owner.isHuman ? holdingText(resourceHolding(state, owner.id, res.id)) : (amount > 1 ? '여분 있음' : '유일한 보유분');
       line.dataset.tip = res.name + ': ' + resourceUse(res.id) + ' · ' + standing;
       check.setAttribute('aria-description', resourceUse(res.id) + '; ' + standing);
       const row = document.createElement('div');
@@ -89,7 +89,7 @@ export function renderDealTable(state: GameState, human: Civilization, rival: Ci
     if (!checks.size) {
       const empty = document.createElement('small');
       empty.className = 'dip-no-goods';
-      empty.textContent = 'No resources to export';
+      empty.textContent = '수출할 자원 없음';
       field.append(empty);
     }
     return { gold, write: (side: DealSide) => {
@@ -104,8 +104,8 @@ export function renderDealTable(state: GameState, human: Civilization, rival: Ci
       resources: [...checks].filter(([, check]) => check.checked).map(([resource]) => resource),
     }) };
   }
-  const give = column('#dip-give', 'You offer', human);
-  const ask = column('#dip-ask', CIVS_BY_ID[rival.templateId]!.name + ' offers', rival);
+  const give = column('#dip-give', '내 제안', human);
+  const ask = column('#dip-ask', CIVS_BY_ID[rival.templateId]!.name + '의 제안', rival);
   const verdict = form.querySelector<HTMLElement>('#dip-offer')!;
   const submit = form.querySelector<HTMLButtonElement>('#dip-trade')!;
   const counter = form.querySelector<HTMLButtonElement>('#dip-counter')!;
@@ -116,26 +116,26 @@ export function renderDealTable(state: GameState, human: Civilization, rival: Ci
     if (rivalIsHuman) {
       const invalid = validateDealTerms(state, human.id, rival.id, draft);
       submit.disabled = !!invalid;
-      submit.textContent = 'Send proposal';
+      submit.textContent = '제안 보내기';
       counter.hidden = true;
-      verdict.textContent = invalid ?? ('Proposal will await ' + CIVS_BY_ID[rival.templateId]!.name + '’s response.');
+      verdict.textContent = invalid ?? ('제안은 응답을 기다립니다: ' + CIVS_BY_ID[rival.templateId]!.name + '');
       return;
     }
     const result = assessDeal(state, human.id, rival.id, draft);
     submit.disabled = !result.accepted;
     const gift = !draft.request.gold && !draft.request.resources.length && !draft.request.charts && !draft.request.liftEmbargo;
-    submit.textContent = result.accepted && gift ? 'Send gift' : 'Propose deal';
+    submit.textContent = result.accepted && gift ? '선물 보내기' : '거래 제안';
     const net = draft.offer.gold - draft.request.gold + result.shortfall;
     const balanced = { offer: { ...draft.offer, gold: Math.max(0, net) }, request: { ...draft.request, gold: Math.max(0, -net) } };
     const canCounter = result.shortfall > 0 && (balanced.request.gold > 0 || balanced.request.resources.length > 0 || balanced.request.charts || balanced.request.liftEmbargo) &&
       assessDeal(state, human.id, rival.id, balanced).accepted;
     counter.hidden = !canCounter;
-    counter.textContent = 'Use counteroffer';
+    counter.textContent = '수정 제안 사용';
     let feedback = result.reason;
     if (result.shortfall) feedback += canCounter
-      ? ' They would agree if ' + (net > 0 ? 'you paid ' + net + ' gold.' : net < 0 ? 'they paid ' + -net + ' gold.' : 'the goods traded hands without gold.')
-      : ' Reduce your request or offer more goods.';
-    verdict.textContent = (result.accepted ? 'Draft · ' : '') + feedback;
+      ? ' 상대는 다음 조건이면 동의합니다: ' + (net > 0 ? '당신이 지급: ' + net + ' 금.' : net < 0 ? '상대가 지급: ' + -net + ' 금.' : '금 없이 물자만 교환.')
+      : ' 요구를 줄이거나 물자를 더 제안하세요.';
+    verdict.textContent = (result.accepted ? '초안 · ' : '') + feedback;
     counter.onclick = () => {
       give.gold.value = String(balanced.offer.gold);
       ask.gold.value = String(balanced.request.gold);
@@ -148,7 +148,7 @@ export function renderDealTable(state: GameState, human: Civilization, rival: Ci
   const recommended = rivalIsHuman ? undefined : merchantOffer(state, human, rival);
   suggestion.hidden = !recommended;
   if (recommended) {
-    suggestion.textContent = 'Review offer · ' + describeSide(recommended.offer) + ' for ' + describeSide(recommended.request);
+    suggestion.textContent = '제안 검토 · ' + describeSide(recommended.offer) + ' 대가 ' + describeSide(recommended.request);
     suggestion.onclick = () => { give.write(recommended.offer); ask.write(recommended.request); review(); submit.focus(); };
   }
   form.onsubmit = e => {

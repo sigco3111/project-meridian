@@ -1,16 +1,16 @@
 [
   {
     "id": "granaries",
-    "name": "Bread for Thebes",
+    "name": "테베의 빵",
     "player": "egypt",
     "rival": "greece",
     "seed": 34,
     "world": "Frontier",
-    "theme": "City building",
+    "theme": "도시 건설",
     "image": "/assets/city-ledger/projects/granary.webp",
-    "brief": "Families are gathering at Thebes for the next harvest. Give the town a permanent grain store and enough food to support them. The same households work the fields and supply the building crew. Decide when the harvest can spare them.",
-    "hint": "Open Thebes and queue a Granary under Production. Under Citizens, set Governor focus to Food so the city grows faster.",
-    "ending": "The granary doors open on a harvest that can feed a growing Thebes.",
+    "brief": "다음 수확을 위해 가족들이 테베로 모이고 있습니다. 도시에 영구적인 곡물 저장고와 이들을 부양할 충분한 식량을 마련하세요. 같은 가구가 밭을 일구고 건설 인력도 댑니다. 수확이 언제 여력을 낼 수 있을지 판단하세요.",
+    "hint": "테베를 열어 생산에서 곡물 창고를 대기시키세요. 시민 항목에서 총독 중점을 식량으로 설정해 도시가 더 빨리 성장하게 하세요.",
+    "ending": "곡물 창고의 문이 열리고, 성장하는 테베를 먹일 수확이 드러납니다.",
     "techs": [
       "pottery"
     ],
@@ -24,12 +24,12 @@
     "goals": [
       {
         "metric": "granary",
-        "label": "Build a Granary in Thebes",
+        "label": "테베에 곡물 창고 건설",
         "target": 1
       },
       {
         "metric": "population",
-        "label": "Grow Thebes to 3 population",
+        "label": "테베를 인구 3으로 성장",
         "target": 3
       }
     ],
@@ -41,16 +41,16 @@
   },
   {
     "id": "soundings",
-    "name": "Beyond the Soundings",
+    "name": "측심 너머로",
     "player": "england",
     "rival": "egypt",
     "seed": 31,
     "world": "Archipelago",
-    "theme": "Exploration",
+    "theme": "탐험",
     "image": "/assets/units/galley/frames/idle_se.png",
-    "brief": "London starts with Alphabet, Writing and a coastal Galley. Survey the islands and learn to steer by the stars to bring your ship into open ocean. A voyage along the shallows can fill in your chart while the scholars work.",
-    "hint": "Research Celestial Navigation. While London studies the stars, move your Galley along the coast to reveal water. Once the discovery is complete, move onto an Ocean tile and end your turn there.",
-    "ending": "Your charts now reach beyond the coastal shallows. English captains can steer by the stars.",
+    "brief": "런던은 알파벳과 문자, 연안 갤리선을 가지고 시작합니다. 섬들을 측량하고 별로 항해하는 법을 배워 배를 대양으로 이끄세요. 학자들이 일하는 동안 얕은 바다를 따라 항해하며 지도를 채울 수 있습니다.",
+    "hint": "천문 항해술을 연구하세요. 런던이 별을 연구하는 동안 갤리선을 해안을 따라 움직여 바다를 밝히세요. 발견이 완료되면 대양 타일로 이동해 그곳에서 턴을 마치세요.",
+    "ending": "이제 지도가 연안의 얕은 바다 너머까지 닿습니다. 잉글랜드 선장들이 별로 항해할 수 있습니다.",
     "techs": [
       "alphabet",
       "writing"
@@ -70,12 +70,12 @@
     "goals": [
       {
         "metric": "water",
-        "label": "Chart 55 Coast or Ocean tiles",
+        "label": "해안 또는 대양 타일 55개 측량",
         "target": 55
       },
       {
         "metric": "ocean",
-        "label": "Finish the turn with a ship on Ocean",
+        "label": "배를 대양에 둔 채 턴 종료",
         "target": 1
       }
     ],
@@ -88,16 +88,16 @@
   },
   {
     "id": "standards",
-    "name": "Standards at Athens",
+    "name": "아테네의 군기",
     "player": "rome",
     "rival": "greece",
     "seed": 31,
     "world": "Pangaea",
-    "theme": "Siege warfare",
+    "theme": "공성전",
     "image": "/assets/armies/portraits/swordsman.webp",
-    "brief": "Your legion has reached Athens, but Rome is a long march away. Take the Greek capital and settle a Roman outpost within four tiles of Athens to secure the frontier. Your archers can break a garrison, but only troops on the ground can keep the road home open.",
-    "hint": "Use the Archers to weaken Athens, then attack with the Legion army to occupy it. Send the Settler from Rome toward Athens. Found the outpost on unclaimed land three or four tiles from the city, clear of other towns.",
-    "ending": "A Roman town now stands on the approach to Athens. From the new outpost to the old capital, your frontier holds.",
+    "brief": "군단이 아테네에 도착했지만 로마는 먼 행군 거리에 있습니다. 그리스 수도를 점령하고 아테네에서 4타일 안에 로마 전초 기지를 세워 변경을 확보하세요. 궁수가 주둔군을 무너뜨릴 수 있지만, 귀환길은 지상 병력만이 지킬 수 있습니다.",
+    "hint": "궁수로 아테네를 약화시킨 뒤 군단으로 공격해 점령하세요. 로마의 정착민을 아테네 쪽으로 보내세요. 다른 도시와 겹치지 않는, 도시에서 3~4타일 떨어진 미점유지에 전초 기지를 세우세요.",
+    "ending": "이제 아테네로 가는 길목에 로마 도시가 섰습니다. 새 전초 기지에서 옛 수도까지, 변경이 유지됩니다.",
     "techs": [
       "bronze_working",
       "iron_working"
@@ -133,17 +133,17 @@
     "goals": [
       {
         "metric": "rome",
-        "label": "Keep control of Rome",
+        "label": "로마 통제 유지",
         "target": 1
       },
       {
         "metric": "athens",
-        "label": "Capture and hold Athens",
+        "label": "아테네 점령 및 유지",
         "target": 1
       },
       {
         "metric": "outpost",
-        "label": "Found and hold a Roman outpost within 4 tiles of Athens",
+        "label": "아테네 4타일 안에 로마 전초 기지 건설 및 유지",
         "target": 1
       }
     ],
@@ -156,16 +156,16 @@
   },
   {
     "id": "shrines",
-    "name": "The Two Sanctuaries",
+    "name": "두 개의 성소",
     "player": "egypt",
     "rival": "greece",
     "seed": 31,
     "world": "Pangaea",
-    "theme": "Settlement & culture",
+    "theme": "정착과 문화",
     "image": "/assets/city-ledger/projects/temple.webp",
-    "brief": "Thebes has promised the southern villages a festival of their own. A Settler waits on the southern plain. Choose where the second town will stand and divide the building work between the two towns.",
-    "hint": "Found a town with the Settler south of Thebes, or scout a more productive site nearby. Queue a Temple in each town. A Festival of Arts at either Temple can help that town reach 60 culture.",
-    "ending": "Two temple lamps burn on the plain. Musicians can now follow the festival from one town to the next.",
+    "brief": "테베가 남쪽 마을들에 그들만의 축제를 약속했습니다. 정착민이 남쪽 평원에서 기다립니다. 두 번째 도시가 설 자리를 고르고 건설 일을 두 도시에 나누세요.",
+    "hint": "테베 남쪽에서 정착민으로 도시를 세우거나 근처의 더 생산적인 곳을 정찰하세요. 각 도시에 신전을 대기시키세요. 어느 신전에서든 예술 축제를 열면 그 도시가 문화 60에 도달하는 데 도움이 됩니다.",
+    "ending": "평원에 두 신전의 등불이 켜졌습니다. 이제 음악가들이 축제를 따라 도시에서 도시로 오갈 수 있습니다.",
     "techs": [],
     "units": [
       {
@@ -187,12 +187,12 @@
     "goals": [
       {
         "metric": "temples",
-        "label": "Hold two cities with a Temple",
+        "label": "신전 보유 도시 2곳 유지",
         "target": 2
       },
       {
         "metric": "culture",
-        "label": "Reach 60 culture in one city",
+        "label": "한 도시에서 문화 60 달성",
         "target": 60
       }
     ],
@@ -211,16 +211,16 @@
   },
   {
     "id": "riders",
-    "name": "Riders of the Eastern Pass",
+    "name": "동쪽 고개의 기수들",
     "player": "mongolia",
     "rival": "rome",
     "seed": 7,
     "world": "Pangaea",
-    "theme": "Frontier warfare",
+    "theme": "변경 전투",
     "image": "/assets/armies/portraits/horseman.webp",
-    "brief": "Three bands of riders await orders at Karakorum. Raiders have taken the wooded pass just east of town. Their camp is close enough to strike before the bands learn to fight together.",
-    "hint": "Select the stacked Horsemen at Karakorum and form an Army. Move the riders toward the camp at (12, 4). Use the Archer to weaken its defenders before riding in. Keep the mounted Army alive.",
-    "ending": "The riders return through the eastern pass under one standard. The road to Karakorum is open again.",
+    "brief": "세 무리의 기수가 카라코룸에서 명령을 기다립니다. 약탈자들이 도시 바로 동쪽의 수풀 고개를 차지했습니다. 무리들이 함께 싸우는 법을 익히기 전에 치기에 충분히 가까운 야영지입니다.",
+    "hint": "카라코룸에 겹쳐 있는 기마병을 선택해 군단을 편성하세요. 기수들을 (12, 4)의 야영지로 이동시키세요. 돌입 전에 궁수로 수비병을 약화시키세요. 기마 군단을 살려 두세요.",
+    "ending": "기수들이 하나의 군기 아래 동쪽 고개를 지나 돌아옵니다. 카라코룸으로 가는 길이 다시 열렸습니다.",
     "techs": [
       "horseback_riding"
     ],
@@ -249,12 +249,12 @@
     "goals": [
       {
         "metric": "horseArmy",
-        "label": "Field a Horseman Army",
+        "label": "기마병 군단 편성",
         "target": 1
       },
       {
         "metric": "camp",
-        "label": "Clear the eastern camp at (12, 4)",
+        "label": "(12, 4)의 동쪽 야영지 소탕",
         "target": 1
       }
     ],
@@ -273,16 +273,16 @@
   },
   {
     "id": "compact",
-    "name": "The Athenian Compact",
+    "name": "아테네 협약",
     "player": "rome",
     "rival": "greece",
     "seed": 44,
     "world": "Pangaea",
-    "theme": "Trade & diplomacy",
+    "theme": "교역과 외교",
     "image": "/assets/city-ledger/projects/caravan.webp",
-    "brief": "A survey from Rome to Athens has reached the Senate. Athens will receive an envoy, but Rome has yet to outfit a caravan. Keep the court friendly long enough to put merchants on the road.",
-    "hint": "Open Diplomacy with Greece and send a delegation. In Rome, produce a Caravan, then open Trade and send it to Athens. Declare Friendship once Greece views Rome favorably. Both the friendship and the route must be active together.",
-    "ending": "Greek and Roman merchants travel under the seals of both courts. The first road between them belongs to trade.",
+    "brief": "로마에서 아테네까지의 답사가 원로원에 도착했습니다. 아테네는 사절을 받아들이겠지만 로마는 아직 상인을 꾸리지 못했습니다. 상인들을 길에 내보낼 때까지 궁정을 우호적으로 유지하세요.",
+    "hint": "그리스와 외교를 열어 사절단을 보내세요. 로마에서 상인을 생산한 뒤 교역을 열어 아테네로 보내세요. 그리스가 로마를 우호적으로 보면 우호를 선언하세요. 우호와 교역로가 함께 활성화되어야 합니다.",
+    "ending": "그리스와 로마 상인들이 두 궁정의 인장 아래 오갑니다. 둘 사이의 첫 길은 교역의 것입니다.",
     "techs": [
       "currency"
     ],
@@ -296,12 +296,12 @@
     "goals": [
       {
         "metric": "foreignRoute",
-        "label": "Operate a caravan route to Athens",
+        "label": "아테네행 상인 경로 운영",
         "target": 1
       },
       {
         "metric": "friendship",
-        "label": "Hold a declared friendship or alliance with Greece",
+        "label": "그리스와 선언된 우호 또는 동맹 유지",
         "target": 1
       }
     ],
@@ -322,16 +322,16 @@
   },
   {
     "id": "cipher",
-    "name": "The Sealed Dispatch",
+    "name": "봉인된 급서",
     "player": "england",
     "rival": "greece",
     "seed": 18,
     "world": "Pangaea",
-    "theme": "Espionage & research",
+    "theme": "첩보와 연구",
     "image": "/assets/city-ledger/projects/courthouse.webp",
-    "brief": "A courier from Athens brings word of a new Greek legal code. London knows where the archives stand. Your scholars need a copy, and your magistrates want a courthouse to put their discoveries to work.",
-    "hint": "Select Code of Laws in Research. Open Diplomacy with Greece and send a spy to copy research in Athens. An exposed agent still fulfills the dispatch. Finish the discovery, then build a Courthouse in London. If research finishes early, another operation in Athens also counts.",
-    "ending": "The dispatch is filed under seal. London opens its courthouse with a legal code its magistrates can finally consult.",
+    "brief": "아테네의 전령이 그리스의 새 법전 소식을 전합니다. 런던은 기록 보관소의 위치를 압니다. 학자들에게는 사본이 필요하고, 행정관들은 발견을 활용할 법원을 원합니다.",
+    "hint": "연구에서 성문법을 선택하세요. 그리스와 외교를 열어 간첩을 아테네에 보내 연구를 베끼게 하세요. 신원이 드러난 요원도 급서를 완수합니다. 발견을 마친 뒤 런던에 법원을 지으세요. 연구가 일찍 끝나면 아테네에서의 다른 작전도 계산됩니다.",
+    "ending": "급서가 봉인된 채 기록됩니다. 런던이 행정관들이 마침내 참고할 수 있는 법전과 함께 법원을 엽니다.",
     "techs": [
       "writing"
     ],
@@ -345,12 +345,12 @@
     "goals": [
       {
         "metric": "spy",
-        "label": "Dispatch a spy to Athens",
+        "label": "아테네에 간첩 파견",
         "target": 1
       },
       {
         "metric": "courthouse",
-        "label": "Build a Courthouse in London",
+        "label": "런던에 법원 건설",
         "target": 1
       }
     ],
@@ -370,16 +370,16 @@
   },
   {
     "id": "exchange",
-    "name": "A Fair on the Agora",
+    "name": "아고라의 장터",
     "player": "greece",
     "rival": "egypt",
     "seed": 21,
     "world": "Pangaea",
-    "theme": "Commerce",
+    "theme": "상업",
     "image": "/assets/city-ledger/projects/market.webp",
-    "brief": "Athens has a charter to hold a fair, but the stalls and countinghouse still have to be built. Every drachma spent rushing construction delays the reserve the city has promised its merchants.",
-    "hint": "Build a Market in Athens. When it opens, queue a Trade Fair under city projects. Fairs pay into the treasury. Switch citizens between Production and Trade to finish the fair and retain 180 gold.",
-    "ending": "The stalls empty at dusk. The merchants leave Athens with paid accounts and enough capital to return next season.",
+    "brief": "아테네는 장터를 열 특허를 받았지만 노점과 회계소는 아직 지어야 합니다. 건설을 서두르는 데 쓰는 드라크마 하나하나가 도시가 상인들에게 약속한 준비금을 늦춥니다.",
+    "hint": "아테네에 시장을 지으세요. 문을 열면 도시 프로젝트에서 무역 박람회를 대기시키세요. 박람회는 금고에 수익을 냅니다. 시민을 생산과 교역 사이에서 바꿔 박람회를 마치고 금 180을 남기세요.",
+    "ending": "해질녘 노점이 비워집니다. 상인들은 결제된 장부와 다음 시즌에 돌아올 충분한 자본을 가지고 아테네를 떠납니다.",
     "techs": [
       "currency"
     ],
@@ -393,12 +393,12 @@
     "goals": [
       {
         "metric": "fair",
-        "label": "Complete a Trade Fair in Athens",
+        "label": "아테네에서 무역 박람회 완료",
         "target": 1
       },
       {
         "metric": "reserve",
-        "label": "Keep 180 gold in the treasury",
+        "label": "금고에 금 180 유지",
         "target": 180
       }
     ],
@@ -415,16 +415,16 @@
   },
   {
     "id": "railway",
-    "name": "The Washington Main Line",
+    "name": "워싱턴 간선",
     "player": "america",
     "rival": "england",
     "seed": 50,
     "world": "Pangaea",
-    "theme": "Industrial logistics",
+    "theme": "산업 물류",
     "image": "/assets/city-ledger/projects/factory.webp",
-    "brief": "Washington has a coal supply and New York has freight waiting in its yards. A caravan is ready at the capital, but there is no roadbed yet. Your job is to deliver a working rail service between the two cities.",
-    "hint": "In Washington, open Trade and send the waiting caravan to New York. Let it lay the road, then choose Commission railway on that route. Keep Coal connected and gold available until the route shows rail freight.",
-    "ending": "A freight manifest reaches Washington from New York with every wagon accounted for. The two cities now share a working main line.",
+    "brief": "워싱턴에는 석탄 공급이 있고 뉴욕에는 조차장에서 기다리는 화물이 있습니다. 상인은 수도에서 준비됐지만 아직 노반이 없습니다. 두 도시 사이에 작동하는 철도 서비스를 완성하는 것이 임무입니다.",
+    "hint": "워싱턴에서 교역을 열어 대기 중인 상인을 뉴욕으로 보내세요. 도로를 놓게 한 뒤 그 경로에서 철도 부설 의뢰를 선택하세요. 경로에 철도 화물이 표시될 때까지 석탄 연결과 금을 유지하세요.",
+    "ending": "모든 화차가 기재된 화물 명세서가 뉴욕에서 워싱턴에 도착합니다. 이제 두 도시는 작동하는 간선을 공유합니다.",
     "techs": [
       "railroads"
     ],
@@ -438,12 +438,12 @@
     "goals": [
       {
         "metric": "domesticRoute",
-        "label": "Operate the Washington–New York caravan",
+        "label": "워싱턴–뉴욕 상인 운영",
         "target": 1
       },
       {
         "metric": "freight",
-        "label": "Run powered freight over the completed line",
+        "label": "완성된 노선에서 동력 화물 운행",
         "target": 1
       }
     ],
@@ -471,16 +471,16 @@
   },
   {
     "id": "flight",
-    "name": "The Last Launch Window",
+    "name": "마지막 발사 창",
     "player": "america",
     "rival": "greece",
     "seed": 12,
     "world": "Pangaea",
-    "theme": "Space engineering",
+    "theme": "우주 공학",
     "image": "/assets/city-ledger/projects/propulsion.webp",
-    "brief": "Washington has finished Apollo. New York has a second factory, but neither workshop has assembled flight hardware. Divide the four modules between your cities while the ground crews prepare for launch.",
-    "hint": "Open Production in each city. Assign different modules to the two workshops. Each finished module counts empire-wide. Keep Washington and its Apollo Program under your control until the fourth module is ready.",
-    "ending": "The final life-support checks come back green. The crews sign off on a complete spacecraft and hand it to flight control.",
+    "brief": "워싱턴이 아폴로를 완성했습니다. 뉴욕에는 두 번째 공장이 있지만 어느 작업장도 비행 하드웨어를 조립하지 않았습니다. 지상 작업반이 발사를 준비하는 동안 4개 모듈을 도시들에 나누세요.",
+    "hint": "각 도시에서 생산을 여세요. 두 작업장에 서로 다른 모듈을 배정하세요. 완성된 모듈은 제국 전체 기준으로 계산됩니다. 네 번째 모듈이 준비될 때까지 워싱턴과 아폴로 계획을 통제하세요.",
+    "ending": "마지막 생명 유지 점검이 정상으로 돌아옵니다. 작업반은 완성된 우주선을 승인하고 비행 관제에 넘깁니다.",
     "techs": [
       "space_flight"
     ],
@@ -494,12 +494,12 @@
     "goals": [
       {
         "metric": "apolloHome",
-        "label": "Hold Washington and its Apollo Program",
+        "label": "워싱턴과 아폴로 계획 유지",
         "target": 1
       },
       {
         "metric": "modules",
-        "label": "Complete all four different spacecraft modules",
+        "label": "서로 다른 우주선 모듈 4개 모두 완성",
         "target": 4
       }
     ],

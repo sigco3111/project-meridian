@@ -72,7 +72,7 @@ function summary(id: string, campaignId: string, state: GameState, name?: string
   const civilization = civilizationName(state);
   const scenarioName = state.scenarioId && scenarioById(state.scenarioId)?.name;
   return {id, campaignId, civilization, ...(scenarioName && {scenarioName}), turn: state.turn, seed: state.seed, updated: Date.now(),
-    name: name ?? (id === campaignId ? scenarioName ?? civilization + ' campaign' : 'Manual save')};
+    name: name ?? (id === campaignId ? scenarioName ?? civilization + ' 캠페인' : '수동 저장')};
 }
 
 function serialize({state, history, tutorial}: CampaignSave) {
@@ -83,7 +83,7 @@ function decode(data: GameState & {eventHistory?: unknown; tutorial?: unknown}):
   const { eventHistory, tutorial, ...rawState } = data;
   const game = restoreGameState(rawState);
   if (game.civs.filter(c => c.isHuman && c.templateId !== 'barbarians').length !== 1)
-    throw new Error('No playable civilization');
+    throw new Error('플레이 가능한 문명이 없습니다');
   const history = restoreHistory(eventHistory, game);
   return {state: game, history, tutorial: typeof tutorial === 'string' ? tutorial : undefined};
 }
@@ -93,7 +93,7 @@ async function transaction<T>(mode: IDBTransactionMode, action: (store: IDBObjec
   try {
     return await new Promise<T>((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, mode);
-      tx.onabort = () => reject(tx.error ?? new Error('Save operation interrupted'));
+      tx.onabort = () => reject(tx.error ?? new Error('저장 작업이 중단되었습니다'));
       try {
         const result = action(tx.objectStore(STORE_NAME));
         tx.oncomplete = () => resolve(result());
@@ -130,7 +130,7 @@ export async function loadCampaign(id: string): Promise<CampaignSave | null> {
   });
   if (raw === undefined) return null;
   const json = await decompressValue(raw);
-  if (!json) throw new Error('Unreadable save format');
+  if (!json) throw new Error('읽을 수 없는 저장 형식입니다');
   return decode(JSON.parse(json));
 }
 
@@ -216,7 +216,7 @@ export function saveFile(info: SaveInfo, game: CampaignSave) {
 export async function importSaveFile(file: File) {
   const data = JSON.parse(await file.text());
   if (data?.format !== 'project-meridian' || data.version !== 1 || !data.campaign)
-    throw new Error('Unsupported save file');
+    throw new Error('지원하지 않는 저장 파일입니다');
   const game = decode(data.campaign);
   const name = (typeof data.name === 'string' && data.name.trim().slice(0, 80)) || civilizationName(game.state);
   await saveGameState(newSlot('save'), game.state, game.history, game.tutorial, newSlot('campaign'), name);

@@ -100,10 +100,10 @@ export class VictoryPanel {
     if (!races.length) return;
     const group = document.createElement('section');
     group.className = 'alert-group alert-deadlines';
-    group.setAttribute('aria-label', 'Rival victory deadlines');
+    group.setAttribute('aria-label', '라이벌 승리 기한');
     const head = document.createElement('div');
     head.className = 'alert-group-head';
-    head.textContent = 'Rival deadlines';
+    head.textContent = '라이벌 기한';
     group.append(head);
     const icons: Record<RivalDeadline['path'], string> = {
       tech: '/assets/ui/icons/frames/science.png',
@@ -127,7 +127,7 @@ export class VictoryPanel {
       const delayMatch = detail.match(/\(([^)]+)\)/);
       const cleanDetail = detail.replace(/\s*\([^)]+\)/, '');
       const headline = document.createElement('strong');
-      headline.textContent = who + (race.path === 'tech' ? ' · Spaceship' : race.path === 'economic' ? ' · World Bank' : ' · UN Assembly');
+      headline.textContent = who + (race.path === 'tech' ? ' · 우주선' : race.path === 'economic' ? ' · 세계 은행' : ' · UN 총회');
       const sub = document.createElement('small');
       const shortDetail = cleanDetail.replace(/^(Ship|World Bank|UN Assembly)\s+/i, '');
       const capDetail = shortDetail ? shortDetail[0]!.toUpperCase() + shortDetail.slice(1) : cleanDetail;
@@ -157,7 +157,7 @@ export class VictoryPanel {
       const row = element('li'), target = race.location;
       row.append(element('strong', race.title), element('p', race.rule));
       if (target) {
-        const locate = element('button', 'Locate ' + target.name);
+        const locate = element('button', '지도에서 찾기: ' + target.name);
         locate.type = 'button';
         locate.className = 'hud-btn';
         locate.onclick = () => {
@@ -166,7 +166,7 @@ export class VictoryPanel {
           this.locate(target.pos);
         };
         row.append(locate);
-      } else row.append(element('small', 'Scout the capital or obtain its location through diplomacy.'));
+      } else row.append(element('small', '수도를 정찰하거나 외교로 위치를 알아내세요.'));
       return row;
     }));
   }
@@ -199,22 +199,22 @@ export class VictoryPanel {
     const tracker = document.getElementById('scenario-tracker')!;
     tracker.hidden = !state.scenarioId || !!state.winner || isEliminated(state,human);
     this.toggle.setAttribute('aria-controls',state.scenarioId ? 'scenario-atlas' : 'victory-screen');
-    this.toggle.dataset.tip = state.scenarioId ? 'Review your scenario objectives and first orders.' :
-      'See the ways to win. Pin one to track your progress while you play.';
+    this.toggle.dataset.tip = state.scenarioId ? '시나리오 목표와 첫 명령을 검토하세요.' :
+      '승리하는 방법을 확인하세요. 하나를 고정해 플레이 중 진행을 추적하세요.';
     if (state.scenarioId) {
       const map = document.getElementById('pinned-victories')!;
       map.hidden = tracker.hidden;
       for (const pin of map.querySelectorAll<HTMLButtonElement>('[data-tracked-path]')) pin.hidden = true;
       tracker.querySelector('strong')!.textContent = scenarioById(state.scenarioId)!.name;
       const goal = scenarioProgress(state).find(g => !g.done);
-      tracker.querySelector('span')!.textContent = goal ? goal.label + (goal.target > 1 ? ' · '+goal.value+'/'+goal.target : '') : 'End your turn to finish';
+      tracker.querySelector('span')!.textContent = goal ? goal.label + (goal.target > 1 ? ' · '+goal.value+'/'+goal.target : '') : '턴을 끝내 완료하세요';
       return;
     }
     this.tracking.render(state, this.screen.open ? this.path : undefined);
     if (!this.screen.open) return;
     this.showRaces(rivalDeadlines(state, human));
     const civName = CIVS_BY_ID[human.templateId]!.name;
-    document.getElementById('victory-date')!.textContent = civName + ' · Turn ' + state.turn + ' · ' + campaignDate(state);
+    document.getElementById('victory-date')!.textContent = civName + ' · 턴 ' + state.turn + ' · ' + campaignDate(state);
     const overview = document.getElementById('victory-overview')!;
     overview.innerHTML = state.conquestOnly
       ? '<strong>Total conquest:</strong> Control every city to win the campaign.'
@@ -240,7 +240,7 @@ export class VictoryPanel {
       box.querySelector('p')!.textContent = ship.nextStep;
       const button = box.querySelector('button')!;
       button.hidden = false;
-      button.textContent = 'Review ' + BUILDINGS_BY_ID[order.itemId]!.name + ' in ' + state.cities[order.cityId]!.name;
+      button.textContent = '검토: ' + BUILDINGS_BY_ID[order.itemId]!.name + ' — 도시: ' + state.cities[order.cityId]!.name;
       button.onclick = () => { this.close(); this.reviewProduction(order.cityId, order.itemId); };
     } else if (!box.hidden && this.path !== 'domination') {
       const project = BUILDINGS_BY_ID[pathPrograms[this.path]]!;
@@ -251,22 +251,22 @@ export class VictoryPanel {
       const known = !project.unlockTech || human.unlockedTechs.includes(project.unlockTech);
       const item = host ? project : venue;
       box.querySelector('p')!.textContent = [
-        project.name + ' · ' + project.cost + ' production for ' + programReward(project.id) + '.',
-        this.path === 'cultural' ? 'Counts toward your next Great Person.' : '',
-        !known ? 'Research ' + TECHS_BY_ID[project.unlockTech!]!.name + ' to unlock the ' + venue.name + '.' :
-          !host ? 'Build a ' + venue.name + ' to host it.' :
-          (host.programReadyTurn?.[project.id] ?? 0) > state.turn ? 'The ' + venue.name + ' in ' + host.name + ' rests until turn ' + host.programReadyTurn![project.id] + '.' : '',
-        'Each ' + venue.name + ' rests ' + project.program!.cooldownTurns + ' turns between performances.',
+        project.name + ' · ' + project.cost + ' 생산, 대상: ' + programReward(project.id) + '.',
+        this.path === 'cultural' ? '다음 위인에 반영됩니다.' : '',
+        !known ? '연구: ' + TECHS_BY_ID[project.unlockTech!]!.name + ' — 해금: ' + venue.name + '.' :
+          !host ? '건설: ' + venue.name + ' — 이를 개최할 곳.' :
+          (host.programReadyTurn?.[project.id] ?? 0) > state.turn ? '' + venue.name + ' — 도시: ' + host.name + '은(는) 턴까지 휴식: ' + host.programReadyTurn![project.id] + '.' : '',
+        '각 ' + venue.name + '은(는) 휴식: ' + project.program!.cooldownTurns + '턴 (공연 사이).',
       ].filter(Boolean).join(' ');
       const button = box.querySelector('button')!;
       button.hidden = !city || !known;
-      button.textContent = 'Review ' + item.name + ' in ' + (city?.name ?? '');
+      button.textContent = '검토: ' + item.name + ' — 도시: ' + (city?.name ?? '');
       button.onclick = city && known ? () => { this.close(); this.reviewProduction(city.id, item.id); } : null;
     }
     document.getElementById('victory-path-name')!.textContent = path.name;
     const gpThreshold = greatPersonThreshold(human);
     document.getElementById('victory-rule')!.textContent = this.path === 'cultural'
-      ? path.rule + ' Next Great Person: ' + Math.floor(human.greatPersonCulture ?? 0) + ' / ' + gpThreshold + ' empire culture.'
+      ? path.rule + ' 다음 위인: ' + Math.floor(human.greatPersonCulture ?? 0) + ' / ' + gpThreshold + ' 제국 문화.'
       : path.rule;
     document.getElementById('victory-race')!.textContent = rivalRaceText(rivalRace(state, human, this.path));
     const government = document.getElementById('victory-government')!;
@@ -276,7 +276,7 @@ export class VictoryPanel {
     const reform = suited && suited.id !== human.governmentId ? governmentBlock(state, human, suited.id) : undefined;
     if (reform) government.append(' ' + reform);
     else if (suited && suited.id !== human.governmentId && !state.conquestOnly) {
-      const adopt = element('button', 'Adopt ' + suited.name);
+      const adopt = element('button', '채택: ' + suited.name);
       adopt.type = 'button';
       adopt.className = 'hud-btn';
       adopt.onclick = () => { this.adoptGovernment(suited.id); this.render(); };
@@ -287,7 +287,7 @@ export class VictoryPanel {
     document.getElementById('victory-requirements')!.replaceChildren(...report.steps.map(step => {
       const row = element('li'), mark = element('img');
       mark.src = '/assets/ui/folio/' + (step.done ? 'checked' : 'socket') + '.webp';
-      mark.alt = step.done ? 'Complete' : 'Outstanding';
+      mark.alt = step.done ? '달성' : '미달성';
       row.append(mark, element('span', step.label), element('strong', step.status));
       return row;
     }));
@@ -312,7 +312,7 @@ export class VictoryPanel {
       meter.max = Math.max(1, report.measure.target);
       meter.value = report.measure.value;
       meter.setAttribute('aria-label', report.measure.label);
-      text.append(element('strong', CIVS_BY_ID[c.templateId]!.name + (c === human ? ' · You' : '')),
+      text.append(element('strong', CIVS_BY_ID[c.templateId]!.name + (c === human ? ' · 당신' : '')),
         element('span', report.standing), meter);
       row.append(portrait, text);
       return row;

@@ -1,44 +1,44 @@
 [
   {
     "id": "rome",
-    "name": "Rome",
+    "name": "로마",
     "color": "#b83227",
     "alwaysOnTrait": {
-      "name": "All Roads Lead to Rome",
-      "description": "+1 Culture in the capital."
+      "name": "모든 길은 로마로 통한다",
+      "description": "수도에서 문화 +1."
     },
     "eraBonuses": {
-      "ancient": "Free Writing",
+      "ancient": "문자 무료",
       "medieval": "+1 Attack for Legions/Armies",
-      "industrial": "+1 Prod in cities with Factories",
-      "modern": "+1 Attack for Armies"
+      "industrial": "공장이 있는 도시에서 생산 +1",
+      "modern": "군단 공격력 +1"
     },
     "startingTechs": [
       "writing"
     ],
     "cityNames": [
-      "Rome",
-      "Veii",
-      "Antium",
-      "Cumae",
-      "Neapolis",
-      "Pompeii",
-      "Ravenna",
-      "Mediolanum",
-      "Ostia",
-      "Arretium",
-      "Aquileia",
-      "Capua",
-      "Tarentum",
-      "Ariminum",
-      "Bononia",
-      "Verona",
-      "Brundisium",
-      "Pisae",
-      "Patavium",
-      "Beneventum"
+      "로마",
+      "베이이",
+      "안티움",
+      "쿠마이",
+      "네아폴리스",
+      "폼페이",
+      "라벤나",
+      "메디올라눔",
+      "오스티아",
+      "아레티움",
+      "아퀼레이아",
+      "카푸아",
+      "타렌툼",
+      "아리미눔",
+      "보노니아",
+      "베로나",
+      "브룬디시움",
+      "피사이",
+      "파타비움",
+      "베네벤툼"
     ],
-    "leader": "Caesar",
+    "leader": "카이사르",
     "personality": {
       "style": "Aggressive",
       "base": 0,
@@ -49,8 +49,8 @@
     "agenda": {
       "like": "strength",
       "dislike": "weakness",
-      "likeLabel": "Respects strong armies",
-      "dislikeLabel": "Disdains weak militaries"
+      "likeLabel": "강한 군대를 존중함",
+      "dislikeLabel": "약한 군사력을 경멸함"
     },
     "effects": {
       "capitalCulture": 1,
@@ -61,42 +61,42 @@
   },
   {
     "id": "egypt",
-    "name": "Egypt",
+    "name": "이집트",
     "color": "#d4a017",
     "alwaysOnTrait": {
-      "name": "Gift of the Nile",
-      "description": "Starts with 1 random Ancient Wonder"
+      "name": "나일의 선물",
+      "description": "무작위 고대 불가사의 1개를 가지고 시작"
     },
     "eraBonuses": {
       "ancient": "+1 Food on Desert/River",
-      "medieval": "Nile floodplains sustain tall wonder cities",
-      "industrial": "Monumental builders",
-      "modern": "Enduring cultural heritage"
+      "medieval": "나일 범람원이 불가사의 도시를 키워 냄",
+      "industrial": "기념물 건설가",
+      "modern": "영속하는 문화유산"
     },
     "startingTechs": [],
     "cityNames": [
-      "Thebes",
-      "Memphis",
-      "Heliopolis",
-      "Alexandria",
-      "Elephantine",
-      "Byblos",
-      "Giza",
-      "Abydos",
-      "Sais",
-      "Tanis",
-      "Bubastis",
-      "Edfu",
-      "Dendera",
-      "Akhetaten",
-      "Hermopolis",
-      "Esna",
-      "Coptos",
-      "Naukratis",
-      "Avaris",
-      "Kom Ombo"
+      "테베",
+      "멤피스",
+      "헬리오폴리스",
+      "알렉산드리아",
+      "엘레판티네",
+      "비블로스",
+      "기자",
+      "아비도스",
+      "사이스",
+      "타니스",
+      "부바스티스",
+      "에드푸",
+      "덴데라",
+      "아케타텐",
+      "헤르모폴리스",
+      "에스나",
+      "콥토스",
+      "나우크라티스",
+      "아바리스",
+      "콤옴보"
     ],
-    "leader": "Cleopatra",
+    "leader": "클레오파트라",
     "personality": {
       "style": "Builder",
       "base": 1,
@@ -107,58 +107,58 @@
     "agenda": {
       "like": "peace",
       "dislike": "culture_rival",
-      "likeLabel": "Values peaceful builders",
-      "dislikeLabel": "Resents cultural rivals"
+      "likeLabel": "평화로운 건설가를 중시함",
+      "dislikeLabel": "문화 라이벌을 시기함"
     },
     "effects": {
       "startingWonders": [
-        "Pyramids",
-        "Hanging Gardens",
-        "Colossus"
+        "피라미드",
+        "공중정원",
+        "거상"
       ],
       "riverDesertFood": 1
     }
   },
   {
     "id": "greece",
-    "name": "Greece",
+    "name": "그리스",
     "color": "#357db9",
     "alwaysOnTrait": {
-      "name": "Hellenic learning",
-      "description": "Starts with Alphabet and attracts extra Great People"
+      "name": "헬레니즘 학문",
+      "description": "알파벳을 가지고 시작하고 추가 위인을 끌어들임"
     },
     "eraBonuses": {
-      "ancient": "+1 Science on Coast, half-price Libraries (+1 Culture in Libraries)",
-      "medieval": "+2 Defense for Pikemen",
-      "industrial": "+2 Science in Universities",
-      "modern": "+16% Science"
+      "ancient": "해안에서 과학 +1, 도서관 반값(도서관에서 문화 +1)",
+      "medieval": "창병 방어력 +2",
+      "industrial": "대학에서 과학 +2",
+      "modern": "과학 +16%"
     },
     "startingTechs": [
       "alphabet"
     ],
     "cityNames": [
-      "Athens",
-      "Sparta",
-      "Corinth",
-      "Argos",
-      "Delphi",
-      "Megara",
-      "Miletus",
-      "Ephesus",
-      "Knossos",
-      "Rhodes",
-      "Olympia",
-      "Chalcis",
-      "Eretria",
-      "Mytilene",
-      "Phocaea",
-      "Syracuse",
-      "Epidaurus",
-      "Pella",
-      "Larissa",
-      "Samos"
+      "아테네",
+      "스파르타",
+      "코린토스",
+      "아르고스",
+      "델포이",
+      "메가라",
+      "밀레토스",
+      "에페소스",
+      "크노소스",
+      "로도스",
+      "올림피아",
+      "칼키스",
+      "에레트리아",
+      "미틸레네",
+      "포카이아",
+      "시라쿠사",
+      "에피다우로스",
+      "펠라",
+      "라리사",
+      "사모스"
     ],
-    "leader": "Pericles",
+    "leader": "페리클레스",
     "personality": {
       "style": "Scholar",
       "base": 1,
@@ -169,8 +169,8 @@
     "agenda": {
       "like": "science",
       "dislike": "warmonger",
-      "likeLabel": "Admires scientific progress",
-      "dislikeLabel": "Condemns warmongers"
+      "likeLabel": "과학적 진보를 존경함",
+      "dislikeLabel": "전쟁광을 비난함"
     },
     "effects": {
       "coastScience": 1,
@@ -183,42 +183,42 @@
   },
   {
     "id": "mongolia",
-    "name": "Mongolia",
+    "name": "몽골",
     "color": "#288061",
     "alwaysOnTrait": {
-      "name": "Steppe conquest",
-      "description": "Collect gold when you occupy a camp. If it is at least three tiles from every city, it also has a 24% chance to join Mongolia."
+      "name": "초원 정복",
+      "description": "야영지를 점령하면 금을 얻습니다. 모든 도시에서 3타일 이상 떨어져 있다면 24% 확률로 몽골에 귀속됩니다."
     },
     "eraBonuses": {
-      "ancient": "+1 Move for Horsemen",
-      "medieval": "+1 Attack for Knights",
-      "industrial": "+50% conquest gold",
-      "modern": "+1 Tank movement"
+      "ancient": "기마병 이동력 +1",
+      "medieval": "기사 공격력 +1",
+      "industrial": "정복 금 +50%",
+      "modern": "전차 이동력 +1"
     },
     "startingTechs": [],
     "cityNames": [
-      "Karakorum",
-      "Beshbalik",
-      "Turfan",
-      "Kashgar",
-      "Ulaanbaatar",
-      "Khovd",
-      "Uliastai",
-      "Tsetserleg",
-      "Ulaangom",
-      "Sainshand",
-      "Arvaikheer",
-      "Zuunmod",
-      "Bulgan",
-      "Darkhan",
-      "Erdenet",
-      "Bayankhongor",
-      "Dalanzadgad",
-      "Mandalgovi",
-      "Baruun-Urt",
-      "Choir"
+      "카라코룸",
+      "베슈발리크",
+      "투르판",
+      "카슈가르",
+      "울란바토르",
+      "호브드",
+      "울리아스타이",
+      "체체레그",
+      "울란곰",
+      "사인샨드",
+      "아르바이헤르",
+      "준모드",
+      "불간",
+      "다르한",
+      "에르데네트",
+      "바양홍고르",
+      "달란자드가드",
+      "만달고비",
+      "바룬우르트",
+      "초이르"
     ],
-    "leader": "Genghis Khan",
+    "leader": "칭기즈칸",
     "personality": {
       "style": "Aggressive",
       "base": -1,
@@ -229,8 +229,8 @@
     "agenda": {
       "like": "strength",
       "dislike": "weakness",
-      "likeLabel": "Respects formidable armies",
-      "dislikeLabel": "Preys on the weak"
+      "likeLabel": "강력한 군대를 존중함",
+      "dislikeLabel": "약자를 노림"
     },
     "effects": {
       "convertCamps": true,
@@ -242,44 +242,44 @@
   },
   {
     "id": "england",
-    "name": "England",
+    "name": "잉글랜드",
     "color": "#8454a2",
     "alwaysOnTrait": {
-      "name": "Royal Navy & Exchange",
-      "description": "+1 Move for naval units; Settlers train 30% faster; +1 Culture in the capital; +145% Economic Standing."
+      "name": "왕립 해군과 교역",
+      "description": "해상 유닛 이동력 +1; 정착민 생산 30% 빠름; 수도에서 문화 +1; 경제 위상 +145%."
     },
     "eraBonuses": {
-      "ancient": "Free Alphabet (Galleys), +1 Science on Coast, +2 Defense for Archers, 35% cheaper Libraries",
-      "medieval": "Half-cost Navigation, +3 Trade on Coast, +1 Food & +1 Trade on Plains",
-      "industrial": "+3 Prod in cities with Factories, +2 Science in Universities, +1 naval support",
-      "modern": "Coastal trade multiplies with Banks"
+      "ancient": "알파벳 무료(갤리선), 해안에서 과학 +1, 궁수 방어력 +2, 도서관 35% 저렴",
+      "medieval": "항해술 반값, 해안에서 교역 +3, 평원에서 식량 +1과 교역 +1",
+      "industrial": "공장이 있는 도시에서 생산 +3, 대학에서 과학 +2, 해군 지원 +1",
+      "modern": "연안 교역이 은행과 함께 배가됨"
     },
     "startingTechs": [
       "alphabet"
     ],
     "cityNames": [
-      "London",
-      "York",
-      "Oxford",
-      "Bristol",
-      "Canterbury",
-      "Winchester",
-      "Lincoln",
-      "Norwich",
-      "Exeter",
-      "Cambridge",
-      "Dover",
-      "Chester",
-      "Durham",
-      "Gloucester",
-      "Coventry",
-      "Lancaster",
-      "Plymouth",
-      "Portsmouth",
-      "Manchester",
-      "Liverpool"
+      "런던",
+      "요크",
+      "옥스퍼드",
+      "브리스틀",
+      "캔터베리",
+      "윈체스터",
+      "링컨",
+      "노리치",
+      "엑시터",
+      "케임브리지",
+      "도버",
+      "체스터",
+      "더럼",
+      "글로스터",
+      "코번트리",
+      "랭커스터",
+      "플리머스",
+      "포츠머스",
+      "맨체스터",
+      "리버풀"
     ],
-    "leader": "Elizabeth",
+    "leader": "엘리자베스",
     "personality": {
       "style": "Maritime",
       "base": 1,
@@ -290,8 +290,8 @@
     "agenda": {
       "like": "trade",
       "dislike": "embargo",
-      "likeLabel": "Favors trading partners",
-      "dislikeLabel": "Resents trade barriers"
+      "likeLabel": "교역 상대를 선호함",
+      "dislikeLabel": "교역 장벽을 불쾌하게 여김"
     },
     "effects": {
       "navalMove": 1,
@@ -312,44 +312,44 @@
   },
   {
     "id": "america",
-    "name": "America",
+    "name": "아메리카",
     "color": "#25838d",
     "alwaysOnTrait": {
-      "name": "Frontier Enterprise",
-      "description": "Starts with Masonry and a Great Person; trains Settlers 50% faster; attracts Great People faster; +75% Economic Standing."
+      "name": "개척 기업",
+      "description": "석조 기술과 위인을 가지고 시작; 정착민 생산 50% 빠름; 위인을 더 빨리 끌어들임; 경제 위상 +75%."
     },
     "eraBonuses": {
-      "ancient": "+1.5% interest per turn on the first 6,000 gold (stacks with Banking); 25% cheaper Libraries",
-      "medieval": "+1 Food on Plains",
-      "industrial": "+50% factory production; +2 Science in Universities; +1 Culture per Temple",
-      "modern": "25% cheaper unit rush buys"
+      "ancient": "첫 금 6,000에 매 턴 이자 1.5%(은행과 중복); 도서관 25% 저렴",
+      "medieval": "평원에서 식량 +1",
+      "industrial": "공장 생산 +50%; 대학에서 과학 +2; 신전당 문화 +1",
+      "modern": "유닛 즉시 구매 25% 저렴"
     },
     "startingTechs": [
       "masonry"
     ],
     "cityNames": [
-      "Washington",
-      "New York",
-      "Boston",
-      "Philadelphia",
-      "Baltimore",
-      "New Orleans",
-      "Charleston",
-      "Providence",
-      "Pittsburgh",
-      "Detroit",
-      "Cincinnati",
-      "St. Louis",
-      "Chicago",
-      "Atlanta",
-      "San Francisco",
-      "Denver",
-      "Los Angeles",
-      "Seattle",
-      "Minneapolis",
-      "Honolulu"
+      "워싱턴",
+      "뉴욕",
+      "보스턴",
+      "필라델피아",
+      "볼티모어",
+      "뉴올리언스",
+      "찰스턴",
+      "프로비던스",
+      "피츠버그",
+      "디트로이트",
+      "신시내티",
+      "세인트루이스",
+      "시카고",
+      "애틀랜타",
+      "샌프란시스코",
+      "덴버",
+      "로스앤젤레스",
+      "시애틀",
+      "미니애폴리스",
+      "호놀룰루"
     ],
-    "leader": "Lincoln",
+    "leader": "링컨",
     "personality": {
       "style": "Expansionist",
       "base": 2,
@@ -360,8 +360,8 @@
     "agenda": {
       "like": "trade",
       "dislike": "warmonger",
-      "likeLabel": "Values commerce and liberty",
-      "dislikeLabel": "Opposes aggressive conquerors"
+      "likeLabel": "상업과 자유를 중시함",
+      "dislikeLabel": "공격적인 정복자를 반대함"
     },
     "effects": {
       "startingGreatPeople": 1,

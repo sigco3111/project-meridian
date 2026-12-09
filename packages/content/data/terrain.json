@@ -1,7 +1,7 @@
 [
   {
     "id": "grassland",
-    "name": "Grassland",
+    "name": "초원",
     "food": 2,
     "prod": 0,
     "trade": 1,
@@ -9,11 +9,11 @@
     "passable": true,
     "domain": "land",
     "defenseBonus": 0,
-    "notes": "Prime city growth terrain"
+    "notes": "도시 성장에 최적인 지형"
   },
   {
     "id": "plains",
-    "name": "Plains",
+    "name": "평원",
     "food": 1,
     "prod": 1,
     "trade": 1,
@@ -22,11 +22,11 @@
     "domain": "land",
     "defenseBonus": 0,
     "mountedAttackBonus": 0.25,
-    "notes": "Balanced food and production"
+    "notes": "균형 잡힌 식량과 생산"
   },
   {
     "id": "forest",
-    "name": "Forest",
+    "name": "숲",
     "food": 1,
     "prod": 2,
     "trade": 0,
@@ -34,11 +34,11 @@
     "passable": true,
     "domain": "land",
     "defenseBonus": 0.2,
-    "notes": "Strong early production and ambush cover"
+    "notes": "강한 초반 생산과 매복 엄폐"
   },
   {
     "id": "hills",
-    "name": "Hills",
+    "name": "언덕",
     "food": 0,
     "prod": 2,
     "trade": 1,
@@ -46,11 +46,11 @@
     "passable": true,
     "domain": "land",
     "defenseBonus": 0.25,
-    "notes": "Mines and defensive chokepoints"
+    "notes": "광산과 방어 요충지"
   },
   {
     "id": "desert",
-    "name": "Desert",
+    "name": "사막",
     "food": 0,
     "prod": 1,
     "trade": 1,
@@ -58,11 +58,11 @@
     "passable": true,
     "domain": "land",
     "defenseBonus": 0,
-    "notes": "Hosts Oil, Gold, and Oasis (+2 Food)"
+    "notes": "석유, 금, 오아시스(식량 +2)가 나옴"
   },
   {
     "id": "tundra",
-    "name": "Tundra",
+    "name": "툰드라",
     "food": 1,
     "prod": 1,
     "trade": 0,
@@ -70,11 +70,11 @@
     "passable": true,
     "domain": "land",
     "defenseBonus": 0,
-    "notes": "Polar fringes; hosts Fur and Oil"
+    "notes": "극지 가장자리; 모피와 석유가 나옴"
   },
   {
     "id": "mountain",
-    "name": "Mountains",
+    "name": "산맥",
     "food": 0,
     "prod": 0,
     "trade": 0,
@@ -82,11 +82,11 @@
     "passable": false,
     "domain": "impassable",
     "defenseBonus": 0,
-    "notes": "Ranges mark natural borders and can reveal nearby iron or coal. Riflemen and Infantry can climb one peak per turn. Aircraft can fly over."
+    "notes": "산줄기는 천연 경계가 되고 근처의 철이나 석탄을 드러낼 수 있습니다. 소총병과 보병은 턴당 봉우리 하나를 오를 수 있습니다. 항공기는 상공을 지날 수 있습니다."
   },
   {
     "id": "coast",
-    "name": "Coast",
+    "name": "해안",
     "embarkTech": "navigation",
     "food": 1,
     "prod": 0,
@@ -95,11 +95,11 @@
     "passable": true,
     "domain": "naval",
     "defenseBonus": 0.05,
-    "notes": "Galleys carry passengers here. After Navigation, land units can embark independently."
+    "notes": "갤리선이 여기서 승객을 태웁니다. 항해술 이후 육상 유닛이 독자적으로 승선할 수 있습니다."
   },
   {
     "id": "ocean",
-    "name": "Ocean",
+    "name": "대양",
     "food": 0,
     "prod": 0,
     "trade": 1,
@@ -108,6 +108,6 @@
     "domain": "naval",
     "defenseBonus": 0,
     "navalTech": "celestial_navigation",
-    "notes": "Learn Alphabet to launch Galleys, then Writing and Celestial Navigation to sail them across deep ocean. Land units must travel as passengers."
+    "notes": "알파벳을 익혀 갤리선을 띄우고, 문자와 천문 항해술로 깊은 대양을 항해하세요. 육상 유닛은 승객으로만 이동할 수 있습니다."
   }
 ]

@@ -2,11 +2,11 @@ import { CIVS_BY_ID } from '@meridian/content';
 import { atWar, relation, type GameState, type Relation } from '@meridian/sim-core';
 
 export function courtStatus(pair: Relation, turn: number) {
-  if (pair.status === 'war') return 'At war';
-  if (pair.status === 'alliance') return 'Allied';
-  if ((pair.friendshipUntil ?? 0) > turn) return 'Declared friends';
-  if ((pair.denouncedUntil ?? 0) > turn) return 'Denounced';
-  return 'At peace';
+  if (pair.status === 'war') return '전쟁 중';
+  if (pair.status === 'alliance') return '동맹';
+  if ((pair.friendshipUntil ?? 0) > turn) return '선언된 우호국';
+  if ((pair.denouncedUntil ?? 0) > turn) return '규탄 중';
+  return '평화';
 }
 
 export function unitAllegiance(state: GameState, observerId: string, ownerId: string) {
@@ -14,6 +14,6 @@ export function unitAllegiance(state: GameState, observerId: string, ownerId: st
   const civ = owner && CIVS_BY_ID[owner.templateId];
   const pair = relation(state, observerId, ownerId);
   const treaty = atWar(state, observerId, ownerId) ? 'war' : pair.status;
-  const stance = treaty === 'war' ? 'At war' : courtStatus(pair, state.turn);
+  const stance = treaty === 'war' ? '전쟁 중' : courtStatus(pair, state.turn);
   return { name: civ?.name ?? 'Barbarians', color: civ?.color ?? '#a54e39', treaty, stance };
 }

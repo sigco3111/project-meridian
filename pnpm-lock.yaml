@@ -17,6 +17,12 @@ importers:
       '@fontsource-variable/cinzel':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource-variable/noto-sans-kr':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource-variable/noto-serif-kr':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@fontsource-variable/source-sans-3':
         specifier: ^5.3.1
         version: 5.3.1
@@ -235,6 +241,12 @@ packages:
 
   '@fontsource-variable/cinzel@5.3.0':
     resolution: {integrity: sha512-eFcU0TwaAP5QESF2pV8VoOPJJXJ6sSGm/6mXMwqTdMBPAJMaLhfa6oISHuOtFeddsoHP9RYm4Io0j1j3mNEz2Q==}
+
+  '@fontsource-variable/noto-sans-kr@5.3.2':
+    resolution: {integrity: sha512-WdxYhoZ76gVkTyqsRN+9nC+IkfVbeTRmg0lLkm+e7WW4h4bs2wKlRYb8nbbQqKCe+MMwQcYvNgI2vT7lVEsDcw==}
+
+  '@fontsource-variable/noto-serif-kr@5.3.2':
+    resolution: {integrity: sha512-RCOCMgGz5szw5oFrBRpJPhbdSENMnneBDXJaM88a0fMgp2Totv01Frnh+MwMPU9MONR3JY5CeJmLCzdFGZzUUA==}
 
   '@fontsource-variable/source-sans-3@5.3.1':
     resolution: {integrity: sha512-u0p5Z/PM2e1uxYOMiodLM6NVzxHwULcB6Oi7QSr2WU/sdoLBFP/BeOZ3YYHeJ6rHsjPZA1nZweZVaV7sf2MAyQ==}
@@ -776,6 +788,10 @@ snapshots:
     optional: true
 
   '@fontsource-variable/cinzel@5.3.0': {}
+
+  '@fontsource-variable/noto-sans-kr@5.3.2': {}
+
+  '@fontsource-variable/noto-serif-kr@5.3.2': {}
 
   '@fontsource-variable/source-sans-3@5.3.1': {}
 

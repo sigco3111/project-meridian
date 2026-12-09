@@ -37,7 +37,7 @@ async function bootstrap(): Promise<void> {
   const updateSound = () => {
     const icon = '/assets/ui/controls/frames/ctrl_audio_' + (sound.muted ? 'mute' : 'on') + '.png';
     mute.querySelector('img')!.src = titleSound.querySelector('img')!.src = icon;
-    const label = sound.muted ? 'Enable game sounds' : 'Mute game sounds';
+    const label = sound.muted ? '게임 소리 켜기' : '게임 소리 끄기';
     mute.setAttribute('aria-pressed', String(sound.muted));
     mute.setAttribute('aria-label', label);
     mute.dataset.tip = label;
@@ -61,11 +61,11 @@ async function bootstrap(): Promise<void> {
 }
 
 void bootstrap().catch((error) => {
-  console.error('Game startup failed', error);
+  console.error('게임 시작 실패', error);
   const message = document.getElementById('start-status')!;
   message.setAttribute('role', 'alert');
   message.textContent =
-    'The map could not start. Check that graphics acceleration is enabled and reload.';
+    '지도를 시작할 수 없습니다. 그래픽 가속이 켜져 있는지 확인하고 새로고침하세요.';
 });
 
 // Packaged webviews ship their own asset updates with the native application.
@@ -105,7 +105,7 @@ if (
   }
   void navigator.serviceWorker.register('/sw.js').then(reg => updates.watch(reg)).catch(() => {
     const status = document.getElementById('hud-toast')!;
-    status.textContent = 'Offline installation unavailable. The game is available online.';
+    status.textContent = '오프라인 설치를 사용할 수 없습니다. 온라인에서 게임을 이용할 수 있습니다.';
     status.classList.remove('hidden');
   });
 }

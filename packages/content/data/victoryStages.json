@@ -1,29 +1,200 @@
 {
   "domination": [
-    {"id":"foothold","label":"Establish a city","metric":"cities","target":1,"hint":"Use a settler to found a city, or take control of an existing one.","reward":{"gold":10}},
-    {"id":"second_city","label":"Control two cities","metric":"cities","target":2,"hint":"Train a settler for a second city. Conquest and loyalty also count.","reward":{"gold":25}},
-    {"id":"rival_capital","label":"Hold a rival's original capital","metric":"foreignCapital","target":1,"hint":"Scout a rival capital and bring it into your empire through conquest or loyalty.","reward":{"gold":100}},
-    {"id":"majority","label":"Control half the world's cities","metric":"cityShare","target":50,"hint":"Expand your borders and take or found cities until you control at least half.","reward":{"gold":150}}
+    {
+      "id": "foothold",
+      "label": "도시 건설",
+      "metric": "cities",
+      "target": 1,
+      "hint": "정착민으로 도시를 건설하거나 기존 도시를 장악하세요.",
+      "reward": {
+        "gold": 10
+      }
+    },
+    {
+      "id": "second_city",
+      "label": "도시 2곳 통제",
+      "metric": "cities",
+      "target": 2,
+      "hint": "두 번째 도시를 위해 정착민을 생산하세요. 정복과 충성심도 계산됩니다.",
+      "reward": {
+        "gold": 25
+      }
+    },
+    {
+      "id": "rival_capital",
+      "label": "라이벌의 원래 수도 확보",
+      "metric": "foreignCapital",
+      "target": 1,
+      "hint": "라이벌 수도를 정찰하고 정복이나 충성심으로 제국에 편입하세요.",
+      "reward": {
+        "gold": 100
+      }
+    },
+    {
+      "id": "majority",
+      "label": "세계 도시의 절반 통제",
+      "metric": "cityShare",
+      "target": 50,
+      "hint": "영토를 넓히고 도시를 점령하거나 건설해 절반 이상을 통제하세요.",
+      "reward": {
+        "gold": 150
+      }
+    }
   ],
   "tech": [
-    {"id":"letters","label":"Discover Writing","metric":"writing","target":1,"hint":"Research Alphabet, then Writing. Libraries help your cities produce more science.","reward":{"science":15}},
-    {"id":"scholars","label":"Discover University","metric":"university","target":1,"hint":"Research Writing and Currency to open University in the research tree.","reward":{"science":60}},
-    {"id":"rockets","label":"Discover Rocketry","metric":"rocketry","target":1,"hint":"Research Flight, then Rocketry to unlock Apollo. Mass Production leads to Computers for the Habitat module.","reward":{"science":150}},
-    {"id":"apollo","label":"Complete the Apollo Program","metric":"apollo","target":1,"hint":"Queue the Apollo Program in a productive city. Rocketry also unlocks Fuel and Propulsion; Computers and Space Flight add the rest.","reward":{"science":200}},
-    {"id":"first_module","label":"Assemble one ship module","metric":"modules","target":1,"hint":"Once Apollo stands, queue an unlocked ship module in a city. Other cities can build the remaining modules while research continues.","reward":{"science":200}}
+    {
+      "id": "letters",
+      "label": "문자 발견",
+      "metric": "writing",
+      "target": 1,
+      "hint": "알파벳을 연구한 뒤 문자를 연구하세요. 도서관이 도시의 과학 생산을 늘려 줍니다.",
+      "reward": {
+        "science": 15
+      }
+    },
+    {
+      "id": "scholars",
+      "label": "대학 발견",
+      "metric": "university",
+      "target": 1,
+      "hint": "문자와 화폐를 연구해 연구 트리에서 대학을 여세요.",
+      "reward": {
+        "science": 60
+      }
+    },
+    {
+      "id": "rockets",
+      "label": "로켓 발견",
+      "metric": "rocketry",
+      "target": 1,
+      "hint": "비행을 연구한 뒤 로켓을 연구해 아폴로를 여세요. 대량 생산은 거주 모듈을 위한 컴퓨터로 이어집니다.",
+      "reward": {
+        "science": 150
+      }
+    },
+    {
+      "id": "apollo",
+      "label": "아폴로 계획 완료",
+      "metric": "apollo",
+      "target": 1,
+      "hint": "생산력 있는 도시에서 아폴로 계획을 대기시키세요. 로켓은 연료와 추진도 열고, 컴퓨터와 우주 비행이 나머지를 추가합니다.",
+      "reward": {
+        "science": 200
+      }
+    },
+    {
+      "id": "first_module",
+      "label": "우주선 모듈 1개 조립",
+      "metric": "modules",
+      "target": 1,
+      "hint": "아폴로가 서면 도시에서 열린 우주선 모듈을 대기시키세요. 연구가 계속되는 동안 다른 도시들이 나머지 모듈을 건조할 수 있습니다.",
+      "reward": {
+        "science": 200
+      }
+    }
   ],
   "economic": [
-    {"id":"first_route","label":"Open a trade route","metric":"tradeRoute","target":1,"hint":"Research Currency, train a caravan, and send it to a known city to start earning Economic Standing.","reward":{"gold":25}},
-    {"id":"standing_quarter","label":"Reach 25% Economic Standing","metric":"standingPercent","target":25,"hint":"Grow Economic Standing through foreign trade routes, distinct luxuries and strategics, Markets, and Banks.","reward":{"gold":60}},
-    {"id":"industrial_hub","label":"Connect an industrial city","metric":"industrialCity","target":1,"hint":"Research Railroads with Coal available and build a Factory in your capital or a rail-connected city.","reward":{"science":80}},
-    {"id":"charter_bank","label":"Charter the World Bank","metric":"worldBank","target":1,"hint":"Reach the Economic Standing target and research Economics, then build the World Bank in your capital.","reward":{"gold":150}},
-    {"id":"first_branch","label":"Open a World Bank branch","metric":"branch","target":1,"hint":"Open a World Bank branch in a rival capital through diplomacy. Good relations and alliances lower the cost.","reward":{"gold":200}}
+    {
+      "id": "first_route",
+      "label": "교역로 개설",
+      "metric": "tradeRoute",
+      "target": 1,
+      "hint": "화폐를 연구하고 상인을 생산해 알려진 도시로 보내 경제 위상을 쌓기 시작하세요.",
+      "reward": {
+        "gold": 25
+      }
+    },
+    {
+      "id": "standing_quarter",
+      "label": "경제 위상 25% 달성",
+      "metric": "standingPercent",
+      "target": 25,
+      "hint": "해외 교역로, 다양한 사치품과 전략 자원, 시장, 은행으로 경제 위상을 키우세요.",
+      "reward": {
+        "gold": 60
+      }
+    },
+    {
+      "id": "industrial_hub",
+      "label": "산업 도시 연결",
+      "metric": "industrialCity",
+      "target": 1,
+      "hint": "석탄을 확보한 채 철도를 연구하고 수도나 철도 연결 도시에 공장을 지으세요.",
+      "reward": {
+        "science": 80
+      }
+    },
+    {
+      "id": "charter_bank",
+      "label": "세계 은행 설립",
+      "metric": "worldBank",
+      "target": 1,
+      "hint": "경제 위상 목표를 달성하고 경제학을 연구한 뒤 수도에 세계 은행을 건설하세요.",
+      "reward": {
+        "gold": 150
+      }
+    },
+    {
+      "id": "first_branch",
+      "label": "세계 은행 지점 개설",
+      "metric": "branch",
+      "target": 1,
+      "hint": "외교를 통해 라이벌 수도에 세계 은행 지점을 여세요. 좋은 관계와 동맹이 비용을 낮춥니다.",
+      "reward": {
+        "gold": 200
+      }
+    }
   ],
   "cultural": [
-    {"id":"local_culture","label":"Earn 10 culture in one city","metric":"cityCulture","target":10,"hint":"Build a Temple in a city to increase its culture each turn.","reward":{"gold":10}},
-    {"id":"first_milestone","label":"Earn a cultural milestone","metric":"milestones","target":1,"hint":"Complete a wonder, attract a Great Person through culture, or gain a city through loyalty.","reward":{"science":25}},
-    {"id":"five_milestones","label":"Earn five cultural milestones","metric":"milestones","target":5,"hint":"Produce wonders and grow culture in several cities to earn Great People more often.","reward":{"science":60}},
-    {"id":"international","label":"Discover Democracy or hold the United Nations","metric":"democracy","target":1,"hint":"Research Democracy to build the United Nations. Capturing the city that holds it also counts.","reward":{"gold":60}},
-    {"id":"twelve_milestones","label":"Earn twelve cultural milestones","metric":"milestones","target":12,"hint":"Keep earning Great People, completing wonders, or winning cities through loyalty.","reward":{"gold":100}}
+    {
+      "id": "local_culture",
+      "label": "한 도시에서 문화 10 획득",
+      "metric": "cityCulture",
+      "target": 10,
+      "hint": "도시에 신전을 지어 매 턴 문화를 늘리세요.",
+      "reward": {
+        "gold": 10
+      }
+    },
+    {
+      "id": "first_milestone",
+      "label": "문화 이정표 획득",
+      "metric": "milestones",
+      "target": 1,
+      "hint": "불가사의를 완성하거나 문화로 위인을 맞이하거나 충성심으로 도시를 얻으세요.",
+      "reward": {
+        "science": 25
+      }
+    },
+    {
+      "id": "five_milestones",
+      "label": "문화 이정표 5개 획득",
+      "metric": "milestones",
+      "target": 5,
+      "hint": "불가사의를 짓고 여러 도시에서 문화를 키워 위인을 더 자주 얻으세요.",
+      "reward": {
+        "science": 60
+      }
+    },
+    {
+      "id": "international",
+      "label": "민주주의 발견 또는 국제 연합 보유",
+      "metric": "democracy",
+      "target": 1,
+      "hint": "민주주의를 연구해 국제 연합을 건설하세요. 보유한 도시를 점령하는 것도 계산됩니다.",
+      "reward": {
+        "gold": 60
+      }
+    },
+    {
+      "id": "twelve_milestones",
+      "label": "문화 이정표 12개 획득",
+      "metric": "milestones",
+      "target": 12,
+      "hint": "위인을 계속 얻고 불가사의를 완성하거나 충성심으로 도시를 얻으세요.",
+      "reward": {
+        "gold": 100
+      }
+    }
   ]
 }

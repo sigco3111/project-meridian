@@ -15,13 +15,13 @@ export function rivalDeadlines(state: GameState, viewer: Civilization, includeVi
   const rows: RivalDeadline[] = [];
   for (const [seat, rival] of state.civs.entries()) {
     if ((!includeViewer && rival.id === viewer.id) || rival.templateId === 'barbarians') continue;
-    const name = rival.id === viewer.id || relation(state, viewer.id, rival.id).met ? CIVS_BY_ID[rival.templateId]!.name : 'A distant civilization';
+    const name = rival.id === viewer.id || relation(state, viewer.id, rival.id).met ? CIVS_BY_ID[rival.templateId]!.name : '먼 문명';
     const original = state.cities['city_' + rival.templateId + '_1'];
     if (rival.arrivalTurn !== undefined && original?.ownerCivId === rival.id) {
       const delayed = rival.launchDelayTotal ? ` (sabotaged +${rival.launchDelayTotal}t)` : '';
       rows.push({
-        path: 'tech', title: name + ' · Ship arrives on turn ' + rival.arrivalTurn + delayed, turn: rival.arrivalTurn,
-        rule: 'Capture the launcher’s original capital before arrival, or sabotage the launch site with a spy.',
+        path: 'tech', title: name + ' · 우주선 도착 턴 ' + rival.arrivalTurn + delayed, turn: rival.arrivalTurn,
+        rule: '도착 전에 발사국의 원래 수도를 점령하거나 간첩으로 발사장을 파괴하세요.',
         location: knowsCity(viewer, original, state.map.width) ? {name: original.name, pos: original.pos} : undefined,
       });
     }
@@ -29,8 +29,8 @@ export function rivalDeadlines(state: GameState, viewer: Civilization, includeVi
       const unCity = Object.values(state.cities).find(c => c.ownerCivId === rival.id && c.wonders?.includes('united_nations'));
       const vetoed = rival.unVetoDelayTotal ? ` (vetoed +${rival.unVetoDelayTotal}t)` : '';
       rows.push({
-        path: 'cultural', title: name + ' · UN Assembly votes on turn ' + rival.unAssemblyTurn + vetoed, turn: rival.unAssemblyTurn,
-        rule: 'Capture the United Nations city or veto the assembly with an allied court.',
+        path: 'cultural', title: name + ' · UN 총회 투표 턴 ' + rival.unAssemblyTurn + vetoed, turn: rival.unAssemblyTurn,
+        rule: '국제 연합 도시를 점령하거나 동맹 궁정으로 총회를 거부하세요.',
         location: unCity && knowsCity(viewer, unCity, state.map.width) ? { name: unCity.name, pos: unCity.pos } : undefined,
       });
     }
@@ -38,13 +38,13 @@ export function rivalDeadlines(state: GameState, viewer: Civilization, includeVi
     if (!clock || clock.remaining > 2) continue;
     const bank = Object.values(state.cities).find(city => city.ownerCivId === rival.id && city.isCapital &&
       city.wonders?.includes('world_bank'));
-    const needLabel = clock.remaining === 1 ? 'needs 1 more branch' : `needs ${clock.remaining} more branches`;
-    const due = clock.nextReadyTurn !== undefined ? ` · next opens turn ${clock.nextReadyTurn}` : '';
+    const needLabel = clock.remaining === 1 ? '지점 1개 더 필요' : `지점 ${clock.remaining}개 더 필요`;
+    const due = clock.nextReadyTurn !== undefined ? ` · 다음 개설 턴 ${clock.nextReadyTurn}` : '';
     rows.push({
       path: 'economic',
-      title: name + ' · World Bank ' + needLabel + due,
+      title: name + ' · 세계 은행 ' + needLabel + due,
       turn: clock.remaining <= 1 ? clock.nextReadyTurn : undefined,
-      rule: 'Capture their World Bank capital, embargo to delay openings and raise branch prices, or expel an opening branch.',
+      rule: '세계 은행 수도를 점령하거나, 금수로 개설을 지연하고 지점 가격을 올리거나, 개설 중인 지점을 추방하세요.',
       location: bank && knowsCity(viewer, bank, state.map.width) ? { name: bank.name, pos: bank.pos } : undefined,
     });
   }

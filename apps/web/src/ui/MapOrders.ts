@@ -38,7 +38,7 @@ function button(key: string, label: string, run: () => void) {
 
 function estimate(turns: number | null, stalled: string) {
   return turns === null || !Number.isFinite(turns) ? stalled :
-    'About ' + turns + (turns === 1 ? ' turn' : ' turns');
+    '약 ' + turns + (turns === 1 ? '턴' : '턴');
 }
 
 function orderSection(id: 'current' | 'choices', title: string) {
@@ -61,7 +61,7 @@ function currentProject(name: string, image: string, timing: string, value: numb
   const meter = element('progress');
   meter.max = cost;
   meter.value = value;
-  meter.setAttribute('aria-label', name + ' ' + progressLabel + ' progress');
+  meter.setAttribute('aria-label', name + ' ' + progressLabel + ' 진행');
   const title = element('h4', name);
   title.id = 'map-order-project-name';
   project.append(icon, title, element('small', timing), meter,
@@ -74,7 +74,7 @@ const pathOffice: Record<keyof typeof paths, AdvisorOffice> = {economic:'trade',
 
 /** The advisor pick that explains how a choice advances the victory the court is pursuing. */
 const victoryPick = (route: {path: keyof typeof paths; nextStep: string}) =>
-  ({office: pathOffice[route.path], reason: 'Advances your ' + paths[route.path].name + ' victory. ' + route.nextStep});
+  ({office: pathOffice[route.path], reason: '진전: ' + paths[route.path].name + ' 승리. ' + route.nextStep});
 
 /** Put the victory note first; an advisor who already recommends the choice speaks once, with both reasons. */
 function withVictory(picks: {office: AdvisorOffice; reason: string}[], pick: {office: AdvisorOffice; reason: string}) {
@@ -126,7 +126,7 @@ export class MapOrders {
     this.status.id = 'map-orders-status';
     this.status.setAttribute('role', 'status');
     const header = element('header');
-    header.append(this.title, button('close', 'Close', () => this.close()));
+    header.append(this.title, button('close', '닫기', () => this.close()));
     this.more = button('catalogue', '', () => {
       if (this.view?.kind === 'city') this.actions.openWorkshop(this.view.cityId);
       else if (this.view) this.actions.openTree();
@@ -211,11 +211,11 @@ export class MapOrders {
     this.body.replaceChildren();
     if (view.kind === 'city') {
       const city = state.cities[view.cityId]!;
-      this.title.textContent = city.name + ' orders';
-      this.more.textContent = 'Full production catalogue';
+      this.title.textContent = city.name + ' 명령';
+      this.more.textContent = '전체 생산 목록';
       this.more.dataset.mapOrder = 'catalogue';
       if (this.restoreMap) {
-        this.body.append(button('back', 'Back to ' + city.name, () => {
+        this.body.append(button('back', '돌아가기: ' + city.name, () => {
           this.returnToMap();
           this.rendered = undefined;
           this.refresh();
@@ -224,7 +224,7 @@ export class MapOrders {
       } else this.cityOrders(state, civ, city);
     } else {
       this.title.textContent = 'Research';
-      this.more.textContent = 'View full tech tree';
+      this.more.textContent = '전체 기술 트리 보기';
       this.more.dataset.mapOrder = 'tree';
       this.researchOrders(state, civ);
     }
@@ -239,7 +239,7 @@ export class MapOrders {
     this.refresh();
     const rejected = events?.find(e => e.type === 'COMMAND_REJECTED');
     if (events?.length && !rejected) afterSuccess?.();
-    this.status.textContent = rejected ? rejected.reason : events?.length ? success : 'The order could not be issued.';
+    this.status.textContent = rejected ? rejected.reason : events?.length ? success : '명령을 내릴 수 없었습니다.';
   }
 
   private withAdvice(content: HTMLElement, name: string, entryKey: string, picks: {office: AdvisorOffice; reason: string}[]) {
@@ -248,7 +248,7 @@ export class MapOrders {
     row.className = 'map-order-row';
     const seal = advisorSeal(name, picks, this.advicePanel, entryKey);
     seal.dataset.mapOrder = 'advice-' + entryKey;
-    seal.append('Recommended');
+    seal.append('추천');
     row.append(content, seal);
     return row;
   }
@@ -259,34 +259,34 @@ export class MapOrders {
     const head = city.productionQueue[0];
     const replace = !!head && forecast.needsOrder && !isProductionAvailable(builds, head);
     const enqueue = !!head && !replace;
-    const current = orderSection('current', 'Current production');
+    const current = orderSection('current', '현재 생산');
     this.body.append(current);
     if (head) {
       current.append(currentProject(orderName(head), head.kind === 'unit' ? unitPortrait(head.id) : projectArt(head.id),
-        forecast.detail || estimate(forecast.turns, 'Waiting for production'), city.productionProgress,
+        forecast.detail || estimate(forecast.turns, '생산 대기 중'), city.productionProgress,
         getProductionItemCost(head.kind, head.id, civ), 'production', 'production'));
       const next = city.productionQueue[1];
       if (next) {
         const rest = city.productionQueue.length - 2;
-        current.append(element('p', 'Up next · ' + orderName(next) + (rest ? ' · ' + rest + ' more in queue' : '')));
+        current.append(element('p', '다음 · ' + orderName(next) + (rest ? ' · ' + rest + '개 더 대기 중' : '')));
       }
-    } else current.append(element('p', 'Workshop idle'));
+    } else current.append(element('p', '작업장 유휴'));
     if (forecast.missing?.length) {
       const remedies = element('div');
       remedies.className = 'map-order-remedies';
       for (const {resource, name, location} of forecast.missing) {
-        if (location) remedies.append(button('locate-' + resource, 'Show ' + name + ' deposit', () => {
+        if (location) remedies.append(button('locate-' + resource, '보기: ' + name + ' 매장지', () => {
           this.restoreMap = this.actions.locate(location);
           this.rendered = undefined;
           this.refresh();
           this.body.querySelector('button')?.focus({preventScroll:true});
         }));
         const partner = supplyPartner(state, civ.id, resource);
-        if (partner) remedies.append(button('negotiate-' + resource, 'Ask ' + CIVS_BY_ID[partner.templateId]!.name + ' for ' + name,
+        if (partner) remedies.append(button('negotiate-' + resource, '요청: ' + CIVS_BY_ID[partner.templateId]!.name + ' 대상 ' + name,
           () => this.actions.negotiate(partner.id, resource)));
       }
       if (remedies.childElementCount) current.append(remedies);
-      else current.append(element('p', 'Connect a deposit or arrange an import to resume this order.'));
+      else current.append(element('p', '이 항목을 재개하려면 매장지를 연결하거나 수입을 마련하세요.'));
     }
 
     const recs = productionRecommendations(state, city, builds);
@@ -301,9 +301,9 @@ export class MapOrders {
     const ids = [...new Set(candidates)].filter((id): id is string => !!id && legal.has(id) && !queued.has(id))
       .filter((id, index) => index < 3 || recs.some(pick => pick.itemId === id));
     if (!ids.length && enqueue && builds.units[0]) ids.push(builds.units[0].id);
-    const choices = orderSection('choices', replace ? 'Replace ' + orderName(head!) : enqueue ? 'Add to queue' : 'Choose production');
+    const choices = orderSection('choices', replace ? '교체: ' + orderName(head!) : enqueue ? '대기열에 추가' : '생산 선택');
     this.body.append(choices);
-    if (!ids.length) choices.append(element('p', 'No projects are available.'));
+    if (!ids.length) choices.append(element('p', '가능한 프로젝트가 없습니다.'));
     for (const id of ids) {
       const unit = UNITS_BY_ID[id], building = BUILDINGS_BY_ID[id];
       const order: ProductionOrder = {id, kind: unit ? 'unit' : building!.kind === 'module' ? 'wonder' : building!.kind};
@@ -311,9 +311,9 @@ export class MapOrders {
       const turns = workshopTurns(state, city, civ, enqueue ? [...city.productionQueue, order] : [order], builds);
       const why = unit?.role ?? building!.description;
       const project = choice(id, name, unit ? unitPortrait(id) : projectArt(id), why,
-        estimate(turns, enqueue ? 'Queue is waiting' : 'Waiting for production'), enqueue ? 'Queue' : 'Start', () =>
+        estimate(turns, enqueue ? '대기열 대기 중' : '생산 대기 중'), enqueue ? '대기' : '시작', () =>
           this.issue({type: enqueue ? 'QUEUE_PRODUCTION' : 'SET_PRODUCTION', cityId:city.id, ...order},
-            (enqueue ? 'Queued ' : 'Started ') + name + ' in ' + city.name + '.'));
+            (enqueue ? '대기 중: ' : '시작: ') + name + ' — 도시: ' + city.name + '.'));
       const picks: {office: AdvisorOffice; reason: string}[] = recs.filter(pick => pick.itemId === id);
       if (id === strategic && route) withVictory(picks, victoryPick(route));
       choices.append(this.withAdvice(project, name, (unit ? 'units/' : 'buildings/') + id, picks));
@@ -325,8 +325,8 @@ export class MapOrders {
     const recs = researchRecommendations(state, civ.id);
     const {science} = computeEmpireIncome(state, civ);
     const time = (id: string) => estimate(turnsToFinish(researchCost(civ, TECHS_BY_ID[id]!, state), civ.techProgress, science),
-      'Waiting for science');
-    const current = orderSection('current', 'Current research');
+      '과학 대기 중');
+    const current = orderSection('current', '현재 연구');
     this.body.append(current);
     if (civ.activeTechId) {
       const tech = TECHS_BY_ID[civ.activeTechId]!;
@@ -336,9 +336,9 @@ export class MapOrders {
       heading.dataset.mapOrder = 'current';
       heading.setAttribute('aria-describedby', 'map-order-project-name');
       const project = currentProject(tech.name, art('techs', tech.id), time(tech.id), civ.techProgress, researchCost(civ, tech, state),
-        'science · +' + science + ' per turn', 'research');
+        '과학 · +' + science + ' /턴', 'research');
       current.append(this.withAdvice(project, tech.name, techKey(tech.id), recs.filter(pick => pick.techId === tech.id)));
-    } else current.append(element('p', 'No discovery selected'));
+    } else current.append(element('p', '선택된 발견 없음'));
     const advice = victoryAdvice(state);
     const route = [advice?.primary, advice?.alternative].find(r => r?.action?.kind === 'research' && r.action.techId !== civ.activeTechId);
     const strategic = route?.action?.kind === 'research' ? route.action.techId : undefined;
@@ -346,17 +346,17 @@ export class MapOrders {
     const available = new Set(techs.map(t => t.id));
     const ids = [...new Set([strategic, office('military'), office('attitude') ?? office('trade'), office('science'),
       ...recs.map(r => r.techId), ...available])].filter((id): id is string => !!id && available.has(id) && id !== civ.activeTechId);
-    const choices = orderSection('choices', civ.activeTechId ? 'Switch research' : 'Choose a discovery');
+    const choices = orderSection('choices', civ.activeTechId ? '연구 전환' : '발견 선택');
     this.body.append(choices);
-    if (!ids.length) choices.append(element('p', civ.activeTechId ? 'No other discoveries are available.' : 'No discoveries are available.'));
-    else if (civ.activeTechId && civ.techProgress > 0) choices.append(element('p', 'Switching keeps your accumulated science.'));
+    if (!ids.length) choices.append(element('p', civ.activeTechId ? '선택 가능한 다른 발견이 없습니다.' : '가능한 발견이 없습니다.'));
+    else if (civ.activeTechId && civ.techProgress > 0) choices.append(element('p', '바꿔도 누적 과학은 유지됩니다.'));
     const afterStart = !civ.activeTechId && this.view?.kind === 'research' ? this.view.afterStart : undefined;
     for (const id of ids) {
       const tech = TECHS_BY_ID[id]!;
       const opens = (unlocks.get(id) ?? []).map(key => entries.get(key)?.name).filter(Boolean);
       const discovery = choice(id, tech.name, art('techs', id), tech.purpose, time(id), 'Research', () =>
-        this.issue({type:'SELECT_TECH', civId:civ.id, techId:id}, 'Started researching ' + tech.name + '.', afterStart),
-        opens.length ? 'Unlocks ' + opens.join(', ') : undefined);
+        this.issue({type:'SELECT_TECH', civId:civ.id, techId:id}, '연구 시작: ' + tech.name + '.', afterStart),
+        opens.length ? '해금: ' + opens.join(', ') : undefined);
       const picks: {office: AdvisorOffice; reason: string}[] = recs.filter(pick => pick.techId === id);
       if (id === strategic && route) withVictory(picks, victoryPick(route));
       choices.append(this.withAdvice(discovery, tech.name, techKey(id), picks));

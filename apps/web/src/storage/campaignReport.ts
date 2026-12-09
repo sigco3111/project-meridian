@@ -8,7 +8,7 @@ const pending = 'meridian.balance.pending.';
 const preference = 'meridian.balance.enabled';
 let sending = false;
 let retry: number | undefined;
-const discoveryTitles = new Map(TECH_LIST.map(t => [t.name+(t.kind === 'civic' ? ' researched' : ' discovered'),t.id]));
+const discoveryTitles = new Map(TECH_LIST.map(t => [t.name+(t.kind === 'civic' ? ' 연구 완료: ' : ' 발견: '),t.id]));
 
 export function reportsEnabled() {
   try { return hostedReports && localStorage.getItem(preference) !== 'off'; }
@@ -60,8 +60,8 @@ export function recordCampaign(id:string, state:GameState, history:HistoryEntry[
         research:c.activeTechId, technologies:c.unlockedTechs, modules:c.spaceshipModules.length};
     });
     const battles = {won:0, lost:0, withdrew:0, shotsHit:0, shotsMissed:0};
-    const titles = new Map<string, keyof typeof battles>([['Battle won','won'],['Battle lost','lost'],
-      ['Cavalry withdrew','withdrew'],['Bow shot hit','shotsHit'],['Bow shot missed','shotsMissed']]);
+    const titles = new Map<string, keyof typeof battles>([['전투 승리','won'],['전투 패배','lost'],
+      ['기병 후퇴','withdrew'],['사격 명중','shotsHit'],['사격 빗나감','shotsMissed']]);
     const discoveries = new Map<string,number>();
     for (const event of history) {
       const kind = titles.get(event.title);

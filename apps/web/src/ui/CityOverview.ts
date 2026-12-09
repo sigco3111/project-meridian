@@ -39,10 +39,10 @@ export class CityOverview {
     this.previous = state;
     const plans = cityPlans(state);
     const needed = plans.filter(row => row.priority < 3).length;
-    document.getElementById('overview-position')!.textContent = 'Turn ' + state.turn + ' · ' +
-      plans.length + (plans.length === 1 ? ' city' : ' cities') + (needed ? ' · ' + needed + ' need' + (needed === 1 ? 's' : '') + ' attention' : '');
+    document.getElementById('overview-position')!.textContent = '턴 ' + state.turn + ' · ' +
+      plans.length + (plans.length === 1 ? '개 도시' : '개 도시') + (needed ? ' · ' + needed + ' 필요' + (needed === 1 ? 's' : '') + ' 주의' : '');
     document.getElementById('overview-order')!.textContent = plans.length
-      ? 'Cities needing attention come first, then the nearest payoff at current rates.' : 'Found a city with a settler to choose its first project.';
+      ? '주의가 필요한 도시가 먼저, 그다음 현재 속도에서 가장 가까운 성과 순입니다.' : '정착민으로 도시를 세워 첫 프로젝트를 고르세요.';
     document.getElementById('overview-columns')!.hidden = !plans.length;
     const list = document.getElementById('overview-cities')!;
     const focus = this.dialog.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.overviewKey : undefined;
@@ -51,14 +51,14 @@ export class CityOverview {
       row.dataset.city = city.id;
       const identity = element('div');
       identity.className = 'overview-identity';
-      identity.append(element('h3',city.name), element('small',(city.isCapital ? 'Capital · ' : '') + 'Population ' + city.population),
-        element('small',output + ' production per turn'));
+      identity.append(element('h3',city.name), element('small',(city.isCapital ? '수도 · ' : '') + '인구 ' + city.population),
+        element('small',output + ' 턴당 생산'));
       const link = (page:CityPage, label:string, key:string) => {
         const button = element('button',label);
         button.type = 'button';
         button.className = 'overview-link';
         button.dataset.overviewKey = city.id + '-' + key;
-        button.setAttribute('aria-label',label + ' in ' + city.name);
+        button.setAttribute('aria-label',label + ' — 도시: ' + city.name);
         button.onclick = () => {
           const current = this.state();
           if (!current.civs.some(c => c.isHuman && current.cities[city.id]?.ownerCivId === c.id)) { this.render(); return; }
@@ -75,8 +75,8 @@ export class CityOverview {
       const estimate = project.turns === null ? project.detail : [inTurns(project.turns),reward].filter(Boolean).join(' · ');
       work.append(production,element('small',estimate));
       if (city.productionQueue.length > 1)
-        work.append(element('small','Then ' + orderName(city.productionQueue[1]!) +
-          (city.productionQueue.length > 2 ? ' · +' + (city.productionQueue.length-2) + ' queued' : '')));
+        work.append(element('small','그다음 ' + orderName(city.productionQueue[1]!) +
+          (city.productionQueue.length > 2 ? ' · +' + (city.productionQueue.length-2) + ' 대기 중' : '')));
       const outlook = element('ul');
       outlook.className = 'overview-outlook';
       for (const [index,item] of items.entries()) {
@@ -109,12 +109,12 @@ export class CityOverview {
       if (h.spare) row.classList.add('overview-spare');
       return row;
     });
-    if (!rows.length) rows.push(element('li','No luxury or strategic resource is connected yet. A deposit inside your borders that a city can reach supplies one copy.'));
+    if (!rows.length) rows.push(element('li','연결된 사치품·전략 자원이 아직 없습니다. 국경 안에서 도시가 닿는 매장지가 1개를 공급합니다.'));
     document.getElementById('overview-resource-list')!.replaceChildren(...rows);
     const missing:string[] = [];
     if (ledger.missingLuxuries.length)
-      missing.push('Luxuries you lack, each +1 happiness cap in every city: ' + ledger.missingLuxuries.join(', ') + '.');
-    for (const b of ledger.blocked) missing.push('Without ' + b.name + ' you cannot train ' + b.units.join(', ') + '.');
+      missing.push('없는 사치품, 각각 모든 도시 행복도 상한 +1: ' + ledger.missingLuxuries.join(', ') + '.');
+    for (const b of ledger.blocked) missing.push('없으면 ' + b.name + ' 다음을 생산할 수 없습니다: ' + b.units.join(', ') + '.');
     document.getElementById('overview-resource-missing')!.textContent = missing.join(' ');
   }
 }

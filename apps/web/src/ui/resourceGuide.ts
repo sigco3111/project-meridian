@@ -4,32 +4,32 @@ import { availableResource, TRADE_DURATION, type GameState } from '@meridian/sim
 // One plain vocabulary for resources, used by the map, the Codex, the deal table and the resource ledger.
 
 const yieldName: Record<string, string> = { food: 'food', prod: 'production', trade: 'trade' };
-const list = (names: string[]) => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
+const list = (names: string[]) => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' 및 ' + names.at(-1);
 const unitsNeeding = (id: string) => UNIT_LIST.filter(u => u.requiredResources.includes(id)).map(u => u.name);
 
 /** What a resource does for you, in a few words. */
 export function resourceUse(id: string): string {
   const resource = RESOURCES_BY_ID[id]!;
-  if (resource.category === 'luxury') return '+1 happiness cap in every city';
+  if (resource.category === 'luxury') return '모든 도시 행복도 상한 +1';
   if (resource.category === 'strategic') {
     const units = unitsNeeding(id);
-    return units.length ? 'needed for ' + units.join(', ') : 'a strategic resource';
+    return units.length ? '필요 대상: ' + units.join(', ') : '전략 자원';
   }
-  return Object.entries(resource.bonusYields).map(([k, v]) => '+' + v + ' ' + yieldName[k]).join(', ') + ' when worked';
+  return Object.entries(resource.bonusYields).map(([k, v]) => '+' + v + ' ' + yieldName[k]).join(', ') + ' (작업 시)';
 }
 
 /** How many copies the empire needs, and what more copies do. */
 export function resourceNeed(id: string): string {
   const resource = RESOURCES_BY_ID[id]!;
   const improvement = IMPROVEMENTS.find(i => (i.resources as string[]).includes(id) && i.extraResourceCopies > 0);
-  const extra = improvement ? ' A ' + improvement.name + ' on a connected deposit supplies ' + (1 + improvement.extraResourceCopies) + ' copies.' : '';
+  const extra = improvement ? ' ' + improvement.name + ' — 연결된 매장지에 지으면 공급: ' + (1 + improvement.extraResourceCopies) + '개.' : '';
   if (resource.category === 'luxury')
-    return 'You need one copy. Each different luxury raises the happiness cap of every city by 1, so one more citizen in each city can work a plot. ' +
-      'A second copy of the same luxury adds nothing at home: trade it.' + extra;
+    return '1개면 충분합니다. 서로 다른 사치품마다 모든 도시의 행복도 상한이 1 오르므로, 도시마다 시민 1명이 더 일할 수 있습니다. ' +
+      '같은 사치품의 두 번째는 국내에 아무 도움이 안 됩니다. 교역하세요.' + extra;
   if (resource.category === 'strategic')
-    return 'You need one copy. One connected copy lets every city train as many ' + list(unitsNeeding(id)) + ' as it likes; ' +
-      'without one, those units cannot be trained and queued orders wait. Extra copies are spares to trade.' + extra;
-  return 'It cannot be traded or supplied to other cities: only the city working this tile gains ' + resourceUse(id).replace(' when worked', '') + '.';
+    return '1개면 충분합니다. 연결된 1개로 모든 도시가 다음 유닛을 마음껏 생산할 수 있습니다: ' + list(unitsNeeding(id)) + '; ' +
+      '없으면 해당 유닛을 생산할 수 없고 대기 항목은 기다립니다. 추가분은 교역용 여분입니다.' + extra;
+  return '교역하거나 다른 도시에 공급할 수 없습니다. 이 타일을 작업하는 도시만 얻습니다: ' + resourceUse(id).replace(' (작업 시)', '') + '.';
 }
 
 /** What trading a resource is worth. */
@@ -37,11 +37,11 @@ export function resourceTrade(id: string): string {
   const resource = RESOURCES_BY_ID[id]!;
   if (resource.category === 'bonus') return '';
   const keep = resource.category === 'strategic'
-    ? 'Keep one copy: selling your last stops your own cities from training these units.'
-    : 'Keep one copy for your own cities; sell or gift the rest.';
-  return 'A supply agreement lasts ' + TRADE_DURATION + ' turns. Selling a spare copy earns gold or goods from a court that lacks it, ' +
-    'and an active agreement improves relations with that court and lets you propose an alliance. Giving one as a gift earns goodwill for ' +
-    TRADE_DURATION + ' turns. Buying a luxury you lack raises every city’s happiness cap at once. ' + keep;
+    ? '1개는 남기세요. 마지막 하나를 팔면 자국 도시가 이 유닛들을 생산할 수 없습니다.'
+    : '자국 도시를 위해 1개는 남기고 나머지는 팔거나 선물하세요.';
+  return '공급 협정 기간: ' + TRADE_DURATION + '턴. 여분을 팔면 그 자원이 없는 궁정으로부터 금이나 물자를 얻고, ' +
+    '유효한 협정은 그 궁정과의 관계를 개선하고 동맹 제안을 가능하게 합니다. 선물하면 호감을 얻는 기간: ' +
+    TRADE_DURATION + '턴. 없는 사치품을 사면 모든 도시의 행복도 상한이 한꺼번에 오릅니다. ' + keep;
 }
 
 export interface ResourceHolding {
@@ -69,12 +69,12 @@ export function resourceHolding(state: GameState, civId: string, id: ResourceId)
   return { id, own, imported, exported, have, spare: Math.max(0, availableResource(state, civId, id, false) - 1) };
 }
 
-/** Where you stand on one resource, e.g. "you have 2: 1 spare to trade". */
+/** Where you stand on one resource, e.g. "2개 보유: 교역용 여분 1개". */
 export function holdingText(h: ResourceHolding): string {
-  if (RESOURCES_BY_ID[h.id]!.category === 'bonus') return 'works only for the city on this tile';
-  if (h.have < 1) return h.exported ? 'you export your only copy' : 'you have none yet';
-  const parts = ['you have ' + h.have + (h.imported ? ' (' + h.imported + ' imported)' : '')];
-  parts.push(h.spare ? h.spare + ' spare to trade' : 'one is all you need');
+  if (RESOURCES_BY_ID[h.id]!.category === 'bonus') return '이 타일의 도시에만 적용';
+  if (h.have < 1) return h.exported ? '유일한 보유분을 수출 중' : '아직 없음';
+  const parts = ['보유: ' + h.have + (h.imported ? ' (' + h.imported + ' 수입)' : '')];
+  parts.push(h.spare ? h.spare + ' 교역용 여분' : '1개면 충분');
   return parts.join(': ');
 }
 

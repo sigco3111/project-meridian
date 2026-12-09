@@ -26,8 +26,8 @@ export function victoryAdvice(state: GameState, selectedPath?: Path): VictoryAdv
   const captured = capitals.filter(id => id !== original && state.cities[id]?.ownerCivId === civ.id).length;
   const nextCapital = capitals.map(id => state.cities[id]).find(c => c && c.ownerCivId !== civ.id &&
     knowsCity(civ,c,state.map.width) && relation(state,civ.id,c.ownerCivId).status === 'war');
-  const founding = 'Found your first city with the settler.';
-  if (state.conquestOnly) return {primary:{path:'domination',reason:'Only conquest can finish this campaign.',
+  const founding = '정착민으로 첫 도시를 건설하세요.';
+  if (state.conquestOnly) return {primary:{path:'domination',reason:'정복만이 이 캠페인을 끝낼 수 있습니다.',
     nextStep:owned.length ? pathStatus(state,civ,'domination').action : founding}};
 
   const stages = victoryStageReport(state,civ);
@@ -63,22 +63,22 @@ export function victoryAdvice(state: GameState, selectedPath?: Path): VictoryAdv
     if (!best) return;
     const host = best.city, active = best.position >= 0;
     if (!active && !Number.isFinite(best.turns))
-      return {nextStep:'Resolve the stalled production in ' + host.name + ' before queueing ' + projectName(id) + '.'};
+      return {nextStep:'정체된 생산 해결: ' + host.name + ' — 대기 전: ' + projectName(id) + '.'};
     // An existing project leads back to its queue even when a unique wonder is already reserved.
     const action = {kind:'production' as const,cityId:host.id,itemId:id};
-    const verb = !active ? 'Queue ' : best.position === 0 ? 'Finish ' : 'Review the queued ';
-    let nextStep = verb + projectName(id) + ' in ' + host.name + '.';
+    const verb = !active ? '대기: ' : best.position === 0 ? '완료: ' : '대기 중인 항목 검토: ';
+    let nextStep = verb + projectName(id) + ' — 도시: ' + host.name + '.';
     if (kind === 'module' || id === 'apollo_program') {
-      nextStep += Number.isFinite(best.turns) ? ' About ' + best.turns + (best.turns === 1 ? ' turn' : ' turns') + ' at current output.'
-        : ' Production is paused.';
+      nextStep += Number.isFinite(best.turns) ? ' 약 ' + best.turns + (best.turns === 1 ? ' 턴' : ' 턴') + ' (현재 생산 속도).'
+        : ' 생산이 일시 중지되었습니다.';
       // A queued ship project is reserved empire-wide. Compare other cities as if the player removed it.
       if (active && best.turns > 1) {
         const unreserved = {...state, cities:{...state.cities,[host.id]:{...host,
           productionQueue:host.productionQueue.filter(order => order.id !== id)}}};
         const faster = rankSites(unreserved,owned.filter(city => city.id !== host.id))[0];
-        if (faster && Number.isFinite(faster.turns) && faster.turns + 1 < best.turns) nextStep += ' If you remove it from ' + host.name + ', ' +
-          faster.city.name + ' could finish it in ' + faster.turns + (faster.turns === 1 ? ' turn' : ' turns') +
-          ' with its current queue.';
+        if (faster && Number.isFinite(faster.turns) && faster.turns + 1 < best.turns) nextStep += ' 대기열에서 빼면 ' + host.name + ', ' +
+          faster.city.name + '이(가) 완료 가능: ' + faster.turns + (faster.turns === 1 ? ' 턴' : ' 턴') +
+          ' (현재 대기열 기준).';
       }
     }
     if (kind !== 'module' && kind !== 'wonder') return {nextStep,action};
@@ -98,16 +98,16 @@ export function victoryAdvice(state: GameState, selectedPath?: Path): VictoryAdv
     const defenderFirst = finish(unit), projectAfter = finish(unit,project);
     if (![projectFirst,defenderAfter,defenderFirst,projectAfter].every(Number.isFinite)) return {nextStep,action};
     const defender = orderName(unit), name = projectName(id);
-    const tradeoff = 'At current output, ' + name + ' first finishes on turn ' + projectFirst + ' and ' +
-      defender + ' on turn ' + defenderAfter + '. Train ' + defender + ' first for turn ' + defenderFirst +
-      ', and ' + name + ' finishes on turn ' + projectAfter + '.';
+    const tradeoff = '현재 속도로 ' + name + ' 먼저 완료 턴: ' + projectFirst + ' 그리고 ' +
+      defender + ' 완료 턴: ' + defenderAfter + '. 먼저 생산: ' + defender + ' (완료 턴 ' + defenderFirst +
+      ', and ' + name + ' 완료 턴: ' + projectAfter + '.';
     return {nextStep,action,tradeoff};
   }
   function research(target:string): Step {
     const id = nextVictoryResearch(civ!,target);
-    if (!id) return {nextStep:'Review the ' + TECHS_BY_ID[target]!.name + ' requirements.'};
-    const verb = civ!.activeTechId === id ? 'Continue researching ' : 'Research ';
-    return {nextStep:verb + TECHS_BY_ID[id]!.name + (id === target ? '.' : ' toward ' + TECHS_BY_ID[target]!.name + '.'),
+    if (!id) return {nextStep:'요구 조건 검토: ' + TECHS_BY_ID[target]!.name + ''};
+    const verb = civ!.activeTechId === id ? '연구 계속: ' : '연구: ';
+    return {nextStep:verb + TECHS_BY_ID[id]!.name + (id === target ? '.' : ' 목표: ' + TECHS_BY_ID[target]!.name + '.'),
       action:{kind:'research',techId:id}};
   }
 
@@ -125,15 +125,15 @@ export function victoryAdvice(state: GameState, selectedPath?: Path): VictoryAdv
   const techLevel = flight ? 8 : canLaunch(state,civ) ? 7 : modules >= 3 ? 6 : apollo || modules ? 5 :
     knows('rocketry') || queued('apollo_program') ? 4 : knows('university') || has('university') ? 3 :
     has('library') || effects.libraryDiscount ? 2 : knows('writing') ? 1 : 0;
-  const techReason = flight ? 'Your ship is due on turn ' + civ.arrivalTurn + '.' :
-    modules ? modules + ' of ' + MODULES.length + ' modules are assembled.' : apollo ? 'Your empire has completed the Apollo Program.' :
-    knows('rocketry') ? 'Rocketry has unlocked the Apollo Program.' : has('university') || knows('university') ? 'University research has opened the way toward Rocketry.' :
-    has('library') ? 'Your empire already operates a Library.' : knows('writing') ? 'You already know Writing, which unlocks Libraries.' :
-    effects.libraryDiscount ? 'Your civilization can build Libraries at a discount.' : 'An early Library supports every later discovery on the route to Rocketry.';
+  const techReason = flight ? '우주선 도착 예정 턴: ' + civ.arrivalTurn + '.' :
+    modules ? modules + ' / ' + MODULES.length + ' 모듈 조립 완료.' : apollo ? '제국이 아폴로 계획을 완성했습니다.' :
+    knows('rocketry') ? '로켓 공학이 아폴로 계획을 열었습니다.' : has('university') || knows('university') ? '대학 연구가 로켓 공학으로 가는 길을 열었습니다.' :
+    has('library') ? '제국이 이미 도서관을 운영 중입니다.' : knows('writing') ? '이미 도서관을 여는 문자를 알고 있습니다.' :
+    effects.libraryDiscount ? '당신의 문명은 도서관을 할인된 비용으로 지을 수 있습니다.' : '초기 도서관은 로켓 공학까지의 모든 후속 발견을 뒷받침합니다.';
   consider('tech',techLevel,techReason,() => {
     if (flight || canLaunch(state,civ)) return {nextStep:pathStatus(state,civ,'tech').action};
     if (modules === MODULES.length && !ownsOriginalCapital(state,civ))
-      return {nextStep:'Recover your original capital so you can launch.'};
+      return {nextStep:'발사를 위해 원래 수도를 되찾으세요.'};
     if (!knows('writing') && !knows('rocketry')) return research('writing');
     if (!knows('rocketry')) return (!has('library') && workshop('library')) || research(knows('university') ? 'rocketry' : 'university');
     if (!apollo && modules < MODULES.length) return workshop('apollo_program') ?? {nextStep:pathStatus(state,civ,'tech').action};
@@ -160,19 +160,19 @@ export function victoryAdvice(state: GameState, selectedPath?: Path): VictoryAdv
     const bankLevel = chartered ? 9 : underway ? 7 : standingReady && economics ? 6 : standing >= targetStanding * 0.6 ? 5 :
       standing >= targetStanding * 0.25 ? 4 :
       banking || has('bank') ? 3 : has('market') || effects.interest ? 2 : coast ? 1 : 0;
-    const standingLabel = number(standing) + ' of ' + number(targetStanding) + ' Economic Standing (+' + standingRate + '/turn)';
-    const bankReason = underway ? 'Your capital is chartering the World Bank.' :
-      chartered ? 'Your World Bank is chartered in your capital.' : bankLevel >= 4 ? 'Your empire holds ' + standingLabel + '.' :
-      banking ? 'Banks and trade routes grow Economic Standing (+' + standingRate + '/turn).' :
-      has('market') ? 'Markets and caravans build Economic Standing.' :
-      effects.interest ? 'Your treasury earns interest from the start of the campaign.' :
-      coast ? 'Your civilization earns extra gold from worked coastal tiles.' : 'Your empire holds ' + standingLabel + '.';
+    const standingLabel = number(standing) + ' / ' + number(targetStanding) + ' 경제 위상 (+' + standingRate + '/turn)';
+    const bankReason = underway ? '수도가 세계 은행 설립 인가를 진행 중입니다.' :
+      chartered ? '세계 은행이 수도에서 설립 인가되었습니다.' : bankLevel >= 4 ? '제국 보유: ' + standingLabel + '.' :
+      banking ? '은행과 교역로가 경제 위상을 키웁니다 (+' + standingRate + '/turn).' :
+      has('market') ? '시장과 상인이 경제 위상을 쌓습니다.' :
+      effects.interest ? '금고는 캠페인 시작부터 이자를 얻습니다.' :
+      coast ? '당신의 문명은 작업한 해안 타일에서 추가 금을 얻습니다.' : '제국 보유: ' + standingLabel + '.';
     consider('economic',bankLevel,bankReason,() => {
       if (chartered || underway) return {nextStep:pathStatus(state,civ,'economic').action};
       if (standingReady && economics && capital) return workshop('world_bank',[capital]) ?? {nextStep:pathStatus(state,civ,'economic').action};
       if (!economics && (bankLevel >= 4 || !knows('currency'))) return research(bankLevel >= 4 ? 'economics' : 'currency');
       return workshop('caravan') ?? workshop('bank') ?? workshop('market') ??
-        (!economics ? research('economics') : {nextStep:'Grow Economic Standing to ' + number(targetStanding) + ' to unlock the World Bank.'});
+        (!economics ? research('economics') : {nextStep:'경제 위상 목표: ' + number(targetStanding) + ' — 세계 은행 해금.'});
     });
   }
 
@@ -182,19 +182,19 @@ export function victoryAdvice(state: GameState, selectedPath?: Path): VictoryAdv
     knows('democracy') || milestones >= 3 ? 3 : has('temple') || effects.templeCulture ? 2 : milestones ? 1 : 0;
   // Once another court has built the wonder, earning milestones alone cannot finish the campaign.
   const cultureLevel = foreignUN ? Math.min(cultureStrength,knowsCity(civ,unitedNations,state.map.width) ? 5 : 4) : cultureStrength;
-  const cultureReason = holdsUN ? 'You hold the United Nations and have ' + milestones + ' of ' + CULTURAL_TARGET + ' milestones.' :
-    milestones ? 'Your empire has earned ' + milestones + ' of ' + CULTURAL_TARGET + ' cultural milestones.' :
-    has('temple') ? 'Your Temple can host Festivals of Arts to attract Great People.' : effects.templeCulture ? 'Your civilization’s Temples produce extra culture.' :
-    knows('democracy') ? 'Democracy has unlocked the United Nations.' : 'City culture attracts Great People who earn cultural milestones.';
+  const cultureReason = holdsUN ? '국제 연합 보유, 이정표: ' + milestones + ' / ' + CULTURAL_TARGET + '개.' :
+    milestones ? '제국이 얻은 문화 이정표: ' + milestones + ' / ' + CULTURAL_TARGET + '개.' :
+    has('temple') ? '신전이 예술 축제를 열어 위인을 끌어들일 수 있습니다.' : effects.templeCulture ? '당신 문명의 신전은 추가 문화를 생산합니다.' :
+    knows('democracy') ? '민주주의가 국제 연합을 열었습니다.' : '도시 문화가 문화 이정표를 주는 위인을 끌어들입니다.';
   consider('cultural',cultureLevel,cultureReason,() => {
     if (holdsUN && buildThreatMap(state,civ.id)[getTileIndex(unitedNations.pos.x,unitedNations.pos.y,state.map.width)]! > 0)
-      return {nextStep:'Reinforce ' + unitedNations.name + '. Enemy forces are within striking distance of the United Nations.',
+      return {nextStep:'보강: ' + unitedNations.name + '. 적 병력이 국제 연합의 타격 거리 안에 있습니다.',
         action:{kind:'map',cityId:unitedNations.id}};
-    if (holdsUN && milestones >= CULTURAL_TARGET) return {nextStep:'Hold the United Nations through the end of your turn.'};
+    if (holdsUN && milestones >= CULTURAL_TARGET) return {nextStep:'턴 종료까지 국제 연합을 유지하세요.'};
     if (!holdsUN && (knows('democracy') || milestones >= CULTURAL_TARGET)) {
       if (unitedNations) return knowsCity(civ,unitedNations,state.map.width)
-        ? {nextStep:'Gain control of ' + unitedNations.name + ', which holds the United Nations.',action:{kind:'map',cityId:unitedNations.id}}
-        : {nextStep:'Locate and gain control of the city that holds the United Nations.'};
+        ? {nextStep:'장악: ' + unitedNations.name + ' — 국제 연합 보유 도시.',action:{kind:'map',cityId:unitedNations.id}}
+        : {nextStep:'국제 연합을 보유한 도시를 찾아 장악하세요.'};
       if (!knows('democracy')) return research('democracy');
       const order = workshop('united_nations');
       if (order) return order;
@@ -203,23 +203,23 @@ export function victoryAdvice(state: GameState, selectedPath?: Path): VictoryAdv
     const close = achievementProgress(state,civ).find(a => !a.earned && a.achievement.kind !== 'wondersInCity' &&
       a.reached === a.achievement.count - 1);
     const finish = close && workshop(close.achievement.kind === 'festivals' ? 'arts_festival' : close.achievement.building!);
-    if (close && finish) return {...finish, nextStep:'One more completes ' + close.achievement.name + ' (+' +
-      BALANCE.culture.achievementMilestones + (BALANCE.culture.achievementMilestones === 1 ? ' milestone). ' : ' milestones). ') + finish.nextStep};
+    if (close && finish) return {...finish, nextStep:'하나 더 완료하면: ' + close.achievement.name + ' (+' +
+      BALANCE.culture.achievementMilestones + (BALANCE.culture.achievementMilestones === 1 ? ' 이정표). ' : ' 이정표). ') + finish.nextStep};
     return workshop(has(venue('arts_festival')) ? 'arts_festival' : 'temple') ??
-      {nextStep:'Keep your cities producing culture to attract the next Great Person.'};
+      {nextStep:'도시가 문화를 생산하게 해 다음 위인을 끌어들이세요.'};
   });
 
   const capitalsNeeded = capitalsRequired(capitals.length);
   const dominationLevel = capitals.length && held >= capitalsNeeded ? 9 : captured && held === capitalsNeeded - 1 ? 6 :
     captured > 1 ? 5 : captured ? 4 : nextCapital && landArmy >= 3 ? 3 : effects.horseMove ? 2 : 0;
-  const dominationReason = captured ? 'You control ' + held + ' of the ' + capitalsNeeded + ' original capitals domination needs.' :
-    nextCapital && landArmy >= 3 ? 'You have ' + landArmy + ' land combat units and have charted an enemy capital.' :
-    effects.horseMove ? 'Your mounted units gain movement, and your Knights gain attack.' : 'An original capital counts even after its owner moves the palace.';
+  const dominationReason = captured ? '지배 중: ' + held + ' / 정복 필요 수도 ' + capitalsNeeded + '개 원래 수도.' :
+    nextCapital && landArmy >= 3 ? '보유: ' + landArmy + '개 육상 전투 유닛, 적 수도 답사 완료.' :
+    effects.horseMove ? '기마 유닛은 이동력을, 기사는 공격력을 얻습니다.' : '원래 수도는 소유자가 궁전을 옮겨도 셈합니다.';
   consider('domination',dominationLevel,dominationReason,() => {
-    if (held >= capitalsNeeded) return {nextStep:'Hold the original capitals through the end of your turn.'};
-    if (nextCapital) return {nextStep:'Rally land units to take the original capital at ' + nextCapital.name + '.',
+    if (held >= capitalsNeeded) return {nextStep:'턴 종료까지 원래 수도를 유지하세요.'};
+    if (nextCapital) return {nextStep:'원래 수도 점령을 위해 육상 유닛 집결: ' + nextCapital.name + '.',
       action:{kind:'map',cityId:nextCapital.id}};
-    return {nextStep:'Scout the approaches to a rival’s original capital before committing troops.'};
+    return {nextStep:'병력을 투입하기 전에 라이벌 원래 수도의 접근로를 정찰하세요.'};
   });
 
   candidates.sort((a,b) => b.level-a.level || b.evidence-a.evidence);

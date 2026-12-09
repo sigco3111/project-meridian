@@ -6,16 +6,16 @@ type Stage = ReturnType<typeof victoryStageReport>[Path][number];
 const keys = Object.keys(paths) as Path[];
 const count = (n: number) => n.toLocaleString('en-US');
 function progress(stage: Stage) {
-  if (stage.earned) return 'Earned';
-  if (stage.value >= stage.target) return 'Ready to record';
+  if (stage.earned) return '달성';
+  if (stage.value >= stage.target) return '기록 준비 완료';
   if (stage.metric === 'cityShare' || stage.metric === 'standingPercent') return stage.value + '% / ' + stage.target + '%';
-  return stage.target === 1 ? 'Outstanding' : count(stage.value) + ' / ' + count(stage.target);
+  return stage.target === 1 ? '미달성' : count(stage.value) + ' / ' + count(stage.target);
 }
 
 /** The stage's one-time reward, as the pinned goal mentions it. */
 function rewardNote(stage: Stage) {
-  const parts = [stage.reward?.gold ? '+' + stage.reward.gold + ' gold' : '', stage.reward?.science ? '+' + stage.reward.science + ' science' : ''].filter(Boolean);
-  return parts.length ? ' Reward: ' + parts.join(', ') + '.' : '';
+  const parts = [stage.reward?.gold ? '+' + stage.reward.gold + ' 금' : '', stage.reward?.science ? '+' + stage.reward.science + ' 과학' : ''].filter(Boolean);
+  return parts.length ? ' 보상: ' + parts.join(', ') + '.' : '';
 }
 
 function currentGoal(stages: Stage[], path: Path, civ: Civilization, state: GameState) {
@@ -29,9 +29,9 @@ function currentGoal(stages: Stage[], path: Path, civ: Civilization, state: Game
     const id = nextVictoryResearch(civ, target.id);
     if (id) {
       const study = TECHS_BY_ID[id]!;
-      const tally = civ.activeTechId === id ? ' · ' + count(civ.techProgress) + ' / ' + count(researchCost(civ, study, state)) + ' science' : '';
-      return { stage, title: 'Research ' + study.name + tally, hint: id === target.id ? stage.hint + rewardNote(stage) :
-        study.name + ' is available on the research path to ' + target.name + '.' };
+      const tally = civ.activeTechId === id ? ' · ' + count(civ.techProgress) + ' / ' + count(researchCost(civ, study, state)) + ' 과학' : '';
+      return { stage, title: '연구: ' + study.name + tally, hint: id === target.id ? stage.hint + rewardNote(stage) :
+        study.name + ' — 연구 경로상 가능, 목표: ' + target.name + '.' };
     }
   }
   return {stage, title: stage.label + (stage.target > 1 ? ' · ' + progress(stage) : ''), hint: stage.hint + rewardNote(stage)};
@@ -110,18 +110,18 @@ export class VictoryTracking {
     for (const tab of document.querySelectorAll<HTMLButtonElement>('#victory-paths [data-path]')) {
       const pinned = this.pinned.has(tab.dataset.path as Path);
       tab.toggleAttribute('data-pinned', pinned);
-      if (pinned) tab.setAttribute('aria-description','Pinned to map');
+      if (pinned) tab.setAttribute('aria-description','지도에 고정됨');
       else tab.removeAttribute('aria-description');
     }
     const stages = report[selected], goal = currentGoal(stages, selected, human, state);
     const pinned = this.pinned.has(selected);
     this.pin.setAttribute('aria-pressed', String(pinned));
-    this.pin.setAttribute('aria-label', (pinned ? 'Unpin ' : 'Pin ') + paths[selected].name + (pinned ? ' from map' : ' to map'));
-    this.pin.querySelector('span')!.textContent = pinned ? 'Pinned to map' : 'Pin to map';
-    document.getElementById('victory-goal-label')!.textContent = goal ? 'Current goal' : 'Final objective';
+    this.pin.setAttribute('aria-label', (pinned ? '고정 해제: ' : '고정: ') + paths[selected].name + (pinned ? ' (지도에서)' : ' (지도에)'));
+    this.pin.querySelector('span')!.textContent = pinned ? '지도에 고정됨' : '지도에 고정';
+    document.getElementById('victory-goal-label')!.textContent = goal ? '현재 목표' : '최종 목표';
     document.getElementById('victory-goal')!.textContent = goal?.title ?? campaignPath(state, selected).objective;
     document.getElementById('victory-goal-hint')!.textContent = goal?.hint ?? '';
-    this.stages.querySelector('summary span')!.textContent = 'Campaign milestones · ' + stages.filter(s => s.earned).length + ' of ' + stages.length + ' earned';
+    this.stages.querySelector('summary span')!.textContent = '캠페인 이정표 · ' + stages.filter(s => s.earned).length + ' / ' + stages.length + ' 달성';
     this.stages.querySelector('ol')!.replaceChildren(...stages.map(stage => {
       const row = document.createElement('li'), label = document.createElement('span'), status = document.createElement('strong');
       if (stage.earned) row.dataset.earned = '';

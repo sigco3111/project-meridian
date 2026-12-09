@@ -19,20 +19,20 @@ export async function chooseCampaign(setup: NewGameModal, codex: CodexModal, res
       latest = (await listSaves()).find(s => s.id === s.campaignId && s.turn > 0);
       resume.hidden = !latest;
       guidedStart.hidden = !!latest;
-      if (latest) resume.querySelector('small')!.textContent = (latest.scenarioName ?? latest.civilization) + ' · Turn ' + latest.turn;
+      if (latest) resume.querySelector('small')!.textContent = (latest.scenarioName ?? latest.civilization) + ' · 턴 ' + latest.turn;
       status.textContent = '';
-    } catch { status.textContent = 'Saved games are unavailable. You can still start a new campaign.'; }
+    } catch { status.textContent = '저장된 게임을 사용할 수 없습니다. 새 캠페인은 시작할 수 있습니다.'; }
   }
   await refresh();
   if (resumeId) {
     try {
       const saved = await loadCampaign(resumeId);
-      if (!saved) throw new Error('Missing campaign');
+      if (!saved) throw new Error('캠페인 없음');
       status.dataset.opening = '';
-      status.textContent = 'Opening the atlas…';
+      status.textContent = '도감 여는 중…';
       return {...saved, campaignId:resumeId, autosaveReady:true, isNew:false};
     } catch {
-      status.textContent = 'Could not reopen the saved campaign. Choose Load game to return to it.';
+      status.textContent = '저장된 캠페인을 다시 열 수 없습니다. 불러오기를 선택해 돌아가세요.';
     }
   }
   choices.inert = false;
@@ -44,7 +44,7 @@ export async function chooseCampaign(setup: NewGameModal, codex: CodexModal, res
     const enter = (game: CampaignSave, campaignId: string, autosaveReady = true, isNew = false) => {
       choices.inert = true;
       status.dataset.opening = '';
-      status.textContent = 'Opening the atlas…';
+      status.textContent = '도감 여는 중…';
       resolve({...game, campaignId, autosaveReady, isNew});
     };
     resume.onclick = async () => {
@@ -52,12 +52,12 @@ export async function chooseCampaign(setup: NewGameModal, codex: CodexModal, res
       choices.inert = true;
       try {
         const game = await loadCampaign(latest.id);
-        if (!game) throw new Error('Missing save');
+        if (!game) throw new Error('저장 파일 없음');
         enter(game, latest.campaignId);
       } catch {
         await refresh();
         choices.inert = false;
-        status.textContent = 'Could not open this campaign. Choose Load game to select another save.';
+        status.textContent = '이 캠페인을 열 수 없습니다. 불러오기에서 다른 저장을 고르세요.';
       }
     };
     document.getElementById('start-manual')!.onclick = async () => {
@@ -77,7 +77,7 @@ export async function chooseCampaign(setup: NewGameModal, codex: CodexModal, res
     document.getElementById('start-codex')!.onclick = () => codex.open();
     const start = async (state:GameState, tutorial?: string) => {
       choices.inert = true;
-      status.textContent = 'Charting the world…';
+      status.textContent = '세계 지도 그리는 중…';
       const history = openingHistory(state);
       const id = newSlot('campaign');
       const ready = await saveGameState(id, state, history, tutorial).then(() => true, () => false);

@@ -22,14 +22,14 @@ export function governmentRow(g: Government, current: string | undefined, adopt:
   row.append(image, copy);
   if (current === g.id) {
     const active = document.createElement('strong');
-    active.textContent = 'In power';
+    active.textContent = '집권 중';
     row.append(active);
   } else {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'hud-btn';
-    button.textContent = 'Adopt';
-    button.setAttribute('aria-label', 'Adopt ' + g.name);
+    button.textContent = '채택';
+    button.setAttribute('aria-label', '채택: ' + g.name);
     button.onclick = () => adopt(g.id);
     if (blocked) {
       // Reforms under way: the reason sits beside the disabled button.
@@ -46,9 +46,9 @@ export function governmentRow(g: Government, current: string | undefined, adopt:
 
 export async function chooseGovernment(tier: TechDef, current?: string, blocked?: (id: string) => string | undefined): Promise<string> {
   const dialog = document.querySelector<HTMLDialogElement>('#government-choice')!;
-  const name = current ? GOVERNMENTS_BY_ID[current]!.name : 'local rule';
-  dialog.querySelector('#government-context')!.textContent = tier.name + ' unlocks ' + (tier.governments!.length === 4 ? 'four ' : 'three ') +
-    eras[tier.era - 1] + ' governments. Your cities currently follow ' + name + '.';
+  const name = current ? GOVERNMENTS_BY_ID[current]!.name : '지방 통치';
+  dialog.querySelector('#government-context')!.textContent = tier.name + '이(가) 해금: ' + (tier.governments!.length === 4 ? '4개 ' : '3개 ') +
+    eras[tier.era - 1] + ' 정부. 현재 도시들이 따르는 것: ' + name + '.';
   dialog.querySelector('.government-options')!.replaceChildren(...tier.governments!.map(g =>
     governmentRow(g, current, id => dialog.close(id), blocked?.(g.id))));
   dialog.querySelector<HTMLButtonElement>('#government-later')!.onclick = () => dialog.close('');

@@ -7,13 +7,13 @@ import { orderName } from './cityPlanning.js';
 import { missingSupply } from './productionSupply.js';
 
 export function aimName(state: GameState, aim: WarAim) {
-  return aim.kind === 'resource' ? RESOURCES_BY_ID[aim.resource]!.name : state.cities[aim.cityId]?.name ?? 'the named city';
+  return aim.kind === 'resource' ? RESOURCES_BY_ID[aim.resource]!.name : state.cities[aim.cityId]?.name ?? '지정된 도시';
 }
 
 export function aimTerms(state: GameState, aim: WarAim, beneficiary: string, goal = false) {
   const name = aimName(state, aim);
-  const terms = aim.kind === 'city' ? 'permanent control of ' + name : 'one copy of ' + name + ' for ' + PEACE_TRUCE_TURNS + ' turns';
-  const verb = goal ? ' seeks ' : aim.kind === 'city' ? ' gains ' : ' receives ';
+  const terms = aim.kind === 'city' ? '영구 지배: ' + name : '1개: ' + name + ' 기간 ' + PEACE_TRUCE_TURNS + '턴';
+  const verb = goal ? '이(가) 요구: ' : aim.kind === 'city' ? '이(가) 획득: ' : '이(가) 수령: ';
   return beneficiary + verb + terms + '.';
 }
 
@@ -36,7 +36,7 @@ export function aimMapButton(state: GameState, viewer: Civilization, supplier: s
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'hud-btn dip-aim-map';
-  button.textContent = 'Locate ' + aimName(state, aim) + ' on map';
+  button.textContent = '지도에서 찾기: ' + aimName(state, aim) + '';
   const location = pos;
   button.onclick = () => locate(location);
   return button;
@@ -54,7 +54,7 @@ export function peaceReview(state: GameState, viewer: Civilization, rival: Civil
   const details = document.createElement('details');
   details.className = 'dip-peace-review';
   const heading = document.createElement('summary');
-  heading.textContent = 'Review peace terms · ' + name;
+  heading.textContent = '평화 조건 검토 · ' + name;
   details.append(heading);
   details.ontoggle = () => {
     if (!details.open || details.childElementCount > 1) return;
@@ -72,23 +72,23 @@ export function peaceReview(state: GameState, viewer: Civilization, rival: Civil
       if (aim.kind === 'city') {
         const city = state.cities[aim.cityId]!;
         if (city.ownerCivId === beneficiary.id) {
-          line('The treaty recognizes the occupation. The city and its garrison stay in place.');
+          line('조약은 점령을 인정합니다. 도시와 주둔군은 그대로 남습니다.');
         } else {
           const queue = city.ownerCivId === viewer.id && city.productionQueue[0];
-          line('The city keeps its population and buildings. Its workshop clears' +
-            (queue ? ', canceling ' + orderName(queue) : '') + '. Its former garrison returns to friendly territory.');
+          line('도시는 인구와 건물을 유지합니다. 작업장 대기열이 비워집니다' +
+            (queue ? ', 취소 대상: ' + orderName(queue) : '') + '. 기존 주둔군은 우호 영토로 돌아갑니다.');
           if (city.ownerCivId === viewer.id) {
             const displaced = Object.values(state.units).filter(u => u.ownerCivId === viewer.id && !u.transportId &&
               u.pos.x === city.pos.x && u.pos.y === city.pos.y);
             for (const unit of displaced) {
               const pos = projected.units[unit.id]!.pos;
               const home = Object.values(projected.cities).find(c => c.ownerCivId === viewer.id && c.pos.x === pos.x && c.pos.y === pos.y);
-              line(UNITS_BY_ID[unit.typeId]!.name + ' moves to ' + (home?.name ?? '(' + pos.x + ', ' + pos.y + ')') + '.');
+              line(UNITS_BY_ID[unit.typeId]!.name + ' 이동 → ' + (home?.name ?? '(' + pos.x + ', ' + pos.y + ')') + '.');
             }
           }
           const before = state.map.tiles.filter(t=>t.ownerCivId === viewer.id).length;
           const after = projected.map.tiles.filter(t=>t.ownerCivId === viewer.id).length;
-          line('Your territory: ' + before + ' → ' + after + ' plots.');
+          line('당신의 영토: ' + before + ' → ' + after + ' 토지.');
         }
       }
       const stocks = Object.values(RESOURCES_BY_ID).flatMap(resource => {
@@ -97,20 +97,20 @@ export function peaceReview(state: GameState, viewer: Civilization, rival: Civil
         if (before === after && (aim.kind !== 'resource' || aim.resource !== resource.id)) return [];
         return [resource.name + ' ' + before + ' → ' + after];
       });
-      if (stocks.length) line('Your available supply: ' + stocks.join(' · ') + '.');
+      if (stocks.length) line('사용 가능한 공급: ' + stocks.join(' · ') + '.');
       for (const city of Object.values(state.cities)) {
         const next = projected.cities[city.id], order = city.productionQueue[0];
         if (city.ownerCivId !== viewer.id || next?.ownerCivId !== viewer.id || order?.kind !== 'unit') continue;
         const prior = productionBlock(state,city,order), after = productionBlock(projected,next,order);
-        const item = orderName(order) + ' in ' + city.name;
-        if (prior === 'waiting' && !after) line(item + ' will resume.');
-        else if (!prior && after === 'waiting') line(item + ' will pause.');
+        const item = orderName(order) + ' — 도시: ' + city.name;
+        if (prior === 'waiting' && !after) line(item + ' 재개됩니다.');
+        else if (!prior && after === 'waiting') line(item + ' 일시 중지됩니다.');
         else if (after === 'waiting' && aim.kind === 'resource' && missingSupply(projected,viewer.id,order).includes(aim.resource)) {
-          line(item + ' will stay paused for lack of ' + name + '.');
+          line(item + ' 은(는) 부족으로 계속 중지됩니다: ' + name + '.');
         }
       }
     }
-    if (reason) line(reason + ' You can still review ordinary peace terms.');
+    if (reason) line(reason + ' 일반 평화 조건은 계속 검토할 수 있습니다.');
     const controls = document.createElement('div');
     controls.className = 'dip-buttons';
     const map = aimMapButton(state,viewer,receiving ? rival.id : viewer.id,aim,locate);
@@ -118,15 +118,15 @@ export function peaceReview(state: GameState, viewer: Civilization, rival: Civil
     const button = document.createElement('button');
     button.type = 'button';
     button.className = aim.kind === 'city' && !receiving ? 'dip-danger' : 'hud-btn hud-btn-primary';
-    if (reason) button.textContent = 'Terms unavailable';
+    if (reason) button.textContent = '조건 사용 불가';
     else if (aim.kind === 'city' && state.cities[aim.cityId]?.ownerCivId === beneficiary.id) {
-      button.textContent = (propose ? 'Propose recognizing ' : 'Recognize ') + nation + '’s control of ' + name + (propose ? ' for peace' : ' and make peace');
+      button.textContent = (propose ? '인정 제안: ' : '인정: ') + nation + '의 지배: ' + name + (propose ? ' 평화 대가' : ' 그리고 평화 체결');
     } else if (aim.kind === 'city') {
-      button.textContent = propose ? (receiving ? 'Request ' + name + ' for peace' : 'Offer ' + name + ' to ' + nation + ' for peace') :
-        receiving ? 'Accept ' + name + ' and make peace' : 'Give ' + name + ' to ' + nation + ' and make peace';
+      button.textContent = propose ? (receiving ? '요청: ' + name + ' 평화 대가' : '제안: ' + name + ' → ' + nation + ' 평화 대가') :
+        receiving ? '수락: ' + name + ' 그리고 평화 체결' : '제공: ' + name + ' → ' + nation + ' 그리고 평화 체결';
     } else {
-      const verb = receiving ? 'Import ' : 'Export ';
-      button.textContent = propose ? 'Propose an ' + verb.toLowerCase().trim() + ' of ' + name + ' for peace' : verb + name + ' for peace';
+      const verb = receiving ? '수입: ' : '수출: ';
+      button.textContent = propose ? '제안: ' + verb.toLowerCase().trim() + ' / ' + name + ' 평화 대가' : verb + name + ' 평화 대가';
     }
     button.disabled = !projected;
     button.onclick = sign;

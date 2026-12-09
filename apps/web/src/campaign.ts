@@ -105,7 +105,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
     const res = applyCommand(state, cmd);
     if (shared && cmd.type !== 'AI_CHOICE' && cmd.type !== 'SET_AI_VICTORY_PATH' && cmd.type !== 'SET_AI_OPERATION' && !res.events.some(e => e.type==='COMMAND_REJECTED')) {
       try { shared.record(cmd); }
-      catch(e) { onRecordError(e instanceof Error ? e.message : 'Orders could not be saved on this device.'); return []; }
+      catch(e) { onRecordError(e instanceof Error ? e.message : '이 기기에 명령을 저장할 수 없습니다.'); return []; }
     }
     const current = selectedUnitId ? state.units[selectedUnitId] : undefined;
     const remaining = current && res.nextState.units[current.id];
@@ -127,7 +127,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
     void showNotices(notices);
     if (guide.firstCampaign && !shared && !busy && state.turn <= 3 && res.events.length &&
         !res.events.some(event => event.type === 'COMMAND_REJECTED'))
-      void saveCurrent(guide.progress).catch(() => hud.showToast('Could not save this order. Use Save to try again.'));
+      void saveCurrent(guide.progress).catch(() => hud.showToast('이 명령을 저장할 수 없습니다. 저장을 눌러 다시 시도하세요.'));
     if (founded) hud.openCityModal(founded.cityId);
     if (finished && selectedUnitId && cmd.type !== 'RALLY_UNITS') {
       const { x, y } = state.units[selectedUnitId]!.pos;
@@ -145,14 +145,14 @@ export async function playCampaign({container, sound, settings, setup, updates, 
     const nation = (id: string) => CIVS_BY_ID[state.civs.find(c => c.id === id)!.templateId]!.name;
     const target = nation(victim), pair = relation(state, attacker.ownerCivId, victim);
     const pacts = [pair.status === 'alliance' && 'alliance', (pair.friendshipUntil ?? 0) > state.turn && 'friendship',
-      (pair.treaty || (pair.truceUntil ?? 0) > state.turn) && 'peace treaty', pair.deals.length > 0 && 'supply agreements'].filter((s): s is string => !!s);
-    dialog.querySelector('h2')!.textContent = 'Attack ' + target + '?';
-    dialog.querySelector('#surprise-terms')!.textContent = 'Your ' + UNITS_BY_ID[attacker.typeId]!.name +
-      ' will attack and start a war with ' + target + '.' + (pacts.length ? ' This ends your ' + new Intl.ListFormat('en').format(pacts) + '.' : '');
+      (pair.treaty || (pair.truceUntil ?? 0) > state.turn) && '평화 조약', pair.deals.length > 0 && '공급 협정'].filter((s): s is string => !!s);
+    dialog.querySelector('h2')!.textContent = '공격: ' + target + '?';
+    dialog.querySelector('#surprise-terms')!.textContent = '아군 ' + UNITS_BY_ID[attacker.typeId]!.name +
+      '이(가) 공격하여 전쟁을 시작합니다: ' + target + '.' + (pacts.length ? ' 이로써 끝나는 것: ' + new Intl.ListFormat('en').format(pacts) + '.' : '');
     const reactions = surpriseWarReactions(state, attacker.ownerCivId, victim);
     const opinion = dialog.querySelector<HTMLElement>('#surprise-opinion')!;
     opinion.hidden = !reactions.length;
-    opinion.textContent = 'Reactions to this attack (' + TRADE_DURATION + ' turns) · ' + reactions.map(r => nation(r.observer) +
+    opinion.textContent = '이 공격에 대한 반응 (' + TRADE_DURATION + '턴) · ' + reactions.map(r => nation(r.observer) +
       ' ' + (r.change > 0 ? '+' : '−') + Math.abs(r.change)).join(' · ');
     const turn = state.turn;
     dialog.returnValue = '';
@@ -182,7 +182,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
       await reviewUpgrades(true);
       issueCommand({type:'ACKNOWLEDGE_ERA', civId:human.id, techId:human.pendingEraTech});
       if (!shared) await saveCurrent(guide.progress).catch(() =>
-        hud.showToast('Could not save the era review. Use Save to try again.'));
+        hud.showToast('시대 검토를 저장할 수 없습니다. 저장을 눌러 다시 시도하세요.'));
     }
     const tier = pendingGovernmentTier(human);
     if (!tier) return;
@@ -190,7 +190,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
     issueCommand(choice ? {type:'ADOPT_GOVERNMENT', civId:human.id, governmentId:choice}
       : {type:'DEFER_GOVERNMENT', civId:human.id, techId:tier.id});
     if (!shared) await saveCurrent(guide.progress).catch(() =>
-      hud.showToast('Could not save this decision. Use Save to try again.'));
+      hud.showToast('이 결정을 저장할 수 없습니다. 저장을 눌러 다시 시도하세요.'));
   }
 
   async function storageAction(action: () => Promise<void>, failure: string) {
@@ -238,7 +238,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
   const resumeGuide = async (saved?: string) => {
     if (saved === 'welcome') {
       saved = await guide.welcome() ? 'tour:overview' : undefined;
-      if (!saved && !shared) await saveCurrent().catch(() => hud.showToast('Could not save tutorial preferences.'));
+      if (!saved && !shared) await saveCurrent().catch(() => hud.showToast('튜토리얼 설정을 저장할 수 없습니다.'));
     }
     if (!saved?.startsWith('tour:')) {
       guide.restore(saved);
@@ -253,7 +253,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
       if (shared) return Promise.resolve();
       const marker = progress === 'field:' ? returnTo : priorGuide === undefined ? progress : progress + '|' + priorGuide;
       return saveCurrent(marker).catch(() =>
-        hud.showToast('Could not save tutorial progress. Use Save to try again.'));
+        hud.showToast('튜토리얼 진행을 저장할 수 없습니다. 저장을 눌러 다시 시도하세요.'));
     };
     await showInterfaceTour(step || 'overview', saveProgress);
     guide.restore(returnTo);
@@ -278,7 +278,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
     if (guided) await resumeGuide('welcome');
     if (fresh.scenarioId) showScenarioOpening();
     else hud.promptDecisions();
-  }, 'Could not start the campaign. Check browser storage and try again.');
+  }, '캠페인을 시작할 수 없습니다. 브라우저 저장소를 확인하고 다시 시도하세요.');
   const newCampaign = () => setup.open(s => startFresh(createSoloCampaign(s.seed,s.width,s.height,s.opponents+1,s.player,s.difficulty,
     {worldType:s.worldType,startingForces:s.startingForces}), s.guided));
   document.getElementById('endgame-scenarios')!.onclick = () => {
@@ -301,7 +301,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
     history: () => history,
     onReviewUpgrades: async () => {
       if (busy) return;
-      await storageAction(() => reviewUpgrades(false), 'Could not open the upgrade review.');
+      await storageAction(() => reviewUpgrades(false), '업그레이드 검토를 열 수 없습니다.');
       // Let the browser finish closing the dialog and removing the HUD's inert state.
       requestAnimationFrame(() => {
         if (!document.querySelector('dialog[open]'))
@@ -324,12 +324,12 @@ export async function playCampaign({container, sound, settings, setup, updates, 
       try {
         hud.setBusy(true);
         if (shared) {
-          status.textContent='Sealing orders…';
+          status.textContent='명령 봉인 중…';
           try {await shared.finish();}
-          catch(e) {hud.showToast(e instanceof Error ? e.message : 'Turn delivery failed. Try End Turn again.');}
+          catch(e) {hud.showToast(e instanceof Error ? e.message : '턴 전달에 실패했습니다. 턴 종료를 다시 시도하세요.');}
           return;
         }
-        status.textContent = 'AI Turns…';
+        status.textContent = 'AI 턴 진행 중…';
         hudRoot.setAttribute('aria-busy', 'true');
         const human = state.civs.find((c) => c.isHuman)!;
         // The archived result may have stopped between civilizations. Resume that exact seat.
@@ -345,7 +345,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
           await wait(fastPlayback ? 0 : 20);
           const active = state.civs[state.activeCivIndex]!;
           const name = CIVS_BY_ID[active.templateId]?.name ?? 'Barbarians';
-          status.textContent = 'AI Turns… ' + name;
+          status.textContent = 'AI 턴 진행 중… ' + name;
           const steps: (CommandResult & ReturnType<typeof campaignEvents>)[] = [];
           let previous = state;
           const result = runAiTurn(state, (step) => {
@@ -392,8 +392,8 @@ export async function playCampaign({container, sound, settings, setup, updates, 
           for (const step of steps) {
             const movement = step.events.find((e) => e.type === 'UNIT_MOVED');
             const unit = movement && step.nextState.units[movement.unitId];
-            if (unit) status.textContent = (unit.ownerCivId === human.id ? 'Your orders' : 'AI Turns… ' + name) +
-              ' · ' + UNITS_BY_ID[unit.typeId]!.name + ' moves';
+            if (unit) status.textContent = (unit.ownerCivId === human.id ? '내 명령' : 'AI 턴 진행 중… ' + name) +
+              ' · ' + UNITS_BY_ID[unit.typeId]!.name + ' 이동';
             history.push(...step.records);
             syncAll(step.nextState, step.events);
             await showNotices(step.notices.filter(notice => !notice.journalOnlyBetweenTurns));
@@ -410,7 +410,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
         }
         if (continueConquest || state.turn % 5 === 0 || state.winner || isEliminated(state,human)) recordCampaign(campaignId,state,history);
         await saveCurrent(guide.progress).catch(() =>
-            hud.showToast('Autosave failed. Use Save to try a manual save.'),
+            hud.showToast('자동 저장에 실패했습니다. 저장으로 수동 저장을 시도하세요.'),
           );
         await offerTurnBriefing();
       } finally {
@@ -423,11 +423,11 @@ export async function playCampaign({container, sound, settings, setup, updates, 
       }
     },
     onSave() {
-      if (shared) return hud.showToast('Your orders are saved on this device until you end the turn.');
+      if (shared) return hud.showToast('턴을 끝낼 때까지 명령은 이 기기에 저장됩니다.');
       return storageAction(async () => {
         const {saved} = await openSaveLibrary('save', campaignId, {state, history, tutorial: guide.progress});
-        if (saved) hud.showToast('Game saved');
-      }, 'Save failed. Check browser storage and try again.');
+        if (saved) hud.showToast('게임 저장됨');
+      }, '저장에 실패했습니다. 브라우저 저장소를 확인하고 다시 시도하세요.');
     },
     onLoad() {
       if (shared) return;
@@ -444,11 +444,11 @@ export async function playCampaign({container, sound, settings, setup, updates, 
         syncAll(loaded.state, [], 'load');
         mapView.centerOnHome();
         await resumeGuide(loaded.tutorial);
-        hud.showToast('Loaded ' + info.name);
+        hud.showToast('불러옴: ' + info.name);
         await showNotices(wartimeSummary(loaded.state));
         await offerTurnBriefing();
         hud.promptDecisions();
-      }, 'Could not switch saves. You are still in your campaign.');
+      }, '저장을 전환할 수 없습니다. 계속 현재 캠페인에 있습니다.');
     },
     onNewGame() {
       if (shared) {location.reload();return;}
@@ -458,7 +458,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
   const returnToMainMenu = () => storageAction(async () => {
     if (!shared) await saveCurrent(guide.progress);
     location.reload();
-  }, 'Could not save your campaign. Please try again.');
+  }, '캠페인을 저장할 수 없습니다. 다시 시도해 주세요.');
   document.getElementById('btn-main-menu')!.onclick = returnToMainMenu;
   document.getElementById('endgame-main-menu')!.onclick = returnToMainMenu;
 
@@ -466,7 +466,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
       if (shared) return;
       void storageAction(async () => {
         await saveCurrent(guide.progress);
-      }, 'Could not save tutorial preferences. Use Save to try again.');
+      }, '튜토리얼 설정을 저장할 수 없습니다. 저장을 눌러 다시 시도하세요.');
     }, () => resumeGuide('tour:overview|' + (guide.progress ?? '')));
   const minimap = new Minimap((pos) => mapView.panToTile(pos.x, pos.y));
   const { IsoMapView: MapRenderer } = await import('./renderer/IsoMapView.js');
@@ -498,10 +498,10 @@ export async function playCampaign({container, sound, settings, setup, updates, 
   hudRoot.hidden = false;
   if (shared) {
     const seat=document.createElement('button');seat.className='hud-btn shared-seat';seat.textContent=shared.label;
-    seat.onclick=shared.showRoster;seat.setAttribute('aria-haspopup','dialog');seat.dataset.tip='View campaign seats';
+    seat.onclick=shared.showRoster;seat.setAttribute('aria-haspopup','dialog');seat.dataset.tip='캠페인 자리 보기';
     document.getElementById('btn-history')!.before(seat);
     for (const id of ['btn-load','endgame-load','btn-save']) document.getElementById(id)!.hidden=true;
-    document.getElementById('btn-main-menu')!.setAttribute('aria-label','Return to main menu');
+    document.getElementById('btn-main-menu')!.setAttribute('aria-label','메인 메뉴로 돌아가기');
   }
   mapView.setSelectedUnit(selectedUnitId);
   hud.setState(state, selectedUnitId);
@@ -510,7 +510,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
   async function saveAndResume(activate: () => Promise<void>, fromSettings = false) {
     const openDialog = document.querySelector(fromSettings ? 'dialog[open]:not(#settings)' : 'dialog[open]');
     if (busy || !state.civs[state.activeCivIndex]?.isHuman || openDialog)
-      throw new Error('Finish the current decision, then try again.');
+      throw new Error('현재 결정을 마친 뒤 다시 시도하세요.');
     busy = true;
     hud.setBusy(true);
     hudRoot.inert = true;
@@ -518,7 +518,7 @@ export async function playCampaign({container, sound, settings, setup, updates, 
       try {
         await saveCurrent(guide.progress);
         sessionStorage.setItem(resumeKey, JSON.stringify({id:campaignId, unit:selectedUnitId}));
-      } catch { throw new Error('Could not save your campaign. Please try again.'); }
+      } catch { throw new Error('캠페인을 저장할 수 없습니다. 다시 시도해 주세요.'); }
       await activate();
     } catch (error) {
       busy = false;
@@ -542,6 +542,6 @@ export async function playCampaign({container, sound, settings, setup, updates, 
   updates.startTurn();
   if (!campaign.autosaveReady)
     hud.showToast(
-      'Autosave unavailable. Use Save to try a manual save.',
+      '자동 저장을 사용할 수 없습니다. 저장으로 수동 저장을 시도하세요.',
     );
 }

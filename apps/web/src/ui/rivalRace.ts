@@ -29,8 +29,8 @@ export function rivalRace(state: GameState, viewer: Civilization, path: VictoryP
 }
 
 export function rivalRaceText(race: RivalRace | undefined) {
-  if (!race) return 'No rival you have met has recorded a stage on this path yet.';
-  const lead = race.earned > race.yours ? 'ahead of you' : race.earned === race.yours ? 'level with you' : 'behind you';
+  if (!race) return '만난 라이벌 중 이 경로에서 단계를 기록한 이가 아직 없습니다.';
+  const lead = race.earned > race.yours ? '당신보다 앞섬' : race.earned === race.yours ? '당신과 동률' : '당신보다 뒤처짐';
   const eta = race.turns !== undefined ? ` · ~${race.turns} ${race.turns === 1 ? 'turn' : 'turns'}` : '';
-  return 'Leading rival: ' + race.name + ' · ' + race.earned + ' of ' + race.total + ' stages, ' + lead + eta + '.';
+  return '선두 라이벌: ' + race.name + ' · ' + race.earned + ' / ' + race.total + ' 단계, ' + lead + eta + '.';
 }

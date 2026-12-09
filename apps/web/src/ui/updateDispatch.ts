@@ -5,7 +5,7 @@ function ask(worker: ServiceWorker, message: string): Promise<string> {
     const channel = new MessageChannel();
     const timeout = window.setTimeout(() => {
       channel.port1.close();
-      reject(new Error('Update unavailable. Please try again.'));
+      reject(new Error('업데이트를 사용할 수 없습니다. 다시 시도해 주세요.'));
     }, 10000);
     channel.port1.onmessage = event => {
       clearTimeout(timeout);
@@ -28,7 +28,7 @@ async function activate(worker: ServiceWorker) {
     };
     const timer = window.setTimeout(() => {
       navigator.serviceWorker.removeEventListener('controllerchange', finish);
-      reject(new Error('Update not yet active. Please try again.'));
+      reject(new Error('업데이트가 아직 활성화되지 않았습니다. 다시 시도해 주세요.'));
     }, 15000);
     navigator.serviceWorker.addEventListener('controllerchange', finish);
     finish();
@@ -67,11 +67,11 @@ export class UpdateDispatch {
         const result = await ask(worker, 'update-check');
         if (result !== 'ready') throw new Error(result);
         if (this.campaign) {
-          this.message.textContent = 'Saving your campaign…';
+          this.message.textContent = '캠페인 저장 중…';
           await this.campaign(() => activate(worker));
         } else await activate(worker);
       } catch (error) {
-        this.message.textContent = error instanceof Error ? error.message : 'Update unavailable. Please try again.';
+        this.message.textContent = error instanceof Error ? error.message : '업데이트를 사용할 수 없습니다. 다시 시도해 주세요.';
         this.apply.disabled = this.later.disabled = false;
         if (!this.campaign) choices.inert = false;
       }
@@ -86,7 +86,7 @@ export class UpdateDispatch {
       if (!version || worker !== reg.waiting) return;
       this.worker = worker;
       this.version = version;
-      document.querySelector('#dispatch-title')!.textContent = 'Update ready · ' + version;
+      document.querySelector('#dispatch-title')!.textContent = '업데이트 준비 완료 · ' + version;
       if (!this.campaign) this.panel.hidden = false;
     };
     const observe = () => reg.installing?.addEventListener('statechange', () => { if (reg.waiting) void ready(); });
@@ -104,7 +104,7 @@ export class UpdateDispatch {
     this.panel.hidden = true;
     this.message.textContent = '';
     this.later.hidden = false;
-    this.apply.textContent = 'Save & update';
+    this.apply.textContent = '저장 후 업데이트';
     try { this.dismissed = sessionStorage.getItem('meridian-update-later') ?? ''; } catch { /* Optional preference. */ }
     document.getElementById('hud')!.append(this.panel);
   }

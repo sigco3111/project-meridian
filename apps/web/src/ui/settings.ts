@@ -15,12 +15,12 @@ export function bindSettings(sound: SoundManager) {
     setCanvasMapPreference(compatibility.checked);
     const pending = Boolean(map) && compatibility.checked !== activePreference;
     switchRenderer.hidden = !pending || !restart;
-    status.textContent = pending && !restart ? 'Applies the next time you open a map.' : '';
+    status.textContent = pending && !restart ? '다음에 지도를 열 때 적용됩니다.' : '';
   };
   switchRenderer.onclick = async () => {
     switchRenderer.disabled = true;
     try { await restart?.(); }
-    catch (error) { status.textContent = error instanceof Error ? error.message : 'Could not switch renderer.'; }
+    catch (error) { status.textContent = error instanceof Error ? error.message : '렌더러를 전환할 수 없습니다.'; }
     finally { switchRenderer.disabled = false; }
   };
   const reports = dialog.querySelector<HTMLInputElement>('#settings-reports')!;

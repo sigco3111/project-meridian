@@ -27,18 +27,18 @@ for (const civ of CIV_LIST) {
   term(civ.alwaysOnTrait.name, 'civs/' + civ.id);
 }
 for (const [guide, names] of Object.entries({
-  groups: ['army', 'armies', 'form army', 'rally units', 'swap places'],
-  combat: ['combat', 'city militia', 'veteran rank', 'siege', 'unit upgrades'],
-  healing: ['fortification', 'fortify', 'healing', 'rest'],
-  borders: ['loyalty', 'loyalty flip', 'loyalty flips', 'cultural borders', 'great person', 'great people', 'cultural milestone', 'cultural milestones', 'culture'],
-  roads: ['road', 'roads', 'railroad', 'railroads', 'railway', 'strategic resource', 'strategic resources', 'luxury'],
-  diplomacy: ['diplomacy', 'trade agreement', 'trade agreements', 'espionage', 'war weariness', 'warmonger', 'peace treaty', 'denunciation', 'delegation', 'friendship', 'alliance'],
-  production: ['rush buy', 'rush-buy', 'rush-buying', 'production queue', 'obsolete units'],
-  victory: ['victory', 'domination', 'spaceflight', 'economic victory', 'cultural victory', 'city programs'],
-  research: ['research', 'research insight', 'insight', 'insights', 'government', 'governments'],
-  growth: ['population growth', 'happiness', 'happiness cap', 'tile improvement', 'tile improvements'],
-  transport: ['embark', 'disembark', 'transport'],
-  treasury: ['treasury', 'maintenance', 'upkeep'],
+  groups: ['군단', '군단 편성', '병력 집결', '자리 바꾸기'],
+  combat: ['전투', '도시 민병대', '베테랑 계급', '공성', '유닛 업그레이드'],
+  healing: ['방어 태세', '치유', '휴식'],
+  borders: ['충성심', '충성심 전향', '문화 국경', '위인', '문화 이정표', '문화'],
+  roads: ['도로', '철도', '전략 자원', '사치품'],
+  diplomacy: ['외교', '교역 협정', '첩보', '전쟁 피로', '전쟁광', '평화 조약', '규탄', '사절단', '우호', '동맹'],
+  production: ['즉시 구매', '생산 대기열', '구식 유닛'],
+  victory: ['승리', '정복', '우주 비행', '경제 승리', '문화 승리', '도시 프로그램'],
+  research: ['연구 통찰', '통찰', '정부', '연구'],
+  growth: ['인구 성장', '행복도 상한', '행복도', '타일 개선'],
+  transport: ['승선', '상륙', '수송'],
+  treasury: ['금고', '유지비'],
 })) for (const name of names) term(name, 'mechanics/' + guide);
 
 const pattern = new RegExp('(?<![\\p{L}\\p{N}_])(?:' + [...terms.keys()]
@@ -56,8 +56,8 @@ export function* codexMentions(text: string) {
     if (research && research !== key) {
       const before = text.slice(0, match.index);
       const after = text.slice(match.index! + match[0].length);
-      if (/\b(?:research(?:ing|ed)?\s+|leads to\s+[^.!?]*)$/i.test(before) ||
-        /^\s+(?:discovered|established|researched|research|insight)\b/i.test(after)) key = research;
+      if (/(?:연구\S*\s*|후속 기술\s+[^.!?]*)$/i.test(before) ||
+        /^\s*(?:발견|연구|통찰)/i.test(after)) key = research;
     }
     yield { key, label: match[0], index: match.index! };
   }
@@ -80,7 +80,7 @@ export function codexBook(key: string) {
   const icon = document.createElement('img');
   icon.src = art('codex', 'codex_button');
   const name = entries.get(key)!.name;
-  icon.alt = 'Open ' + name + ' in the Codex';
+  icon.alt = '대백과에서 열기: ' + name;
   link.dataset.tip = name + ' · ' + link.dataset.tip;
   link.classList.add('codex-book');
   link.replaceChildren(icon);

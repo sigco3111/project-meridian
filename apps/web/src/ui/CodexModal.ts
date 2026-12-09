@@ -78,7 +78,7 @@ export class CodexModal {
 
   private setBrowsing(open: boolean) {
     this.browse.setAttribute('aria-expanded', String(open));
-    this.browse.textContent = open ? 'Read entry' : 'Browse index';
+    this.browse.textContent = open ? '항목 읽기' : '색인 보기';
   }
 
   open(key?: string): void {
@@ -145,7 +145,7 @@ export class CodexModal {
       this.list.append(b);
     }
     this.browse.disabled = !items.length;
-    if (!items.length) this.list.append(element('p', 'No matching entries.'));
+    if (!items.length) this.list.append(element('p', '일치하는 항목이 없습니다.'));
     else
       this.list
         .querySelector('[aria-current="true"]')

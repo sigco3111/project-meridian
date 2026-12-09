@@ -2,27 +2,27 @@ import { CIVS_BY_ID, ESPIONAGE as rules } from '@meridian/content';
 import { knowsCity, SPY_MISSIONS, spyPreview, type Civilization, type GameCommand, type GameState, type SimEvent, type SpyMission } from '@meridian/sim-core';
 
 const operations: Record<SpyMission, { name: string; icon: string; effect: (n: number) => string }> = {
-  payroll: { name: 'Intercept payroll', icon: 'ui/yields/trade.webp', effect: n => 'Divert ' + n + ' gold of this city’s takings to your treasury' },
-  research: { name: 'Copy research', icon: 'diplomacy/survey-charts.webp', effect: n => 'Add ' + n + ' science to your discovery' },
-  sabotage: { name: 'Disrupt workshop', icon: 'ui/yields/production.webp', effect: n => 'Remove ' + n + ' invested production' },
+  payroll: { name: '급여 가로채기', icon: 'ui/yields/trade.webp', effect: n => '가로채기: ' + n + ' 금 (이 도시 수입을 당신의 금고로)' },
+  research: { name: '연구 복제', icon: 'diplomacy/survey-charts.webp', effect: n => '추가: ' + n + ' 과학 (당신의 발견에)' },
+  sabotage: { name: '작업장 교란', icon: 'ui/yields/production.webp', effect: n => '제거: ' + n + ' 투입된 생산' },
 };
 
 type Report = Extract<SimEvent, { type: 'SPY_RESOLVED' }>;
 export function spyReport(state: GameState, event: Report, viewer: string) {
   const city = state.cities[event.cityId]!.name;
   if (viewer === event.civId) {
-    if (!event.success) return 'Your spy was caught in ' + city + '. The court holds a grievance for ' + rules.grievanceTurns + ' turns.';
-    const result = { payroll: 'Recovered ' + event.amount + ' gold', research: 'Copied ' + event.amount + ' science',
-      sabotage: 'Removed ' + event.amount + ' production' };
-    return result[event.mission] + ' in ' + city + '.';
+    if (!event.success) return '간첩이 붙잡혔습니다: ' + city + '. 그 궁정은 원한을 품습니다. 기간 ' + rules.grievanceTurns + '턴.';
+    const result = { payroll: '회수: ' + event.amount + ' 금', research: '복제: ' + event.amount + ' 과학',
+      sabotage: '제거됨: ' + event.amount + ' 생산' };
+    return result[event.mission] + ' — 도시: ' + city + '.';
   }
   if (viewer !== event.rivalId) return '';
   if (!event.success) {
     const actor = state.civs.find(c => c.id === event.civId)!;
-    return 'The watch in ' + city + ' caught a spy from ' + CIVS_BY_ID[actor.templateId]!.name + '.';
+    return '감시망 위치: ' + city + ' — 붙잡은 간첩의 출신: ' + CIVS_BY_ID[actor.templateId]!.name + '.';
   }
-  const loss = { payroll: event.amount + ' gold went missing.', research: 'Foreign hands copied research from your archives.',
-    sabotage: 'Workshop sabotage cost ' + event.amount + ' production.' };
+  const loss = { payroll: event.amount + ' 금이 사라졌습니다.', research: '외국 첩자가 당신의 기록 보관소에서 연구를 베껴 갔습니다.',
+    sabotage: '작업장 파괴로 잃은 생산: ' + event.amount + ' production.' };
   return city + ' · ' + loss[event.mission];
 }
 
@@ -40,8 +40,8 @@ export function renderEspionage(state: GameState, human: Civilization, rival: Ci
     choices.replaceChildren();
     actions.replaceChildren();
     brief.textContent = '';
-    if (!human.unlockedTechs.includes(rules.unlockTech)) { brief.textContent = 'Research Writing to recruit a spy.'; return; }
-    if (!city) { brief.textContent = 'Find one of this court’s cities on the map to plan an operation.'; return; }
+    if (!human.unlockedTechs.includes(rules.unlockTech)) { brief.textContent = '간첩을 모집하려면 문자를 연구하세요.'; return; }
+    if (!city) { brief.textContent = '작전을 계획하려면 지도에서 이 궁정의 도시를 찾으세요.'; return; }
     for (const target of cities) {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'hud-btn';
@@ -57,9 +57,9 @@ export function renderEspionage(state: GameState, human: Civilization, rival: Ci
     const reason = orders[0]!.preview.reason;
     if (reason && orders.every(o => o.preview.reason === reason)) { brief.textContent = reason; return; }
     const odds = orders.find(o => !o.preview.reason)?.preview.odds;
-    brief.textContent = odds === undefined ? 'No operation is available here this turn.' : rules.fee + ' gold per attempt · ' + odds + '% success' +
-      (city.buildings.includes(rules.defenseBuilding) ? ' with a Courthouse on watch.' : '.') +
-      ' If caught, lose ' + rules.grievance + ' opinion for ' + rules.grievanceTurns + ' turns. Your spy office can act every ' + rules.recoveryTurns + ' turns.';
+    brief.textContent = odds === undefined ? '이번 턴에는 이곳에서 가능한 작전이 없습니다.' : rules.fee + ' 금 /시도 · 성공률 ' + odds + '%' +
+      (city.buildings.includes(rules.defenseBuilding) ? ' (법원이 감시 중일 때).' : '.') +
+      ' 붙잡히면 호감 감소: ' + rules.grievance + ' — 기간 ' + rules.grievanceTurns + '턴. 첩보 기관은 행동 주기: ' + rules.recoveryTurns + '턴.';
     for (const { order, preview } of orders) {
       const op = operations[order.mission];
       const row = document.createElement('div'), btn = document.createElement('button'), detail = document.createElement('small');
@@ -73,7 +73,7 @@ export function renderEspionage(state: GameState, human: Civilization, rival: Ci
         const events = dispatch(order);
         const result = events?.find(e => e.type === 'SPY_RESOLVED');
         report.textContent = result ? spyReport(state, result, human.id) :
-          events?.find(e => e.type === 'COMMAND_REJECTED')?.reason ?? 'Wait for your turn.';
+          events?.find(e => e.type === 'COMMAND_REJECTED')?.reason ?? '자신의 턴을 기다리세요.';
         report.focus({ preventScroll: true });
       };
       row.append(btn, detail); actions.append(row);

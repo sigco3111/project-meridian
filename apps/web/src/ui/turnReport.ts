@@ -20,7 +20,7 @@ export function upcomingProjects(state: GameState) {
   const tech = player.activeTechId && TECHS_BY_ID[player.activeTechId];
   if (tech) {
     const turns = turnsToFinish(researchCost(player, tech, state), player.techProgress, computeEmpireIncome(state, player).science);
-    if (turns !== null) projects.push({label: 'Research · ' + tech.name, turns});
+    if (turns !== null) projects.push({label: '연구 · ' + tech.name, turns});
   }
   return projects.sort((a,b) => a.turns - b.turns || a.label.localeCompare(b.label)).slice(0, 3);
 }
@@ -46,7 +46,7 @@ export function renderTurnReport(state: GameState, recent: HistoryEntry[], openC
         if (city && city.ownerCivId === state.civs.find(c => c.isHuman)?.id) {
           const button = document.createElement('button');
           button.className = 'counsel-link';
-          button.textContent = 'Review ' + city.name;
+          button.textContent = '검토: ' + city.name;
           button.onclick = () => openCity(city.id);
           row.append(button);
         }
@@ -57,7 +57,7 @@ export function renderTurnReport(state: GameState, recent: HistoryEntry[], openC
   };
   const entries = [...recent].reverse();
   const developments = entries.filter(entry => entry.victoryPath);
-  add('Victory developments', developments);
+  add('승리 동향', developments);
   const viewer = state.civs.find(c=>c.isHuman)!;
   if (developments.some(entry => entry.civIds?.includes(viewer.id))) {
     const advice = victoryAdvice(state);
@@ -65,19 +65,19 @@ export function renderTurnReport(state: GameState, recent: HistoryEntry[], openC
       const link = document.createElement('button');
       link.type = 'button';
       link.className = 'counsel-link';
-      link.textContent = 'Ask the High Council about ' + paths[advice.primary.path].name;
+      link.textContent = '최고 평의회에 묻기: ' + paths[advice.primary.path].name;
       link.onclick = openCounsel;
       fragment.append(link);
     }
   }
-  add('Coming up at current output', upcomingProjects(state).map(({label, turns}) => ({
+  add('현재 속도로 곧 도래', upcomingProjects(state).map(({label, turns}) => ({
     title: label, body: inTurns(turns),
   })));
-  add('Foreign affairs', entries.filter(entry => !entry.victoryPath && entry.diplomatic));
-  add('Campaign news', entries.filter(entry => !entry.victoryPath && !entry.diplomatic));
+  add('대외 관계', entries.filter(entry => !entry.victoryPath && entry.diplomatic));
+  add('캠페인 소식', entries.filter(entry => !entry.victoryPath && !entry.diplomatic));
   if (!recent.length) {
     const quiet = document.createElement('p');
-    quiet.textContent = 'No new events since last turn.';
+    quiet.textContent = '지난 턴 이후 새 사건이 없습니다.';
     fragment.append(quiet);
   }
   return fragment;

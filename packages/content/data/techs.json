@@ -1,7 +1,7 @@
 [
   {
     "id": "pottery",
-    "name": "Pottery",
+    "name": "토기",
     "era": 1,
     "cost": 25,
     "prerequisites": [],
@@ -9,15 +9,15 @@
       "granary"
     ],
     "advice": {
-      "attitude": "A granary will help our first towns grow.",
-      "trade": "Storing grain gives a growing town a steadier food supply."
+      "attitude": "곡물 창고가 첫 도시들의 성장을 도와줄 것입니다.",
+      "trade": "곡물을 저장하면 성장하는 도시에 더 안정적인 식량 공급이 가능합니다."
     },
-    "purpose": "Grow a small town faster so it can work more tiles or train a Settler.",
-    "description": "Build a Granary when a city needs food. It keeps half the food stored after growth and improves worked Plains and Grassland. Pottery also leads to Horseback Riding."
+    "purpose": "작은 도시를 더 빨리 성장시켜 더 많은 타일을 개발하거나 정착민을 생산할 수 있게 합니다.",
+    "description": "도시에 식량이 필요하면 곡물 창고를 지으세요. 성장 후 저장된 식량의 절반을 보존하고, 개발한 평원과 초원을 개선합니다. 토기는 기마술로 이어집니다."
   },
   {
     "id": "bronze_working",
-    "name": "Bronze Working",
+    "name": "청동기",
     "era": 1,
     "cost": 30,
     "prerequisites": [],
@@ -25,19 +25,19 @@
       "archer"
     ],
     "advice": {
-      "military": "Archers give our cities a stronger garrison than Warriors."
+      "military": "궁수는 전사보다 강력한 주둔군이 되어 줍니다."
     },
-    "purpose": "Research this when enemies are closing in and you need to shoot from cover.",
-    "description": "Train Archers to hold your early cities. Bronze Working also starts the path to Iron Working and heavier infantry."
+    "purpose": "적이 다가오고 엄폐에서 사격해야 할 때 연구하세요.",
+    "description": "궁수를 훈련해 초기 도시를 지키세요. 청동기는 철기와 중보병으로 가는 길을 엽니다."
   },
   {
     "id": "alphabet",
     "insight": {
       "action": "village",
-      "hint": "Visit a friendly village",
+      "hint": "우호적인 마을 방문하기",
       "percent": 25
     },
-    "name": "Alphabet",
+    "name": "알파벳",
     "era": 1,
     "cost": 35,
     "prerequisites": [],
@@ -45,14 +45,14 @@
       "galley"
     ],
     "advice": {
-      "foreign": "Galleys can ferry settlers along the coast while scholars learn to chart the stars."
+      "foreign": "학자들이 별의 길을 기록하는 법을 배우는 동안 갤리선이 연안을 따라 정착민을 실어 나릅니다."
     },
-    "purpose": "Launch coastal ferries to carry settlers and escorts around a peninsula.",
-    "description": "Build a Galley in a city with a navigable launch tile and load two land units. Research Writing, then Celestial Navigation to leave the coast. A city that owns an Ocean tile can also build a Harbor to earn more food and trade from worked Coast."
+    "purpose": "연안 여객선을 띄워 정착민과 호위를 반도 주변으로 실어 나르세요.",
+    "description": "출항 가능한 타일을 가진 도시에서 갤리선을 건조해 육상 유닛 2기를 태우세요. 문자를 연구한 뒤 천문 항해술로 연안을 벗어나세요. 대양 타일을 보유한 도시는 항구를 지어 개발한 해안에서 식량과 교역을 더 얻을 수 있습니다."
   },
   {
     "id": "masonry",
-    "name": "Masonry",
+    "name": "석조 기술",
     "era": 1,
     "cost": 35,
     "prerequisites": [],
@@ -60,14 +60,14 @@
       "city_walls"
     ],
     "advice": {
-      "military": "Walls will strengthen our cities against attack."
+      "military": "성벽이 공격에 맞서 우리 도시를 강화해 줄 것입니다."
     },
-    "purpose": "Give an exposed city stronger defenses while your army fights elsewhere.",
-    "description": "Build City Walls to give the city militia and garrison 50% extra defensive strength, on top of terrain and fortification. Masonry also supplies the building knowledge needed for Mathematics and Construction."
+    "purpose": "군대가 다른 곳에서 싸우는 동안 노출된 도시에 더 강한 방어력을 갖춰 주세요.",
+    "description": "성벽을 건설해 도시 민병대와 주둔군의 방어력을 지형과 방어 태세에 더해 50% 강화하세요. 석조 기술은 수학과 건축에 필요한 축조 지식도 제공합니다."
   },
   {
     "id": "horseback_riding",
-    "name": "Horseback Riding",
+    "name": "기마술",
     "era": 1,
     "cost": 45,
     "prerequisites": [
@@ -77,14 +77,14 @@
       "horseman"
     ],
     "advice": {
-      "military": "Horsemen can reach a threatened frontier quickly."
+      "military": "기마병은 위협받는 변경에 빠르게 도달할 수 있습니다."
     },
-    "purpose": "Scout for Horses when slow foot soldiers struggle to cover your frontier.",
-    "description": "Reveals Horses. Connect a supply to train Horsemen, fast mounted raiders that can reach a frontier sooner than foot soldiers."
+    "purpose": "느린 보병이 변경을 다 돌보기 어려울 때 말을 찾아 정찰하세요.",
+    "description": "말을 공개합니다. 공급을 연결해 기마병을 훈련하세요. 보병보다 빨리 변경에 도달하는 빠른 기마 습격병입니다."
   },
   {
     "id": "writing",
-    "name": "Writing",
+    "name": "문자",
     "era": 1,
     "cost": 50,
     "prerequisites": [
@@ -94,19 +94,19 @@
       "library"
     ],
     "advice": {
-      "foreign": "Writing opens the path to a code of laws for our civilization."
+      "foreign": "문자는 우리 문명의 성문법으로 가는 길을 엽니다."
     },
-    "purpose": "Build Libraries to shorten research times and start charting a route overseas.",
-    "description": "Build a Library for 2 base science, a 50% city science bonus and 2 culture per turn. Writing unlocks espionage in Diplomacy and leads to Code of Laws."
+    "purpose": "도서관을 지어 연구 시간을 줄이고 해외 항로 개척을 시작하세요.",
+    "description": "도서관을 지어 기초 과학 2, 도시 과학 보너스 50%, 매 턴 문화 2를 얻으세요. 문자는 외교에서 첩보를 열고 성문법으로 이어집니다."
   },
   {
     "id": "celestial_navigation",
     "insight": {
       "action": "fishery",
-      "hint": "Establish a Fishery",
+      "hint": "어장 설치하기",
       "percent": 25
     },
-    "name": "Celestial Navigation",
+    "name": "천문 항해술",
     "era": 1,
     "cost": 45,
     "prerequisites": [
@@ -117,19 +117,19 @@
       "ocean_voyages"
     ],
     "advice": {
-      "foreign": "Our captains can use the stars to keep their course beyond sight of land."
+      "foreign": "우리 선장들이 육지가 보이지 않는 곳에서도 별로 항로를 유지할 수 있습니다."
     },
-    "purpose": "Teach Galley crews to follow the stars across open ocean.",
-    "description": "With Alphabet, your cities can launch coastal Galleys. With Writing, crews can record star paths and bearings. Celestial Navigation lets those Galleys sail beyond sight of land. Select a Galley and use Move to enter an Ocean tile with up to two passengers aboard. Land units need a ship for deep water throughout the game."
+    "purpose": "갤리 선원들에게 대양에서 별을 따라 항해하는 법을 가르치세요.",
+    "description": "알파벳으로 도시가 연안 갤리선을 띄울 수 있습니다. 문자로 선원들이 항성 경로와 방위를 기록할 수 있습니다. 천문 항해술은 그 갤리선이 육지가 보이지 않는 곳까지 항해하게 합니다. 갤리선을 선택하고 이동 명령으로 승객 최대 2기를 태운 채 대양 타일에 들어가세요. 육상 유닛은 게임 내내 깊은 바다를 건너려면 배가 필요합니다."
   },
   {
     "id": "iron_working",
     "insight": {
       "action": "mine",
-      "hint": "Improve a hill or mineral deposit with a Mine",
+      "hint": "언덕이나 광물 매장지에 광산 건설하기",
       "percent": 25
     },
-    "name": "Iron Working",
+    "name": "철기",
     "era": 1,
     "cost": 55,
     "prerequisites": [
@@ -140,14 +140,14 @@
       "iron"
     ],
     "advice": {
-      "military": "Iron and swordsmen will strengthen our land forces."
+      "military": "철과 검사가 우리 지상군을 강화할 것입니다."
     },
-    "purpose": "Find Iron when you need stronger troops to follow up an Archer attack.",
-    "description": "Reveals Iron. Connect a supply to train Swordsmen and to meet the Iron requirement for later Knights and Cannon."
+    "purpose": "궁수 공격을 뒷받침할 더 강한 병력이 필요할 때 철을 찾으세요.",
+    "description": "철을 공개합니다. 공급을 연결해 검사를 훈련하고, 이후 기사와 대포의 철 요구 조건을 충족하세요."
   },
   {
     "id": "mathematics",
-    "name": "Mathematics",
+    "name": "수학",
     "era": 1,
     "cost": 60,
     "prerequisites": [
@@ -158,20 +158,20 @@
       "catapult"
     ],
     "advice": {
-      "military": "Catapults can support a siege."
+      "military": "투석기가 공성전을 지원할 수 있습니다."
     },
-    "purpose": "Bring siege equipment when an enemy protects its cities with walls.",
-    "description": "Train Catapults to attack cities. Mathematics leads to Navigation for faster ships and to Engineering for trade along river roads."
+    "purpose": "적이 성벽으로 도시를 지킬 때 공성 장비를 동원하세요.",
+    "description": "투석기를 훈련해 도시를 공격하세요. 수학은 더 빠른 배를 위한 항해술과 강변 도로 교역을 위한 공학으로 이어집니다."
   },
   {
     "id": "code_of_laws",
     "insight": {
       "action": "temple",
-      "hint": "Build a Temple",
+      "hint": "신전 건설하기",
       "percent": 25
     },
     "kind": "civic",
-    "name": "Code of Laws",
+    "name": "성문법",
     "era": 1,
     "cost": 55,
     "prerequisites": [
@@ -184,10 +184,10 @@
       "assembly"
     ],
     "advice": {
-      "attitude": "Courthouses will help maintain order in our cities."
+      "attitude": "법원이 도시의 질서 유지를 도울 것입니다."
     },
-    "purpose": "Steady a frontier city under loyalty pressure and choose your first government.",
-    "description": "Courthouses protect city loyalty. Code of Laws also lets you choose how your cities are governed for the first time.",
+    "purpose": "충성심 압박을 받는 변경 도시를 안정시키고 첫 정부 체제를 선택하세요.",
+    "description": "법원이 도시 충성심을 지켜 줍니다. 성문법은 또한 처음으로 도시의 통치 방식을 선택하게 해 줍니다.",
     "governments": [
       {
         "id": "republic",
@@ -222,10 +222,10 @@
     "id": "currency",
     "insight": {
       "action": "delegation",
-      "hint": "Send a delegation to another civilization",
+      "hint": "다른 문명에 사절단 보내기",
       "percent": 25
     },
-    "name": "Currency",
+    "name": "화폐",
     "era": 2,
     "cost": 110,
     "prerequisites": [
@@ -236,14 +236,14 @@
       "caravan"
     ],
     "advice": {
-      "trade": "Markets will increase trade in our cities."
+      "trade": "시장이 우리 도시의 교역을 늘려 줄 것입니다."
     },
-    "purpose": "Link known cities with trading caravans that lay roads as they travel.",
-    "description": "Outfit Caravans to trade with known cities and build roads. Markets improve trade on worked Plains, Grassland and Coast and increase city trade by 50%. Currency leads to Construction and University."
+    "purpose": "이동하며 도로를 놓는 무역 상인으로 알려진 도시들을 연결하세요.",
+    "description": "상인을 꾸려 알려진 도시와 교역하고 도로를 건설하세요. 시장은 개발한 평원·초원·해안의 교역을 개선하고 도시 교역을 50% 늘립니다. 화폐는 건축과 대학으로 이어집니다."
   },
   {
     "id": "construction",
-    "name": "Construction",
+    "name": "건축",
     "era": 2,
     "cost": 130,
     "prerequisites": [
@@ -254,15 +254,15 @@
       "aqueduct"
     ],
     "advice": {
-      "attitude": "Aqueducts will support larger towns."
+      "attitude": "수로가 더 큰 도시를 뒷받침할 것입니다."
     },
-    "purpose": "Put idle citizens back to work when a town reaches its happiness limit.",
-    "description": "Build Aqueducts to raise the city's happiness cap by two. In a town with idle citizens, that allows two more citizens to work tiles."
+    "purpose": "도시가 행복도 한계에 도달했을 때 유휴 시민을 다시 일터에 배치하세요.",
+    "description": "수로를 건설해 도시의 행복도 상한을 2 올리세요. 유휴 시민이 있는 도시에서는 시민 2명이 더 타일을 개발할 수 있습니다."
   },
   {
     "id": "feudalism",
     "kind": "civic",
-    "name": "Feudalism",
+    "name": "봉건제",
     "era": 2,
     "cost": 135,
     "prerequisites": [
@@ -273,14 +273,14 @@
       "pikeman"
     ],
     "advice": {
-      "military": "Pikemen will give our cities another defender."
+      "military": "창병이 우리 도시에 또 하나의 수비병이 되어 줄 것입니다."
     },
-    "purpose": "Field dependable city defenders even if you lack Horses and Iron.",
-    "description": "Train Pikemen for city defense without a strategic resource. Feudalism also leads to Chivalry and Gunpowder."
+    "purpose": "말과 철이 없어도 믿음직한 도시 수비병을 배치하세요.",
+    "description": "전략 자원 없이 창병을 훈련해 도시를 지키세요. 봉건제는 기사도와 화약으로도 이어집니다."
   },
   {
     "id": "chivalry",
-    "name": "Chivalry",
+    "name": "기사도",
     "era": 2,
     "cost": 160,
     "prerequisites": [
@@ -291,14 +291,14 @@
       "knight"
     ],
     "advice": {
-      "military": "Knights will strengthen our mounted forces."
+      "military": "기사가 우리 기마 부대를 강화할 것입니다."
     },
-    "purpose": "Turn supplies of both Horses and Iron into a faster offensive army.",
-    "description": "Train Knights for mounted assaults once you have both Horses and Iron. They combine the speed of Horsemen with stronger attacks."
+    "purpose": "말과 철 공급을 모두 갖춰 더 빠른 공격군을 만드세요.",
+    "description": "말과 철이 모두 있으면 기마 돌격용 기사를 훈련하세요. 기마병의 속도에 더 강한 공격력을 결합했습니다."
   },
   {
     "id": "engineering",
-    "name": "Engineering",
+    "name": "공학",
     "era": 2,
     "cost": 155,
     "prerequisites": [
@@ -309,12 +309,12 @@
       "engineering",
       "crossbowman"
     ],
-    "purpose": "Earn more from river towns where trade routes have already laid roads.",
-    "description": "Worked river tiles with a road produce one extra trade, including a qualifying city center. Engineering also opens the path to Gunpowder. Train Crossbowmen, sturdier ranged defenders that need no resource."
+    "purpose": "교역로가 이미 도로를 놓은 강변 도시에서 더 많은 수입을 얻으세요.",
+    "description": "도로가 있는 개발한 강 타일은 조건을 갖춘 도심을 포함해 교역 1을 추가로 생산합니다. 공학은 화약으로 가는 길도 엽니다. 자원이 필요 없는 더 튼튼한 원거리 수비병 석궁병을 훈련하세요."
   },
   {
     "id": "navigation",
-    "name": "Navigation",
+    "name": "항해술",
     "era": 2,
     "cost": 100,
     "prerequisites": [
@@ -327,19 +327,19 @@
       "frigate"
     ],
     "advice": {
-      "foreign": "Caravels carry three passengers and sail farther each turn than Galleys."
+      "foreign": "카라벨선은 승객 3기를 태우고 갤리선보다 매 턴 더 멀리 항해합니다."
     },
-    "purpose": "Carry a larger expedition overseas or let foot soldiers cross shallow water alone.",
-    "description": "Build faster Caravels with room for three passengers. Land units can now use Move to embark independently on Coast tiles. Embarking and landing end their movement for the turn. Board a transport to cross deep ocean. Build Frigates, warships that need no resource and guard the lanes your transports use."
+    "purpose": "더 큰 원정대를 해외로 보내거나 보병이 얕은 바다를 혼자 건너게 하세요.",
+    "description": "승객 3기를 태울 수 있는 더 빠른 카라벨선을 건조하세요. 이제 육상 유닛이 해안 타일에서 이동 명령으로 독자적으로 승선할 수 있습니다. 승선과 상륙은 그 턴의 이동을 끝냅니다. 깊은 대양을 건너려면 수송선에 탑승하세요. 자원이 필요 없고 수송 항로를 지키는 군함 프리깃함을 건조하세요."
   },
   {
     "id": "university",
     "insight": {
       "action": "library",
-      "hint": "Build a Library",
+      "hint": "도서관 건설하기",
       "percent": 25
     },
-    "name": "University",
+    "name": "대학",
     "era": 2,
     "cost": 170,
     "prerequisites": [
@@ -349,13 +349,13 @@
     "unlocks": [
       "university"
     ],
-    "purpose": "Put a University in a populous city to accelerate expensive research.",
-    "description": "Build Universities to add 4 base science and a 100% city science modifier. A University is especially valuable in a populous research city."
+    "purpose": "인구 많은 도시에 대학을 지어 고비용 연구를 가속하세요.",
+    "description": "대학을 지어 기초 과학 4와 도시 과학 100% 보너스를 얻으세요. 인구 많은 연구 도시에서 특히 가치 있습니다."
   },
   {
     "id": "monarchy",
     "kind": "civic",
-    "name": "Monarchy",
+    "name": "군주제",
     "era": 2,
     "cost": 175,
     "prerequisites": [
@@ -368,20 +368,23 @@
       "scholastic_council"
     ],
     "advice": {
-      "foreign": "A monarchy puts extra production into every city. The same civic also offers a Merchant League for gold or a Scholastic Council for science."
+      "foreign": "군주제는 모든 도시에 추가 생산을 제공합니다. 같은 제도는 금을 위한 상인 연맹이나 과학을 위한 학술 평의회도 제공합니다."
     },
-    "purpose": "Choose whether your medieval cities should favor production, gold, science or culture.",
-    "description": "After Construction and University, Monarchy opens four Medieval governments, each suited to one victory path. Your first government stays in effect until you choose a successor.",
+    "purpose": "중세 도시가 생산·금·과학·문화 중 무엇을 우선할지 선택하세요.",
+    "description": "건축과 대학 이후 군주제는 각각 하나의 승리 경로에 맞는 4개의 중세 정부를 엽니다. 첫 정부는 후계를 선택할 때까지 유지됩니다.",
     "governments": [
       {
         "id": "monarchy",
-        "name": "Monarchy",
+        "name": "군주제",
         "yieldType": "production",
         "amount": 3,
         "penaltyType": "gold",
         "penalty": 1,
         "art": "governments/monarchy.webp",
-        "perk": { "path": "domination", "unitDiscountPercent": 10 }
+        "perk": {
+          "path": "domination",
+          "unitDiscountPercent": 10
+        }
       },
       {
         "id": "merchant_league",
@@ -391,7 +394,14 @@
         "penaltyType": "science",
         "penalty": 1,
         "art": "governments/merchant_league.webp",
-        "perk": { "path": "economic", "goldPercent": 15, "buildingDiscountPercent": { "market": 25, "bank": 25 } }
+        "perk": {
+          "path": "economic",
+          "goldPercent": 15,
+          "buildingDiscountPercent": {
+            "market": 25,
+            "bank": 25
+          }
+        }
       },
       {
         "id": "scholastic_council",
@@ -401,17 +411,37 @@
         "penaltyType": "production",
         "penalty": 1,
         "art": "governments/scholastic_council.webp",
-        "perk": { "path": "tech", "tallCityBonus": 1, "sciencePercent": 15, "buildingDiscountPercent": { "apollo_program": 20, "fuel": 20, "propulsion": 20, "habitat": 20, "life_support": 20 }, "programRestReduction": { "symposium": 1 } }
+        "perk": {
+          "path": "tech",
+          "tallCityBonus": 1,
+          "sciencePercent": 15,
+          "buildingDiscountPercent": {
+            "apollo_program": 20,
+            "fuel": 20,
+            "propulsion": 20,
+            "habitat": 20,
+            "life_support": 20
+          },
+          "programRestReduction": {
+            "symposium": 1
+          }
+        }
       },
       {
         "id": "court_of_patrons",
-        "name": "Court of Patrons",
+        "name": "후원자 궁정",
         "yieldType": "culture",
         "amount": 2,
         "penaltyType": "gold",
         "penalty": 1,
         "art": "governments/court_of_patrons.webp",
-        "perk": { "path": "cultural", "tallCityBonus": 1, "programRestReduction": { "arts_festival": 2 } }
+        "perk": {
+          "path": "cultural",
+          "tallCityBonus": 1,
+          "programRestReduction": {
+            "arts_festival": 2
+          }
+        }
       }
     ]
   },
@@ -419,10 +449,10 @@
     "id": "banking",
     "insight": {
       "action": "foreign_delivery",
-      "hint": "Complete a round trip to a foreign city",
+      "hint": "외국 도시 왕복 완료하기",
       "percent": 25
     },
-    "name": "Banking",
+    "name": "은행",
     "era": 2,
     "cost": 205,
     "prerequisites": [
@@ -433,14 +463,14 @@
       "bank"
     ],
     "advice": {
-      "trade": "Banks will help us build up our treasury."
+      "trade": "은행이 우리 금고를 채워 줄 것입니다."
     },
-    "purpose": "Fund a growing army by multiplying trade in your richest cities.",
-    "description": "Build a Bank for a 100% city trade modifier. Cities that already work valuable trade plots gain the most gold."
+    "purpose": "가장 부유한 도시들의 교역을 배가해 성장하는 군대에 자금을 대세요.",
+    "description": "은행을 지어 도시 교역 100% 보너스를 얻으세요. 이미 가치 있는 교역 지역을 개발 중인 도시가 가장 많은 금을 얻습니다."
   },
   {
     "id": "gunpowder",
-    "name": "Gunpowder",
+    "name": "화약",
     "era": 3,
     "cost": 250,
     "prerequisites": [
@@ -452,14 +482,14 @@
       "saltpeter"
     ],
     "advice": {
-      "military": "Musketmen will strengthen our infantry."
+      "military": "머스킷병이 우리 보병을 강화할 것입니다."
     },
-    "purpose": "Look for Saltpeter when enemy walls are slowing your infantry.",
-    "description": "Reveals Saltpeter. Connect it to train Musketmen, infantry that ignore City Walls in an assault."
+    "purpose": "적 성벽이 보병을 지연시킬 때 초석을 찾으세요.",
+    "description": "초석을 공개합니다. 연결해 돌격 시 성벽을 무시하는 보병 머스킷병을 훈련하세요."
   },
   {
     "id": "metallurgy",
-    "name": "Metallurgy",
+    "name": "야금술",
     "era": 3,
     "cost": 295,
     "prerequisites": [
@@ -470,14 +500,14 @@
       "bastion"
     ],
     "advice": {
-      "military": "Cannon will give our armies heavier siege support."
+      "military": "대포가 우리 군대에 더 강력한 공성 지원을 제공할 것입니다."
     },
-    "purpose": "Bring Cannon to a siege if you can supply both Iron and Saltpeter.",
-    "description": "Train Cannon to breach fortified cities. You need connected supplies of both Iron and Saltpeter. Build a Bastion, defenses that hold against gunpowder where City Walls no longer do."
+    "purpose": "철과 초석을 모두 공급할 수 있다면 공성에 대포를 동원하세요.",
+    "description": "요새화된 도시를 뚫을 대포를 훈련하세요. 철과 초석 공급이 모두 연결되어야 합니다. 성벽이 더는 버티지 못하는 곳에서 화약에 견디는 방어 시설 보루를 건설하세요."
   },
   {
     "id": "economics",
-    "name": "Economics",
+    "name": "경제학",
     "era": 3,
     "cost": 295,
     "prerequisites": [
@@ -488,14 +518,14 @@
       "world_bank"
     ],
     "advice": {
-      "trade": "The Trading Company and World Bank open new economic opportunities."
+      "trade": "무역 회사와 세계 은행이 새로운 경제적 기회를 엽니다."
     },
-    "purpose": "Pursue an economic victory once you can save gold and spare your capital.",
-    "description": "Build the Trading Company for trade and a cultural milestone, or pursue the World Bank. An economic victory needs 15,000 gold and eight funded turns of construction in your capital. Trading posts gain +1 trade."
+    "purpose": "금을 모으고 수도를 여유 있게 운용할 수 있게 되면 경제 승리를 노리세요.",
+    "description": "교역과 문화 이정표를 위해 무역 회사를 건설하거나 세계 은행을 노리세요. 경제 승리에는 금 15,000과 수도에서 8턴간 자금을 댄 건설이 필요합니다. 무역소는 교역 +1을 얻습니다."
   },
   {
     "id": "steam_power",
-    "name": "Steam Power",
+    "name": "증기기관",
     "era": 3,
     "cost": 345,
     "prerequisites": [
@@ -508,14 +538,14 @@
       "coal"
     ],
     "advice": {
-      "military": "Cruisers will strengthen our fleet, and Troopships will carry four units across the sea."
+      "military": "순양함이 함대를 강화하고, 수송선이 유닛 4기를 바다 건너 실어 나를 것입니다."
     },
-    "purpose": "Find Coal to support coastal assaults and prepare your road network for rail.",
-    "description": "Reveals Coal. Connect it to build Cruisers for coastal support and prepare the supply that Railroads will need. Troopships replace Caravels as transports: four passengers, five moves, and no resource needed."
+    "purpose": "연안 공격을 지원하고 도로망을 철도에 대비하려면 석탄을 찾으세요.",
+    "description": "석탄을 공개합니다. 연결해 연안 지원용 순양함을 건조하고 철도에 필요한 공급을 준비하세요. 수송선이 카라벨선을 대체합니다: 승객 4기, 이동력 5, 자원 불필요."
   },
   {
     "id": "rifling",
-    "name": "Rifling",
+    "name": "강선",
     "era": 3,
     "cost": 365,
     "prerequisites": [
@@ -527,10 +557,10 @@
       "cavalry"
     ],
     "advice": {
-      "military": "Riflemen will modernize our infantry."
+      "military": "소총병이 우리 보병을 현대화할 것입니다."
     },
-    "purpose": "Send troops over a mountain barrier without relying on strategic resources.",
-    "description": "Train Riflemen to cross mountain ranges and defend more strongly than Musketmen. They ignore City Walls and require no strategic resource. Train Cavalry with Horses: fast mounted raiders between the Knight and the Tank."
+    "purpose": "전략 자원에 의존하지 않고 산맥 장벽 너머로 병력을 보내세요.",
+    "description": "산맥을 넘고 머스킷병보다 강하게 방어하는 소총병을 훈련하세요. 성벽을 무시하고 전략 자원이 필요 없습니다. 말로 기병을 훈련하세요: 기사와 전차 사이의 빠른 기마 습격병입니다."
   },
   {
     "id": "industrialization",
@@ -546,7 +576,7 @@
         "gold": 200
       }
     ],
-    "name": "Industrialization",
+    "name": "산업화",
     "era": 3,
     "cost": 415,
     "prerequisites": [
@@ -560,14 +590,14 @@
       "gatling_gun"
     ],
     "advice": {
-      "trade": "Factories can expand the output of our workshops."
+      "trade": "공장이 우리 작업장의 생산량을 늘릴 수 있습니다."
     },
-    "purpose": "Speed up city production or pay to reshape a mountain inside your borders.",
-    "description": "Fund earthworks to cut mountains into hills or grade hills into plains. Build Factories for a 50% production modifier. Artillery requires Oil from Combustion. Train Gatling Guns, ranged defenders that need no resource. Farms, Pastures and Fisheries gain +1 food."
+    "purpose": "도시 생산을 가속하거나 비용을 들여 영토 안의 산을 깎으세요.",
+    "description": "토목 공사에 자금을 대 산을 언덕으로, 언덕을 평원으로 고르세요. 공장을 지어 생산 50% 보너스를 얻으세요. 야포는 연소의 석유가 필요합니다. 자원이 필요 없는 원거리 수비병 개틀링포를 훈련하세요. 농장·목장·어장이 식량 +1을 얻습니다."
   },
   {
     "id": "medicine",
-    "name": "Medicine",
+    "name": "의학",
     "era": 3,
     "cost": 370,
     "prerequisites": [
@@ -578,15 +608,15 @@
       "hospital"
     ],
     "advice": {
-      "attitude": "Hospitals will support the growth of our cities."
+      "attitude": "병원이 도시의 성장을 뒷받침할 것입니다."
     },
-    "purpose": "Make large towns productive again when population outgrows available work.",
-    "description": "Build Hospitals for four more points of happiness capacity. This lets larger populations work more of their city's land."
+    "purpose": "인구가 일자리를 넘어설 때 대도시를 다시 생산적으로 만드세요.",
+    "description": "병원을 지어 행복도 수용량을 4 늘리세요. 더 많은 인구가 도시의 더 많은 땅을 개발할 수 있습니다."
   },
   {
     "id": "democracy",
     "kind": "civic",
-    "name": "Democracy",
+    "name": "민주주의",
     "era": 3,
     "cost": 395,
     "prerequisites": [
@@ -600,20 +630,34 @@
       "workers_council"
     ],
     "advice": {
-      "foreign": "This opens the way to the United Nations."
+      "foreign": "국제 연합으로 가는 길이 열립니다."
     },
-    "purpose": "Choose an Industrial government or aim for a cultural win through the United Nations.",
-    "description": "Industrial institutions open four forms of government. You can also build the United Nations to pursue a cultural victory.",
+    "purpose": "산업 시대 정부를 선택하거나 국제 연합으로 문화 승리를 노리세요.",
+    "description": "산업 시대 제도가 4개의 정부 형태를 엽니다. 문화 승리를 위해 국제 연합을 건설할 수도 있습니다.",
     "governments": [
       {
         "id": "democracy",
-        "name": "Democracy",
+        "name": "민주주의",
         "yieldType": "science",
         "amount": 4,
         "penaltyType": "production",
         "penalty": 1,
         "art": "governments/democracy.webp",
-        "perk": { "path": "tech", "tallCityBonus": 1, "sciencePercent": 15, "buildingDiscountPercent": { "apollo_program": 20, "fuel": 20, "propulsion": 20, "habitat": 20, "life_support": 20 }, "programRestReduction": { "symposium": 1 } }
+        "perk": {
+          "path": "tech",
+          "tallCityBonus": 1,
+          "sciencePercent": 15,
+          "buildingDiscountPercent": {
+            "apollo_program": 20,
+            "fuel": 20,
+            "propulsion": 20,
+            "habitat": 20,
+            "life_support": 20
+          },
+          "programRestReduction": {
+            "symposium": 1
+          }
+        }
       },
       {
         "id": "customs_union",
@@ -623,7 +667,14 @@
         "penaltyType": "production",
         "penalty": 1,
         "art": "governments/customs_union.webp",
-        "perk": { "path": "economic", "goldPercent": 15, "buildingDiscountPercent": { "market": 25, "bank": 25 } }
+        "perk": {
+          "path": "economic",
+          "goldPercent": 15,
+          "buildingDiscountPercent": {
+            "market": 25,
+            "bank": 25
+          }
+        }
       },
       {
         "id": "workers_council",
@@ -633,7 +684,10 @@
         "penaltyType": "science",
         "penalty": 1,
         "art": "governments/workers_council.webp",
-        "perk": { "path": "domination", "unitDiscountPercent": 10 }
+        "perk": {
+          "path": "domination",
+          "unitDiscountPercent": 10
+        }
       },
       {
         "id": "constitutional_monarchy",
@@ -643,13 +697,19 @@
         "penaltyType": "gold",
         "penalty": 1,
         "art": "governments/constitutional_monarchy.webp",
-        "perk": { "path": "cultural", "tallCityBonus": 1, "programRestReduction": { "arts_festival": 2 } }
+        "perk": {
+          "path": "cultural",
+          "tallCityBonus": 1,
+          "programRestReduction": {
+            "arts_festival": 2
+          }
+        }
       }
     ]
   },
   {
     "id": "railroads",
-    "name": "Railroads",
+    "name": "철도",
     "era": 3,
     "cost": 490,
     "prerequisites": [
@@ -659,12 +719,12 @@
     "unlocks": [
       "rail_network"
     ],
-    "purpose": "Move troops by rail and deliver food or gold more often between connected cities.",
-    "description": "Open a city’s Trade ledger and commission a railway on a paved caravan route. With Coal, crews lay one tile per turn for 8 gold. Land units travel six connected rail tiles per movement point. On a completed line, freight travels up to four tiles per turn. Mines and Woodcutters’ camps gain +1 production."
+    "purpose": "철도로 병력을 이동하고 연결된 도시들 사이에 식량이나 금을 더 자주 전달하세요.",
+    "description": "도시의 교역 장부를 열어 포장된 상인 경로에 철도 부설을 의뢰하세요. 석탄이 있으면 작업반이 턴당 1타일을 금 8로 부설합니다. 육상 유닛은 이동력 1당 연결된 철도 6타일을 이동합니다. 완성된 노선에서는 화물이 턴당 최대 4타일을 이동합니다. 광산과 벌목장이 생산 +1을 얻습니다."
   },
   {
     "id": "combustion",
-    "name": "Combustion",
+    "name": "연소",
     "era": 4,
     "cost": 530,
     "prerequisites": [
@@ -676,14 +736,14 @@
       "oil"
     ],
     "advice": {
-      "military": "Oil and tanks will open a new line of armored units."
+      "military": "석유와 전차가 새로운 기갑 유닛 계열을 열 것입니다."
     },
-    "purpose": "Find Oil to field fast Tanks and supply late-game siege and air units.",
-    "description": "Steam Power and Rifling open a military route into the Modern era. Combustion reveals Oil. Connect it to field Tanks, which can move three tiles on ordinary flat ground and attack twice per turn. Oil also supplies Artillery and Aircraft."
+    "purpose": "빠른 전차를 배치하고 후반 공성 및 공군 유닛에 공급하려면 석유를 찾으세요.",
+    "description": "증기기관과 강선이 현대로 가는 군사 경로를 엽니다. 연소는 석유를 공개합니다. 연결해 전차를 배치하세요. 일반 평지에서 3타일을 이동하고 턴당 2회 공격합니다. 석유는 야포와 항공기에도 공급됩니다."
   },
   {
     "id": "electricity",
-    "name": "Electricity",
+    "name": "전기",
     "era": 4,
     "cost": 455,
     "prerequisites": [
@@ -694,14 +754,14 @@
       "power_plant"
     ],
     "advice": {
-      "trade": "Power plants will expand industrial capacity."
+      "trade": "발전소가 산업 역량을 확장할 것입니다."
     },
-    "purpose": "Increase output in cities preparing expensive wonders or spaceship projects.",
-    "description": "Enter the Modern era through Economics and Engineering. Build Power Plants for a 50% city production modifier. Electricity also leads to Flight, Mass Production and Nuclear Power. Farms and Mines gain a further +1 food or production."
+    "purpose": "고비용 불가사의나 우주선 프로젝트를 준비하는 도시의 생산량을 늘리세요.",
+    "description": "경제학과 공학으로 현대에 진입하세요. 발전소를 지어 도시 생산 50% 보너스를 얻으세요. 전기는 비행·대량 생산·원자력으로도 이어집니다. 농장과 광산이 식량 또는 생산 +1을 추가로 얻습니다."
   },
   {
     "id": "flight",
-    "name": "Flight",
+    "name": "비행",
     "era": 4,
     "cost": 1035,
     "prerequisites": [
@@ -713,14 +773,14 @@
       "air_defense"
     ],
     "advice": {
-      "military": "Aircraft will give us another way to defend our territory."
+      "military": "항공기가 영토 방어의 또 다른 수단이 되어 줄 것입니다."
     },
-    "purpose": "Reach a distant front across water or mountains when you have Oil.",
-    "description": "Train Aircraft with Oil. They ignore walls and can cross land and water, making them useful where terrain slows a ground offensive. Flight opens the way to Rocketry. Build Air Defense to double a garrison against Aircraft."
+    "purpose": "석유가 있으면 바다나 산 너머 먼 전선에 도달하세요.",
+    "description": "석유로 항공기를 훈련하세요. 성벽을 무시하고 육지와 바다를 건널 수 있어 지형이 지상 공세를 늦추는 곳에서 유용합니다. 비행은 로켓으로 가는 길을 엽니다. 대공 방어를 건설해 주둔군의 대항공기 방어력을 두 배로 하세요."
   },
   {
     "id": "mass_production",
-    "name": "Mass Production",
+    "name": "대량 생산",
     "era": 4,
     "cost": 1125,
     "prerequisites": [
@@ -731,14 +791,14 @@
       "infantry"
     ],
     "advice": {
-      "military": "Modern infantry will strengthen our field armies."
+      "military": "현대 보병이 우리 야전군을 강화할 것입니다."
     },
-    "purpose": "Field strong defenders across a wide empire without competing for Oil.",
-    "description": "Train modern Infantry for strong resource-independent defense. Mass Production leads to Radio, Computers and Nuclear Power."
+    "purpose": "석유를 두고 다투지 않고도 넓은 제국 전역에 강력한 수비병을 배치하세요.",
+    "description": "자원이 필요 없는 강력한 방어를 위해 현대 보병을 훈련하세요. 대량 생산은 라디오·컴퓨터·원자력으로 이어집니다."
   },
   {
     "id": "radio",
-    "name": "Radio",
+    "name": "라디오",
     "era": 4,
     "cost": 920,
     "prerequisites": [
@@ -752,10 +812,10 @@
       "planned_economy"
     ],
     "advice": {
-      "attitude": "Broadcast Towers will spread our culture."
+      "attitude": "방송 송신탑이 우리 문화를 퍼뜨릴 것입니다."
     },
-    "purpose": "Spread borders and earn cultural milestones through Broadcast Towers.",
-    "description": "After Democracy and Mass Production, mass communication opens four Modern governments. Broadcast Towers produce 8 culture per city each turn, expanding borders and advancing cultural milestones.",
+    "purpose": "방송 송신탑으로 영토를 넓히고 문화 이정표를 획득하세요.",
+    "description": "민주주의와 대량 생산 이후 대중 통신이 4개의 현대 정부를 엽니다. 방송 송신탑은 도시마다 매 턴 문화 8을 생산해 영토를 넓히고 문화 이정표를 앞당깁니다.",
     "governments": [
       {
         "id": "federal_republic",
@@ -765,7 +825,14 @@
         "penaltyType": "science",
         "penalty": 1,
         "art": "governments/federal_republic.webp",
-        "perk": { "path": "economic", "goldPercent": 15, "buildingDiscountPercent": { "market": 25, "bank": 25 } }
+        "perk": {
+          "path": "economic",
+          "goldPercent": 15,
+          "buildingDiscountPercent": {
+            "market": 25,
+            "bank": 25
+          }
+        }
       },
       {
         "id": "technocracy",
@@ -775,7 +842,21 @@
         "penaltyType": "gold",
         "penalty": 1,
         "art": "governments/technocracy.webp",
-        "perk": { "path": "tech", "tallCityBonus": 1, "sciencePercent": 15, "buildingDiscountPercent": { "apollo_program": 20, "fuel": 20, "propulsion": 20, "habitat": 20, "life_support": 20 }, "programRestReduction": { "symposium": 1 } }
+        "perk": {
+          "path": "tech",
+          "tallCityBonus": 1,
+          "sciencePercent": 15,
+          "buildingDiscountPercent": {
+            "apollo_program": 20,
+            "fuel": 20,
+            "propulsion": 20,
+            "habitat": 20,
+            "life_support": 20
+          },
+          "programRestReduction": {
+            "symposium": 1
+          }
+        }
       },
       {
         "id": "planned_economy",
@@ -785,7 +866,10 @@
         "penaltyType": "gold",
         "penalty": 1,
         "art": "governments/planned_economy.webp",
-        "perk": { "path": "domination", "unitDiscountPercent": 10 }
+        "perk": {
+          "path": "domination",
+          "unitDiscountPercent": 10
+        }
       },
       {
         "id": "cultural_commonwealth",
@@ -795,13 +879,19 @@
         "penaltyType": "production",
         "penalty": 1,
         "art": "governments/cultural_commonwealth.webp",
-        "perk": { "path": "cultural", "tallCityBonus": 1, "programRestReduction": { "arts_festival": 2 } }
+        "perk": {
+          "path": "cultural",
+          "tallCityBonus": 1,
+          "programRestReduction": {
+            "arts_festival": 2
+          }
+        }
       }
     ]
   },
   {
     "id": "nuclear_power",
-    "name": "Nuclear Power",
+    "name": "원자력",
     "era": 4,
     "cost": 1320,
     "prerequisites": [
@@ -812,14 +902,14 @@
       "nuclear_plant"
     ],
     "advice": {
-      "trade": "Nuclear plants will power our industrial centers."
+      "trade": "원자력 발전소가 우리 산업 중심지에 동력을 공급할 것입니다."
     },
-    "purpose": "Give a major production city the capacity to tackle space projects.",
-    "description": "Build a Nuclear Plant to double base production in a city. That extra output can help the city finish spaceship modules sooner."
+    "purpose": "주요 생산 도시에 우주 프로젝트를 감당할 역량을 부여하세요.",
+    "description": "원자력 발전소를 지어 도시의 기초 생산을 두 배로 하세요. 그 추가 생산량으로 우주선 모듈을 더 빨리 완성할 수 있습니다."
   },
   {
     "id": "rocketry",
-    "name": "Rocketry",
+    "name": "로켓",
     "era": 4,
     "cost": 1650,
     "prerequisites": [
@@ -830,12 +920,12 @@
       "fuel",
       "propulsion"
     ],
-    "purpose": "Start the Apollo Program, then the Fuel and Propulsion modules, while research continues.",
-    "description": "Build the Apollo Program to qualify your empire for spaceship construction. Rocketry also supplies the Fuel and Propulsion module designs; Computers adds Habitat and Space Flight adds Life Support."
+    "purpose": "연구를 계속하는 동안 아폴로 계획과 연료·추진 모듈을 시작하세요.",
+    "description": "아폴로 계획을 건설해 제국이 우주선 건조 자격을 갖추게 하세요. 로켓은 연료와 추진 모듈 설계도 제공하며, 컴퓨터는 거주 모듈을, 우주 비행은 생명 유지 모듈을 추가합니다."
   },
   {
     "id": "computers",
-    "name": "Computers",
+    "name": "컴퓨터",
     "era": 4,
     "cost": 1350,
     "prerequisites": [
@@ -845,12 +935,12 @@
       "research_lab",
       "habitat"
     ],
-    "purpose": "Use Research Labs to speed up the final push toward Space Flight.",
-    "description": "Research Labs add 6 base science and increase city science by 50%. Once your empire completes the Apollo Program, any city can build the Habitat module. Computers and Rocketry together open Space Flight."
+    "purpose": "연구소로 우주 비행을 향한 마지막 박차를 가속하세요.",
+    "description": "연구소는 기초 과학 6을 더하고 도시 과학을 50% 늘립니다. 제국이 아폴로 계획을 완성하면 모든 도시가 거주 모듈을 건조할 수 있습니다. 컴퓨터와 로켓이 함께 우주 비행을 엽니다."
   },
   {
     "id": "space_flight",
-    "name": "Space Flight",
+    "name": "우주 비행",
     "era": 4,
     "cost": 2500,
     "prerequisites": [
@@ -860,7 +950,7 @@
     "unlocks": [
       "life_support"
     ],
-    "purpose": "Launch your completed spaceship from your original capital and defend it for five turns.",
-    "description": "Build Life Support, the last spaceship module, then launch the completed ship and hold your original capital until it lands to win a technology victory."
+    "purpose": "완성된 우주선을 원래 수도에서 발사하고 5턴 동안 지키세요.",
+    "description": "마지막 우주선 모듈인 생명 유지 장치를 건조한 뒤 완성된 우주선을 발사하고, 착륙할 때까지 원래 수도를 지켜 기술 승리를 거두세요."
   }
 ]

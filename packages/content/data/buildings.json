@@ -1,27 +1,69 @@
 [
   {
-    "id": "caravan", "name": "Caravan", "kind": "project", "era": 2, "unlockTech": "currency",
-    "cost": 24, "maintenance": 0, "effects": {},
-    "description": "Outfit a reusable trading caravan. Open Trade in its home city to choose a surveyed overland route. Caravans build roads and bring home food or gold."
+    "id": "caravan",
+    "name": "상인 파견",
+    "kind": "project",
+    "era": 2,
+    "unlockTech": "currency",
+    "cost": 24,
+    "maintenance": 0,
+    "effects": {},
+    "description": "재사용 가능한 무역 상인을 꾸립니다. 본거지 도시의 교역을 열어 답사된 육상 경로를 선택하세요. 상인은 도로를 놓고 식량이나 금을 가져옵니다."
   },
   {
-    "id": "symposium", "name": "Scholars’ Symposium", "kind": "project", "era": 1, "unlockTech": "writing",
-    "cost": 24, "maintenance": 0, "effects": {}, "program": {"venue":"library","yield":"science","amount":36,"cooldownTurns":3},
-    "description": "Gather scholars at this city’s Library. Their research goes toward your current or next discovery. The Library rests 3 turns before the next symposium."
+    "id": "symposium",
+    "name": "학자 회의",
+    "kind": "project",
+    "era": 1,
+    "unlockTech": "writing",
+    "cost": 24,
+    "maintenance": 0,
+    "effects": {},
+    "program": {
+      "venue": "library",
+      "yield": "science",
+      "amount": 36,
+      "cooldownTurns": 3
+    },
+    "description": "이 도시의 도서관에 학자들을 모읍니다. 그들의 연구는 현재 또는 다음 발견에 반영됩니다. 도서관은 다음 회의까지 3턴을 쉽니다."
   },
   {
-    "id": "trade_fair", "name": "Trade Fair", "kind": "project", "era": 2, "unlockTech": "currency",
-    "cost": 28, "maintenance": 0, "effects": {}, "program": {"venue":"market","yield":"gold","amount":72,"cooldownTurns":3},
-    "description": "Invite merchants to this city’s Market. The fair pays its proceeds into your treasury. The Market rests 3 turns before the next fair."
+    "id": "trade_fair",
+    "name": "무역 박람회",
+    "kind": "project",
+    "era": 2,
+    "unlockTech": "currency",
+    "cost": 28,
+    "maintenance": 0,
+    "effects": {},
+    "program": {
+      "venue": "market",
+      "yield": "gold",
+      "amount": 72,
+      "cooldownTurns": 3
+    },
+    "description": "이 도시의 시장에 상인들을 초대합니다. 박람회 수익은 금고로 들어옵니다. 시장은 다음 박람회까지 3턴을 쉽니다."
   },
   {
-    "id": "arts_festival", "name": "Festival of Arts", "kind": "project", "era": 1, "unlockTech": null,
-    "cost": 26, "maintenance": 0, "effects": {}, "program": {"venue":"temple","yield":"culture","amount":45,"cooldownTurns":6},
-    "description": "Host artists at this city’s Temple. Their work grows local culture and counts toward your next Great Person. The Temple rests 6 turns before the next festival."
+    "id": "arts_festival",
+    "name": "예술 축제",
+    "kind": "project",
+    "era": 1,
+    "unlockTech": null,
+    "cost": 26,
+    "maintenance": 0,
+    "effects": {},
+    "program": {
+      "venue": "temple",
+      "yield": "culture",
+      "amount": 45,
+      "cooldownTurns": 6
+    },
+    "description": "이 도시의 신전에 예술가들을 초대합니다. 그들의 작품은 지역 문화를 키우고 다음 위인에 반영됩니다. 신전은 다음 축제까지 6턴을 쉽니다."
   },
   {
     "id": "granary",
-    "name": "Granary",
+    "name": "곡물 창고",
     "era": 1,
     "unlockTech": "pottery",
     "cost": 40,
@@ -36,11 +78,11 @@
         "food": 1
       }
     },
-    "description": "Retains 50% food after growth and adds +1 Food to worked Grassland and Plains."
+    "description": "성장 후 식량의 50%를 보존하고 개발한 초원과 평원에 식량 +1을 추가합니다."
   },
   {
     "id": "city_walls",
-    "name": "City Walls",
+    "name": "성벽",
     "era": 1,
     "unlockTech": "masonry",
     "cost": 45,
@@ -50,11 +92,11 @@
       "breachedByGunpowder": true,
       "loyaltyPerTurn": 2
     },
-    "description": "Adds 50% defensive strength to the militia and garrison, on top of terrain and fortification cover. Gunpowder breaches them: Musketmen and every later land unit attack as if the walls were not there. A Bastion replaces them."
+    "description": "지형과 방어 태세에 더해 민병대와 주둔군의 방어력을 50% 추가합니다. 화약이 이를 무력화합니다: 머스킷병과 이후 모든 육상 유닛은 성벽이 없는 것처럼 공격합니다. 보루가 이를 대체합니다."
   },
   {
     "id": "bastion",
-    "name": "Bastion",
+    "name": "보루",
     "era": 3,
     "unlockTech": "metallurgy",
     "cost": 80,
@@ -64,24 +106,26 @@
       "cityDefenseBonus": 0.75,
       "loyaltyPerTurn": 3
     },
-    "description": "Low, angled earth-and-masonry ramparts built for the age of cannon. Adds 75% defensive strength to the garrison against land and sea attacks, including gunpowder and modern units. Replaces City Walls."
+    "description": "대포의 시대를 위해 지어진 낮고 경사진 토석 방벽입니다. 화약과 현대 유닛을 포함한 육상·해상 공격에 대해 주둔군의 방어력을 75% 추가합니다. 성벽을 대체합니다."
   },
   {
     "id": "air_defense",
-    "name": "Air Defense",
+    "name": "대공 방어",
     "era": 4,
     "unlockTech": "flight",
     "cost": 90,
     "maintenance": 1,
     "effects": {
       "cityDefenseBonus": 1,
-      "defenseAgainst": ["air"]
+      "defenseAgainst": [
+        "air"
+      ]
     },
-    "description": "Anti-aircraft guns and spotters around the city. Doubles the garrison's defensive strength against Aircraft. It does not help against land or sea attacks."
+    "description": "도시 주변의 대공포와 관측반입니다. 항공기에 대한 주둔군의 방어력을 두 배로 합니다. 육상이나 해상 공격에는 도움이 되지 않습니다."
   },
   {
     "id": "library",
-    "name": "Library",
+    "name": "도서관",
     "era": 1,
     "unlockTech": "writing",
     "cost": 55,
@@ -91,11 +135,11 @@
       "culturePerTurn": 2,
       "science": 2
     },
-    "description": "Adds 2 base Science. Increases city Science output by +50% and adds +2 Culture per turn. Hosts the Scholars’ Symposium."
+    "description": "기초 과학 2를 추가합니다. 도시 과학 생산을 +50% 늘리고 매 턴 문화 +2를 추가합니다. 학자 회의를 주최합니다."
   },
   {
     "id": "courthouse",
-    "name": "Courthouse",
+    "name": "법원",
     "era": 1,
     "unlockTech": "code_of_laws",
     "cost": 60,
@@ -103,11 +147,11 @@
     "effects": {
       "loyaltyPerTurn": 3
     },
-    "description": "Adds 3 loyalty per turn to frontier cities, offsetting pressure from neighboring civilizations. Its watch lowers the success chance of foreign spies."
+    "description": "변경 도시에 매 턴 충성심 3을 추가해 이웃 문명의 압박을 상쇄합니다. 그 감시는 외국 간첩의 성공 확률을 낮춥니다."
   },
   {
     "id": "temple",
-    "name": "Temple",
+    "name": "신전",
     "era": 1,
     "unlockTech": null,
     "cost": 40,
@@ -117,11 +161,11 @@
       "culturePerTurn": 2,
       "loyaltyPerTurn": 1
     },
-    "description": "Adds +2 Happiness and +2 Culture per turn. Hosts the Festival of Arts."
+    "description": "매 턴 행복도 +2와 문화 +2를 추가합니다. 예술 축제를 주최합니다."
   },
   {
     "id": "harbor",
-    "name": "Harbor",
+    "name": "항구",
     "era": 1,
     "unlockTech": "alphabet",
     "requiresOwnedTerrain": "ocean",
@@ -136,11 +180,11 @@
         "trade": 1
       }
     },
-    "description": "Requires an Ocean tile within this city’s borders. Grants +1 Food and +1 Trade on worked Coast tiles."
+    "description": "도시 영토 안에 대양 타일이 필요합니다. 개발한 해안 타일에 식량 +1과 교역 +1을 부여합니다."
   },
   {
     "id": "market",
-    "name": "Market",
+    "name": "시장",
     "era": 2,
     "unlockTech": "currency",
     "cost": 45,
@@ -156,11 +200,11 @@
         "trade": 1
       }
     },
-    "description": "Adds 1 trade to worked Plains, Grassland and Coast, then increases city trade by 50%. Hosts the Trade Fair."
+    "description": "개발한 평원·초원·해안에 교역 1을 추가하고 도시 교역을 50% 늘립니다. 무역 박람회를 주최합니다."
   },
   {
     "id": "university",
-    "name": "University",
+    "name": "대학",
     "era": 2,
     "unlockTech": "university",
     "cost": 80,
@@ -169,11 +213,11 @@
       "scienceMultiplier": 1,
       "science": 4
     },
-    "description": "Adds 4 base Science. Doubles base city science."
+    "description": "기초 과학 4를 추가합니다. 도시 기초 과학을 두 배로 합니다."
   },
   {
     "id": "bank",
-    "name": "Bank",
+    "name": "은행",
     "era": 2,
     "unlockTech": "banking",
     "cost": 75,
@@ -181,11 +225,11 @@
     "effects": {
       "tradeMultiplier": 1
     },
-    "description": "Doubles base city trade."
+    "description": "도시 기초 교역을 두 배로 합니다."
   },
   {
     "id": "aqueduct",
-    "name": "Aqueduct",
+    "name": "수로",
     "era": 2,
     "unlockTech": "construction",
     "cost": 70,
@@ -193,11 +237,11 @@
     "effects": {
       "happiness": 2
     },
-    "description": "Supports two more working citizens."
+    "description": "일하는 시민 2명을 더 수용합니다."
   },
   {
     "id": "factory",
-    "name": "Factory",
+    "name": "공장",
     "era": 3,
     "unlockTech": "industrialization",
     "cost": 90,
@@ -205,11 +249,11 @@
     "effects": {
       "productionMultiplier": 0.5
     },
-    "description": "Increases city production by 50%."
+    "description": "도시 생산을 50% 늘립니다."
   },
   {
     "id": "hospital",
-    "name": "Hospital",
+    "name": "병원",
     "era": 3,
     "unlockTech": "medicine",
     "cost": 100,
@@ -217,11 +261,11 @@
     "effects": {
       "happiness": 4
     },
-    "description": "Supports four more working citizens."
+    "description": "일하는 시민 4명을 더 수용합니다."
   },
   {
     "id": "power_plant",
-    "name": "Power Plant",
+    "name": "발전소",
     "era": 4,
     "unlockTech": "electricity",
     "cost": 130,
@@ -229,11 +273,11 @@
     "effects": {
       "productionMultiplier": 0.5
     },
-    "description": "Increases city production by 50%."
+    "description": "도시 생산을 50% 늘립니다."
   },
   {
     "id": "research_lab",
-    "name": "Research Lab",
+    "name": "연구소",
     "era": 4,
     "unlockTech": "computers",
     "cost": 140,
@@ -242,11 +286,11 @@
       "scienceMultiplier": 0.5,
       "science": 6
     },
-    "description": "Adds 6 base Science and increases city science by 50%."
+    "description": "기초 과학 6을 추가하고 도시 과학을 50% 늘립니다."
   },
   {
     "id": "broadcast_tower",
-    "name": "Broadcast Tower",
+    "name": "방송 송신탑",
     "era": 4,
     "unlockTech": "radio",
     "cost": 90,
@@ -254,11 +298,11 @@
     "effects": {
       "culturePerTurn": 8
     },
-    "description": "Produces 8 culture each turn."
+    "description": "매 턴 문화 8을 생산합니다."
   },
   {
     "id": "nuclear_plant",
-    "name": "Nuclear Plant",
+    "name": "원자력 발전소",
     "era": 4,
     "unlockTech": "nuclear_power",
     "cost": 150,
@@ -266,11 +310,11 @@
     "effects": {
       "productionMultiplier": 1
     },
-    "description": "Doubles base city production (supersedes Power Plant)."
+    "description": "도시 기초 생산을 두 배로 합니다(발전소를 대체)."
   },
   {
     "id": "trading_company",
-    "name": "Adam Smith’s Trading Company",
+    "name": "애덤 스미스의 무역 회사",
     "era": 3,
     "unlockTech": "economics",
     "cost": 130,
@@ -279,22 +323,22 @@
     "effects": {
       "tradeMultiplier": 1
     },
-    "description": "+100% trade in this city, added to Market and Bank bonuses. Counts as a cultural milestone."
+    "description": "이 도시의 교역 +100%, 시장과 은행 보너스에 더해집니다. 문화 이정표로 계산됩니다."
   },
   {
     "id": "united_nations",
-    "name": "United Nations",
+    "name": "국제 연합",
     "era": 3,
     "unlockTech": "democracy",
     "cost": 200,
     "kind": "wonder",
     "maintenance": 0,
     "effects": {},
-    "description": "Secure cultural victory once your civilization has earned the required cultural milestones."
+    "description": "문명이 필요한 문화 이정표를 달성하면 문화 승리를 확정하세요."
   },
   {
     "id": "world_bank",
-    "name": "World Bank",
+    "name": "세계 은행",
     "era": 3,
     "unlockTech": "economics",
     "requiresStanding": true,
@@ -302,61 +346,61 @@
     "kind": "wonder",
     "maintenance": 0,
     "effects": {},
-    "description": "Unlocks once your Economic Standing reaches the target. Completing it in your capital charters your World Bank and lets you open branches in rival capitals."
+    "description": "경제 위상이 목표에 도달하면 열립니다. 수도에서 완성하면 세계 은행이 설립되고 라이벌 수도에 지점을 열 수 있습니다."
   },
   {
     "id": "apollo_program",
-    "name": "Apollo Program",
+    "name": "아폴로 계획",
     "era": 4,
     "unlockTech": "rocketry",
     "cost": 200,
     "kind": "wonder",
     "maintenance": 0,
     "effects": {},
-    "description": "Enables construction of spaceship modules across your empire."
+    "description": "제국 전역에서 우주선 모듈 건조가 가능해집니다."
   },
   {
     "id": "fuel",
-    "name": "Fuel",
+    "name": "연료",
     "era": 4,
     "unlockTech": "rocketry",
     "cost": 140,
     "kind": "module",
     "maintenance": 0,
     "effects": {},
-    "description": "One of four modules required to launch a spaceship. Designed with Rocketry; requires the Apollo Program. The ship cannot land while an enemy holds your original capital."
+    "description": "우주선 발사에 필요한 4개 모듈 중 하나입니다. 로켓으로 설계되며 아폴로 계획이 필요합니다. 적이 원래 수도를 점령한 동안에는 우주선이 착륙할 수 없습니다."
   },
   {
     "id": "propulsion",
-    "name": "Propulsion",
+    "name": "추진",
     "era": 4,
     "unlockTech": "rocketry",
     "cost": 140,
     "kind": "module",
     "maintenance": 0,
     "effects": {},
-    "description": "One of four modules required to launch a spaceship. Designed with Rocketry; requires the Apollo Program. The ship cannot land while an enemy holds your original capital."
+    "description": "우주선 발사에 필요한 4개 모듈 중 하나입니다. 로켓으로 설계되며 아폴로 계획이 필요합니다. 적이 원래 수도를 점령한 동안에는 우주선이 착륙할 수 없습니다."
   },
   {
     "id": "habitat",
-    "name": "Habitat",
+    "name": "거주",
     "era": 4,
     "unlockTech": "computers",
     "cost": 140,
     "kind": "module",
     "maintenance": 0,
     "effects": {},
-    "description": "One of four modules required to launch a spaceship. Designed with Computers; requires the Apollo Program. The ship cannot land while an enemy holds your original capital."
+    "description": "우주선 발사에 필요한 4개 모듈 중 하나입니다. 컴퓨터로 설계되며 아폴로 계획이 필요합니다. 적이 원래 수도를 점령한 동안에는 우주선이 착륙할 수 없습니다."
   },
   {
     "id": "life_support",
-    "name": "Life Support",
+    "name": "생명 유지",
     "era": 4,
     "unlockTech": "space_flight",
     "cost": 140,
     "kind": "module",
     "maintenance": 0,
     "effects": {},
-    "description": "One of four modules required to launch a spaceship. Designed with Space Flight; requires the Apollo Program. The ship cannot land while an enemy holds your original capital."
+    "description": "우주선 발사에 필요한 4개 모듈 중 하나입니다. 우주 비행으로 설계되며 아폴로 계획이 필요합니다. 적이 원래 수도를 점령한 동안에는 우주선이 착륙할 수 없습니다."
   }
 ]

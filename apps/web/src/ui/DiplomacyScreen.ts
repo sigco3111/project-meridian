@@ -126,7 +126,7 @@ export class DiplomacyScreen {
     response.hidden = false;
     response.dataset.result = sent ? 'sent' : completed ? 'signed' : 'unissued';
     byId('dip-view-record').hidden = !completed;
-    byId('dip-receipt').textContent = completed || sent ? message : rejection ? 'Order declined. ' + rejection.reason : 'Wait for your turn to issue this order.';
+    byId('dip-receipt').textContent = completed || sent ? message : rejection ? '명령이 거절되었습니다. ' + rejection.reason : '자신의 턴까지 기다려야 이 명령을 내릴 수 있습니다.';
     const next = byId<HTMLButtonElement>(focusId);
     (next.disabled || !next.getClientRects().length ? byId('dip-close') : next).focus({ preventScroll: true });
   }
@@ -145,12 +145,12 @@ export class DiplomacyScreen {
     }
     byId('dip-content').hidden = !rival;
     byId('dip-empty').hidden = !!rival;
-    byId('dip-date').textContent = eras[human.era - 1] + ' · Turn ' + state.turn;
+    byId('dip-date').textContent = eras[human.era - 1] + ' · 턴 ' + state.turn;
     const incoming = this.incomingOffers;
     const inbox = byId('dip-inbox'), list = byId('dip-inbox-list');
     const dispatch = rival && [...this.history()].reverse().find(entry => entry.dispatchFrom === rival.id);
     inbox.hidden = !incoming.length && !dispatch;
-    byId('dip-inbox-title').textContent = dispatch ? 'Diplomatic inbox' : 'Incoming proposals';
+    byId('dip-inbox-title').textContent = dispatch ? '외교 수신함' : '받은 제안';
     if (!incoming.length) list.replaceChildren();
     if (!rival) {
       this.selected = '';
@@ -170,46 +170,46 @@ export class DiplomacyScreen {
           const summary =
             offer.kind === 'peace'
               ? sender && offer.settleAim && offer.aim
-                ? senderName + ' proposes peace over ' + aimName(state,offer.aim) + '.'
-                : senderName + ' proposes a Peace Treaty (10-turn truce).'
+                ? senderName + '이(가) 평화를 제안했습니다. 지급 금액: ' + aimName(state,offer.aim) + '.'
+                : senderName + '이(가) 평화 조약(10턴 휴전)을 제안했습니다.'
               : offer.kind === 'alliance'
-                ? `${senderName} proposes a formal Alliance.`
+                ? `${senderName}이(가) 정식 동맹을 제안합니다.`
                 : offer.kind === 'friendship'
-                  ? `${senderName} proposes a Declaration of Friendship.`
+                  ? `${senderName}이(가) 우호 선언을 제안합니다.`
                   : offer.kind === 'tribute'
-                    ? `${senderName} demands ${offer.terms!.request.gold} gold in tribute. Refusing costs goodwill with their court.`
-                  : `${senderName} proposes a trade: they offer ${describeSide(offer.terms!.offer)} for ${describeSide(offer.terms!.request)}.`;
-          text.textContent = [summary, diplomaticMotive(offer.motive), 'Respond by the end of turn ' + offer.expiresTurn + '.'].filter(Boolean).join(' ');
+                    ? `${senderName}이(가) 공물로 금 ${offer.terms!.request.gold}을 요구합니다. 거절하면 그 궁정의 호감을 잃습니다.`
+                  : `${senderName}이(가) 교역을 제안합니다: 상대 제공 ${describeSide(offer.terms!.offer)}, 요구 ${describeSide(offer.terms!.request)}.`;
+          text.textContent = [summary, diplomaticMotive(offer.motive), '턴 종료까지 응답하세요: ' + offer.expiresTurn + '.'].filter(Boolean).join(' ');
           const btns = document.createElement('div');
           btns.className = 'dip-buttons';
           const acceptBtn = document.createElement('button');
           acceptBtn.type = 'button';
           acceptBtn.className = 'hud-btn hud-btn-primary';
-          acceptBtn.textContent = 'Accept';
+          acceptBtn.textContent = '수락';
           const blocked = offerBlock(state, offer) ?? (offer.kind === 'tribute' && offer.terms!.request.gold > human.gold
-            ? 'You cannot pay this tribute now.' : undefined);
+            ? '지금은 이 공물을 지급할 수 없습니다.' : undefined);
           if (blocked) { acceptBtn.disabled = true; acceptBtn.title = blocked; text.append(' ' + blocked); }
           acceptBtn.onclick = () =>
             this.issue(
               { type: 'RESPOND_DIPLOMACY_OFFER', civId: human.id, offerId: offer.id, accept: true },
-              `Accepted ${senderName}’s ${offer.kind} proposal.`,
+              `${senderName}의 ${offer.kind} 제안을 수락했습니다.`,
               'dip-receipt',
             );
           const declineBtn = document.createElement('button');
           declineBtn.type = 'button';
           declineBtn.className = 'hud-btn';
-          declineBtn.textContent = 'Decline';
+          declineBtn.textContent = '거절';
           declineBtn.onclick = () =>
             this.issue(
               { type: 'RESPOND_DIPLOMACY_OFFER', civId: human.id, offerId: offer.id, accept: false },
-              `Declined ${senderName}’s ${offer.kind} proposal.`,
+              `${senderName}의 ${offer.kind} 제안을 거절했습니다.`,
               'dip-receipt',
             );
           row.append(text);
           if (offer.settleAim && offer.aim && sender) {
             row.append(peaceReview(state,human,sender,offer.aim,'respond',blocked,locate,() => this.issue(
               {type:'RESPOND_DIPLOMACY_OFFER',civId:human.id,offerId:offer.id,accept:true},
-              'Peace signed with ' + senderName + ' over ' + aimName(state,offer.aim!) + '.', 'dip-receipt')));
+              '평화 협정 체결: ' + senderName + ', 지급 금액 ' + aimName(state,offer.aim!) + '.', 'dip-receipt')));
           } else btns.append(acceptBtn);
           btns.append(declineBtn);
           row.append(btns);
@@ -221,7 +221,7 @@ export class DiplomacyScreen {
       const row = document.createElement('div');
       row.className = 'dip-dispatch';
       const title = document.createElement('strong'), detail = document.createElement('p');
-      title.textContent = 'Turn ' + dispatch.turn + ' · ' + dispatch.title;
+      title.textContent = '턴 ' + dispatch.turn + ' · ' + dispatch.title;
       detail.textContent = dispatch.body;
       row.append(title, detail);
       list.append(row);
@@ -255,7 +255,7 @@ export class DiplomacyScreen {
     byId<HTMLImageElement>('dip-portrait').src = portrait(rival);
     byId('dip-nation').textContent = def.name;
     byId('dip-leader').textContent = def.leader;
-    byId('dip-style').textContent = def.personality.style + ' · ' + eras[rival.era - 1] + ' era · ' + def.agenda.likeLabel + '; ' + def.agenda.dislikeLabel;
+    byId('dip-style').textContent = def.personality.style + ' · ' + eras[rival.era - 1] + ' 시대 · ' + def.agenda.likeLabel + '; ' + def.agenda.dislikeLabel;
     byId('dip-trait').querySelector('b')!.textContent = def.alwaysOnTrait.name;
     byId('dip-trait').querySelector('span')!.textContent = def.alwaysOnTrait.description;
     const friends = (pair.friendshipUntil ?? 0) > state.turn;
@@ -264,44 +264,44 @@ export class DiplomacyScreen {
     byId('dip-status').dataset.status = pair.status;
     const factors = relationshipFactors(state, rival.id, human.id);
     const score = Object.values(factors).reduce((sum, n) => sum + n, 0);
-    const mood = score > 0 ? 'Favorable' : score < 0 ? 'Unfavorable' : 'Neutral';
+    const mood = score > 0 ? '우호적' : score < 0 ? '비우호적' : '중립';
     const reasons: Record<keyof typeof factors, string> = {
-      'Base Personality': def.leader + (factors['Base Personality'] > 0 ? ' is inclined to cooperate.' : ' is wary of foreign powers.'),
+      'Base Personality': def.leader + (factors['Base Personality'] > 0 ? '협력을 선호합니다.' : '외세를 경계합니다.'),
       'Leader Agenda': factors['Leader Agenda'] > 0 ? def.agenda.likeLabel + '.' : def.agenda.dislikeLabel + '.',
-      'Close Borders Tension': 'Your borders compete for ' + pair.contested + ' tiles.',
-      'Active Trade': 'Your courts maintain an active supply agreement.',
-      'Captured Spy': 'Their watch caught your spy. The grievance lasts until turn ' + pair.caughtSpiesUntil?.[human.id] + '.',
-      'Recent Gift': 'Your gift is remembered for ' + ((pair.giftTurns?.[human.id] ?? state.turn) + TRADE_DURATION - state.turn) + ' more turns.',
+      'Close Borders Tension': '국경이 타일을 놓고 다툽니다: ' + pair.contested + '개',
+      'Active Trade': '양 궁정이 활성 공급 협정을 유지하고 있습니다.',
+      'Captured Spy': '상대의 감시망이 간첩을 잡았습니다. 이 원한은 턴까지 지속: ' + pair.caughtSpiesUntil?.[human.id] + '.',
+      'Recent Gift': '선물이 기억되는 남은 턴: ' + ((pair.giftTurns?.[human.id] ?? state.turn) + TRADE_DURATION - state.turn) + '턴',
       'Surprise Wars': (pair.warReactions ?? []).filter(r => r.aggressor === human.id && r.until > state.turn).map(r =>
-        'Your surprise attack on ' + CIVS_BY_ID[state.civs.find(c => c.id === r.victim)!.templateId]!.name +
-        (r.change > 0 ? ' pleased this court' : ' angered this court') + ' until turn ' + r.until + '.').join(' '),
-      'Delegation': 'Your delegation is in residence at this court.',
-      'Declared Friendship': 'Your declaration of friendship lasts until turn ' + pair.friendshipUntil + '.',
-      'Denunciation': 'Public denunciation weighs on both courts until turn ' + pair.denouncedUntil + '.',
-      'Military Strength': 'Your army has less than half their fighting strength.',
-      'Peace Treaty / Shared War': pair.status === 'alliance' ? 'Your civilizations are allies.' : (pair.treaty || (pair.truceUntil ?? 0) > state.turn) ? 'You have signed a peace treaty.' : 'You share an enemy.',
-      'Shared Threat': 'You both face a common runaway leader.',
-      'Runaway Leader': 'Your rapid pace toward victory alarms this court.',
-      'Victory Threat': 'Your progress toward victory worries this court. It can see your ships and wonders; it reads your treasury and milestones only through a delegation or alliance.',
-      'Past War': 'Your civilizations have been at war. The grievance fades over time.',
-      'Declared War on Us': 'You declared war on this court. They have not forgotten.',
-      'Holds Our Cities': 'You hold cities this court founded. They want them back.',
+        '당신의 기습 공격: ' + CIVS_BY_ID[state.civs.find(c => c.id === r.victim)!.templateId]!.name +
+        (r.change > 0 ? ' — 이 궁정은 환영했다' : ' — 이 궁정은 분노했다') + ' (턴까지: ' + r.until + '.').join(' '),
+      'Delegation': '당신의 사절단이 이 궁정에 상주 중입니다.',
+      'Declared Friendship': '우호 선언이 지속되는 턴: ' + pair.friendshipUntil + '.',
+      'Denunciation': '공개 규탄이 양 궁정에 남는 턴: ' + pair.denouncedUntil + '.',
+      'Military Strength': '당신의 군대는 상대 전력의 절반에 미치지 못합니다.',
+      'Peace Treaty / Shared War': pair.status === 'alliance' ? '두 문명은 동맹입니다.' : (pair.treaty || (pair.truceUntil ?? 0) > state.turn) ? '평화 조약을 체결했습니다.' : '공통의 적이 있습니다.',
+      'Shared Threat': '양측 모두 폭주하는 선두와 마주하고 있습니다.',
+      'Runaway Leader': '승리를 향한 당신의 빠른 속도가 이 궁정을 불안하게 합니다.',
+      'Victory Threat': '승리 진행이 이 궁정을 걱정하게 합니다. 상대는 배와 불가사의는 볼 수 있지만, 금고와 이정표는 사절단이나 동맹을 통해서만 파악합니다.',
+      'Past War': '두 문명은 전쟁을 치렀습니다. 원한은 시간이 지나며 옅어집니다.',
+      'Declared War on Us': '이 궁정에 선전포고했습니다. 상대는 잊지 않았습니다.',
+      'Holds Our Cities': '이 궁정이 세운 도시를 점령 중입니다. 상대는 되찾고 싶어합니다.',
       'Past Dealings': (pair.memories?.[rival.id] ?? []).filter(m => m.until > state.turn).map(m => ({
-        refused_tribute: 'You refused their demand for tribute',
-        paid_tribute: 'You paid them tribute',
-        extorted: 'You extorted tribute from them',
-        honored_pact: 'You honoured your defensive pact with them',
-        betrayed: 'You betrayed your pact with them',
-        embargoed: 'You imposed a trade embargo on them',
-        vetoed_un: 'You vetoed their UN Assembly vote',
-        refused_ally: 'You refused their call for allied support',
-        expelled_branch: 'You expelled their opening World Bank branch',
-      })[m.kind] + ' (until turn ' + m.until + ').').join(' '),
+        refused_tribute: '공물 요구를 거절함',
+        paid_tribute: '공물을 지급함',
+        extorted: '공물을 갈취함',
+        honored_pact: '상호방위 조약을 지킴',
+        betrayed: '조약을 배신함',
+        embargoed: '무역 금수를 가함',
+        vetoed_un: 'UN 총회 투표를 거부함',
+        refused_ally: '동맹 지원 요청을 거절함',
+        expelled_branch: '개설 중인 세계 은행 지점을 추방함',
+      })[m.kind] + ' (턴까지: ' + m.until + ').').join(' '),
     };
     const active = (Object.keys(reasons) as (keyof typeof factors)[]).filter(key => factors[key])
       .sort((a, b) => Math.abs(factors[b]) - Math.abs(factors[a]) ||
         Number(a === 'Base Personality') - Number(b === 'Base Personality'));
-    byId('dip-viewpoint').textContent = active.length ? reasons[active[0]!] : def.leader + ' has no strong feelings about your civilization yet.';
+    byId('dip-viewpoint').textContent = active.length ? reasons[active[0]!] : def.leader + '은(는) 아직 당신의 문명에 별다른 감정이 없습니다.';
     byId('dip-score').textContent = mood + ' (' + signed(score) + ')';
     byId('dip-factors').replaceChildren(...active.flatMap(label => {
       const key = document.createElement('dt'), amount = document.createElement('dd');
@@ -309,39 +309,39 @@ export class DiplomacyScreen {
       amount.textContent = signed(factors[label]);
       return [key, amount];
     }));
-    if (!active.length) byId('dip-factors').textContent = 'No active relationship modifiers.';
+    if (!active.length) byId('dip-factors').textContent = '활성 관계 수정치가 없습니다.';
     const atlas = byId<HTMLDetailsElement>('dip-atlas');
     atlas.hidden = !sharesCityLocations(pair, state.turn);
     const cities = atlas.hidden ? [] : Object.values(state.cities).filter(c => c.ownerCivId === rival.id)
       .sort((a,b) => Number(b.isCapital) - Number(a.isCapital) || a.name.localeCompare(b.name));
-    atlas.querySelector('summary')!.textContent = 'Treaty map · ' + cities.length + (cities.length === 1 ? ' city' : ' cities');
+    atlas.querySelector('summary')!.textContent = '조약 지도 · ' + cities.length + (cities.length === 1 ? '개 도시' : '개 도시');
     byId('dip-cities').replaceChildren(...cities.map(city => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'hud-btn';
-      button.textContent = city.name + (city.isCapital ? ' · capital' : '');
-      button.setAttribute('aria-label', 'Locate ' + city.name + ' on the map');
+      button.textContent = city.name + (city.isCapital ? ' · 수도' : '');
+      button.setAttribute('aria-label', '지도에서 찾기: ' + city.name + '');
       button.onclick = () => locate(city.pos);
       return button;
     }));
     renderEspionage(state, human, rival, this.dispatch);
     const rivalIsHuman = isPlayerSeat(state, rival);
     const actions: [CourtAction,string,string,string][] = [
-      ['SEND_DELEGATION','Send delegation',DELEGATION_COST + ' gold · +2 opinion until war' + insightNote(state, human, 'delegation'),def.name + ' received your delegation. ' + DELEGATION_COST + ' gold paid.'],
-      ['DECLARE_FRIENDSHIP', rivalIsHuman ? 'Propose friendship' : 'Declare friendship',
-        rivalIsHuman ? 'Send a bilateral friendship proposal (' + TRADE_DURATION + ' turns, shares city maps)' : '+3 opinion · Share city maps and pledge peace for ' + TRADE_DURATION + ' turns',
-        rivalIsHuman ? 'Friendship proposal sent to ' + def.name + '.' : def.name + ' accepted your friendship. Ends turn ' + (state.turn + TRADE_DURATION) + '.'],
-      ['DENOUNCE','Denounce','−4 opinion · Blocks new pacts for ' + TRADE_DURATION + ' turns','Denunciation of ' + def.name + ' issued.'],
+      ['SEND_DELEGATION','사절단 파견',DELEGATION_COST + '금 · 전쟁 전까지 호감 +2' + insightNote(state, human, 'delegation'),def.name + '이(가) 사절단을 받았습니다. ' + DELEGATION_COST + '금 지급 완료.'],
+      ['DECLARE_FRIENDSHIP', rivalIsHuman ? '우호 제안' : '우호 선언',
+        rivalIsHuman ? '쌍방향 우호 제안 보내기 (' + TRADE_DURATION + '턴, 도시 지도 공유)' : '호감 +3 · 도시 지도 공유 및 평화 서약 ' + TRADE_DURATION + '턴',
+        rivalIsHuman ? '우호 제안 전송: ' + def.name + '.' : def.name + '이(가) 우호를 수락했습니다. 종료 턴: ' + (state.turn + TRADE_DURATION) + '.'],
+      ['DENOUNCE','Denounce','호감 −4 · 새 협정 차단 ' + TRADE_DURATION + '턴','규탄 대상: ' + def.name + ' 발표됨.'],
     ];
     byId('dip-envoys').replaceChildren(...(war ? [] : actions.map(([type,label,effect,receipt]) => {
       const row = document.createElement('div'), button = document.createElement('button'), note = document.createElement('small');
       const blocked =
         rivalIsHuman && type === 'DECLARE_FRIENDSHIP'
           ? pair.status === 'alliance'
-            ? 'You are already allies.'
+            ? '이미 동맹입니다.'
             : friends
-              ? 'Friendship ends on turn ' + pair.friendshipUntil + '.'
+              ? '우호 종료 턴: ' + pair.friendshipUntil + '.'
               : denounced
-                ? 'Denunciation ends on turn ' + pair.denouncedUntil + '.'
+                ? '규탄 종료 턴: ' + pair.denouncedUntil + '.'
                 : undefined
           : courtActionBlock(state, human.id, rival.id, type);
       button.id = 'dip-' + type.toLowerCase(); button.className = 'hud-btn'; button.type = 'button';
@@ -349,17 +349,17 @@ export class DiplomacyScreen {
       const icon = document.createElement('img');
       icon.alt = ''; icon.src = '/assets/diplomacy/' + type.toLowerCase() + '.webp';
       const caption = document.createElement('span');
-      caption.textContent = type === 'SEND_DELEGATION' && pair.delegations?.includes(human.id) ? 'Delegation in residence' :
-        type === 'DECLARE_FRIENDSHIP' && friends ? 'Declared friends' :
-        type === 'DENOUNCE' && denounced ? 'Denunciation active' : label;
+      caption.textContent = type === 'SEND_DELEGATION' && pair.delegations?.includes(human.id) ? '사절단 상주 중' :
+        type === 'DECLARE_FRIENDSHIP' && friends ? '선언된 우호 관계' :
+        type === 'DENOUNCE' && denounced ? '규탄 활성' : label;
       button.append(icon, caption);
       note.id = button.id + '-note'; note.textContent = blocked ?? effect;
       button.setAttribute('aria-describedby', note.id);
       const begin = () => {
         if (type === 'DENOUNCE') {
-          caption.textContent = 'Confirm denunciation';
+          caption.textContent = '규탄 확정';
           const cancel = document.createElement('button');
-          cancel.type = 'button'; cancel.className = 'hud-btn'; cancel.textContent = 'Cancel';
+          cancel.type = 'button'; cancel.className = 'hud-btn'; cancel.textContent = '취소';
           cancel.onclick = () => { cancel.remove(); caption.textContent = label; button.onclick = begin; button.focus(); };
           row.append(cancel);
           button.onclick = () => this.issue({ ...parties, type }, receipt, 'dip-receipt');
@@ -376,14 +376,14 @@ export class DiplomacyScreen {
       const verdictT = assessTribute(state, human.id, rival.id, gold);
       const row = document.createElement('div'), button = document.createElement('button'), note = document.createElement('small');
       button.id = 'dip-demand_tribute'; button.className = 'hud-btn'; button.type = 'button';
-      button.textContent = 'Demand ' + gold + ' gold tribute';
+      button.textContent = '공물 요구: ' + gold + '금';
       const cooling = (human.lastTributeDemand ?? -Infinity) + BALANCE.tribute.cooldownTurns > state.turn;
       button.disabled = gold < 1 || cooling || pair.status !== 'peace' || friends || (pair.truceUntil ?? 0) > state.turn;
       note.id = button.id + '-note';
-      note.textContent = button.disabled ? (cooling ? 'You demanded tribute too recently.' : 'Not possible under your current relations.')
-        : (verdictT.accept ? 'They fear your army and would likely pay. ' : verdictT.reason + ' ') + 'A refusal angers your own court; payment angers theirs.';
+      note.textContent = button.disabled ? (cooling ? '너무 최근에 공물을 요구했습니다.' : '현재 관계에서는 불가능합니다.')
+        : (verdictT.accept ? '상대가 당신의 군대를 두려워해 지급할 가능성이 높습니다. ' : verdictT.reason + ' ') + '거절은 당신의 궁정을, 지급은 상대 궁정을 격노케 합니다.';
       button.setAttribute('aria-describedby', note.id);
-      button.onclick = () => this.issue({ ...parties, type: 'DEMAND_TRIBUTE', gold }, 'Tribute demand sent to ' + def.name + '.', 'dip-receipt');
+      button.onclick = () => this.issue({ ...parties, type: 'DEMAND_TRIBUTE', gold }, '공물 요구 전송: ' + def.name + '.', 'dip-receipt');
       row.append(button, note);
       byId('dip-envoys').append(row);
     }
@@ -391,12 +391,12 @@ export class DiplomacyScreen {
       const embBlocked = embargoBlock(state, human.id, rival.id);
       const row = document.createElement('div'), button = document.createElement('button'), note = document.createElement('small');
       button.id = 'dip-embargo'; button.className = 'hud-btn'; button.type = 'button';
-      button.textContent = (pair.embargoes?.[human.id] ?? 0) > state.turn ? 'Embargo active' : 'Impose embargo';
+      button.textContent = (pair.embargoes?.[human.id] ?? 0) > state.turn ? '금수 조치 활성' : '금수 조치 부과';
       button.disabled = !!embBlocked;
       note.id = button.id + '-note';
-      note.textContent = embBlocked ?? ('Sever trade routes for ' + BALANCE.embargo.durationTurns + ' turns, cut their trade income, raise their branch price, and delay an opening World Bank branch.');
+      note.textContent = embBlocked ?? ('교역로 차단 ' + BALANCE.embargo.durationTurns + '턴, 상대 교역 수입 삭감, 지점 가격 인상, 개설 중인 세계 은행 지점 지연.');
       button.setAttribute('aria-describedby', note.id);
-      button.onclick = () => this.issue({ ...parties, type: 'EMBARGO' }, 'Trade embargo imposed on ' + def.name + '.', 'dip-receipt');
+      button.onclick = () => this.issue({ ...parties, type: 'EMBARGO' }, '무역 금수 부과: ' + def.name + '.', 'dip-receipt');
       row.append(button, note);
       byId('dip-envoys').append(row);
     }
@@ -411,16 +411,16 @@ export class DiplomacyScreen {
       button.id = 'dip-open-branch';
       button.type = 'button';
       button.textContent = existing?.status === 'open'
-        ? 'World Bank branch open'
+        ? '세계 은행 지점 개설됨'
         : existing?.status === 'opening'
-          ? 'Branch opening (turn ' + existing.readyTurn + ')'
-          : 'Open World Bank branch · ' + price.toLocaleString('en-US') + 'g';
+          ? '지점 개설 중 (턴 ' + existing.readyTurn + ')'
+          : '세계 은행 지점 개설 · ' + price.toLocaleString('en-US') + 'g';
       button.disabled = !!blocked;
       note.id = button.id + '-note';
-      const surcharge = isEmbargoed(state, human.id, rival.id) ? ' Includes embargo surcharge.' : '';
-      note.textContent = blocked ?? ('Open a permanent World Bank branch in ' + def.name + '’s capital over ' + BALANCE.branch.openTurns + ' turns.' + surcharge);
+      const surcharge = isEmbargoed(state, human.id, rival.id) ? ' 금수 할증 포함.' : '';
+      note.textContent = blocked ?? ('에 상설 세계 은행 지점 개설: ' + def.name + '의 수도, 기간 ' + BALANCE.branch.openTurns + '턴.' + surcharge);
       button.setAttribute('aria-describedby', note.id);
-      button.onclick = () => this.issue({ ...parties, type: 'OPEN_BRANCH' }, 'Opening a World Bank branch in ' + def.name + '’s capital.', 'dip-receipt');
+      button.onclick = () => this.issue({ ...parties, type: 'OPEN_BRANCH' }, '의 수도에 세계 은행 지점 개설 중.' + def.name + '', 'dip-receipt');
       row.append(button, note);
       byId('dip-envoys').append(row);
     }
@@ -433,12 +433,12 @@ export class DiplomacyScreen {
       const note = document.createElement('p');
       button.id = 'dip-close-branch';
       button.type = 'button';
-      button.textContent = rivalBranch.status === 'open' ? 'Rival World Bank branch open' : 'Expel opening branch';
+      button.textContent = rivalBranch.status === 'open' ? '라이벌 세계 은행 지점 개설됨' : '개설 중 지점 추방';
       button.disabled = !!expelBlocked;
       note.id = button.id + '-note';
-      note.textContent = expelBlocked ?? ('Cancel ' + def.name + '’s opening World Bank branch and block reopening for ' + BALANCE.branch.expelCooldownTurns + ' turns (costs opinion).');
+      note.textContent = expelBlocked ?? ('취소: ' + def.name + '의 개설 중인 세계 은행 지점을 취소하고 재개설 차단 ' + BALANCE.branch.expelCooldownTurns + '턴 (호감 소모).');
       button.setAttribute('aria-describedby', note.id);
-      button.onclick = () => this.issue({ ...parties, type: 'CLOSE_BRANCH' }, 'Expelled ' + def.name + '’s opening World Bank branch.', 'dip-receipt');
+      button.onclick = () => this.issue({ ...parties, type: 'CLOSE_BRANCH' }, '추방 완료: ' + def.name + '의 개설 중인 세계 은행 지점.', 'dip-receipt');
       row.append(button, note);
       byId('dip-envoys').append(row);
     }
@@ -446,12 +446,12 @@ export class DiplomacyScreen {
       const vetoBlocked = vetoUnBlock(state, human.id, rival.id);
       const row = document.createElement('div'), button = document.createElement('button'), note = document.createElement('small');
       button.id = 'dip-veto_un'; button.className = 'hud-btn'; button.type = 'button';
-      button.textContent = 'Veto UN Assembly';
+      button.textContent = 'UN 총회 거부';
       button.disabled = !!vetoBlocked;
       note.id = button.id + '-note';
-      note.textContent = vetoBlocked ?? ('Delay ' + def.name + '’s UN vote by ' + BALANCE.culture.vetoDelayTurns + ' turns (requires an allied court).');
+      note.textContent = vetoBlocked ?? ('지연: ' + def.name + '의 UN 투표 ' + BALANCE.culture.vetoDelayTurns + '턴 (동맹 궁정 필요).');
       button.setAttribute('aria-describedby', note.id);
-      button.onclick = () => this.issue({ ...parties, type: 'VETO_UN' }, 'Vetoed ' + def.name + '’s UN Assembly vote.', 'dip-receipt');
+      button.onclick = () => this.issue({ ...parties, type: 'VETO_UN' }, '거부 완료: ' + def.name + '의 UN 총회 투표.', 'dip-receipt');
       row.append(button, note);
       byId('dip-envoys').append(row);
     }
@@ -463,22 +463,22 @@ export class DiplomacyScreen {
     const peaceRefusal = war && !rivalIsHuman ? peaceBlock(state, human.id, rival.id, price) : undefined;
     treaty.hidden = false;
     treaty.disabled = war ? !!peaceRefusal : !allied && !canOfferAlliance(pair, state.turn);
-    treaty.textContent = war ? (price ? 'Offer ' + price + ' gold for peace' : 'Propose peace') : allied ? 'Dissolve alliance' : 'Offer alliance';
+    treaty.textContent = war ? (price ? '제안: ' + price + '금과 평화 교환' : '평화 제안') : allied ? '동맹 해소' : '동맹 제안';
     treaty.onclick = () => allied
-      ? this.issue({ ...parties, type: 'CANCEL_ALLIANCE' }, 'Alliance with ' + def.name + ' dissolved.', 'dip-war')
+      ? this.issue({ ...parties, type: 'CANCEL_ALLIANCE' }, '동맹: ' + def.name + ' 해소됨.', 'dip-war')
       : rivalIsHuman
       ? this.issue(
           { type: 'PROPOSE_DIPLOMACY', civId: human.id, recipientCivId: rival.id, kind: war ? 'peace' : 'alliance' },
-          (war ? 'Peace' : 'Alliance') + ' proposal sent to ' + def.name + '.',
+          (war ? 'Peace' : 'Alliance') + ' 제안 전송: ' + def.name + '.',
           'dip-war',
         )
       : this.issue(war ? { ...parties, type: 'OFFER_PEACE', ...(price && { gold: price }) } : { ...parties, type: 'OFFER_ALLIANCE' },
-          war ? 'Peace agreed with ' + def.name + (price ? ' for ' + price + ' gold.' : '.') : 'Alliance formed with ' + def.name + '.', 'dip-war');
-    byId('dip-treaty-note').textContent = war ? (peaceRefusal ?? (price ? verdict!.reason + ' Paying ends hostilities.' :
-      'Peace ends hostilities, reopens trade and reveals both sides’ cities.')) :
-      allied ? 'Allied courts share every city location and defend each other: if either is attacked, the other joins the war.' :
-      denounced ? 'An alliance must wait until turn ' + pair.denouncedUntil + '.' :
-      friends || deals.length ? 'Your courts can now sign an alliance and keep sharing city maps.' : 'Declare friendship or sign a supply agreement to unlock an alliance.';
+          war ? '평화 합의: ' + def.name + (price ? ' 대가 ' + price + '금.' : '.') : '동맹 체결: ' + def.name + '.', 'dip-war');
+    byId('dip-treaty-note').textContent = war ? (peaceRefusal ?? (price ? verdict!.reason + ' 지급 시 적대 행위가 끝납니다.' :
+      '평화는 적대 행위를 끝내고 교역을 재개하며 양측의 도시를 공개합니다.')) :
+      allied ? '동맹 궁정은 모든 도시 위치를 공유하고 서로를 방어합니다: 한쪽이 공격받으면 다른 쪽이 전쟁에 참전합니다.' :
+      denounced ? '동맹은 턴까지 기다려야 합니다: ' + pair.denouncedUntil + '.' :
+      friends || deals.length ? '이제 양 궁정은 동맹을 체결하고 도시 지도를 계속 공유할 수 있습니다.' : '동맹을 열려면 우호를 선언하거나 공급 협정에 서명하세요.';
     const settlement = byId('dip-settlement');
     const statedAim = pair.warAim;
     settlement.replaceChildren();
@@ -487,9 +487,9 @@ export class DiplomacyScreen {
         const subject = aimName(state,statedAim);
         if (rivalIsHuman) this.issue(
           {type:'PROPOSE_DIPLOMACY',civId:human.id,recipientCivId:rival.id,kind:'peace',settleAim:true},
-          'Peace proposal over ' + subject + ' sent to ' + def.name + '. Awaiting their response.', 'dip-receipt');
+          '평화 제안 전송(지급 금액 ' + subject + '): ' + def.name + ' 응답 대기 중.', 'dip-receipt');
         else this.issue({...parties,type:'OFFER_PEACE',settleAim:true},
-          'Peace signed with ' + def.name + ' over ' + subject + '.', 'dip-receipt');
+          '평화 협정 체결: ' + def.name + ', 지급 금액 ' + subject + '.', 'dip-receipt');
       }));
     }
     byId('dip-war').hidden = war;
@@ -498,26 +498,26 @@ export class DiplomacyScreen {
     const defenders = state.civs.filter(c => c.id !== rival.id && c.id !== human.id && c.templateId !== 'barbarians' &&
       !isEliminated(state, c) && relation(state, c.id, rival.id).status === 'alliance' &&
       relation(state, c.id, human.id).status !== 'alliance' && relation(state, c.id, human.id).status !== 'war');
-    byId('dip-war-terms').textContent = 'Declare war on ' + def.name + '? ' +
-      (pair.status === 'alliance' ? 'This betrays your alliance, and every court will remember it. ' : '') +
-      (defenders.length ? 'Their allies ' + defenders.map(c => CIVS_BY_ID[c.templateId]!.name).join(' and ') + ' will join the war against you. ' : '') +
-      (deals.length ? 'All ' + (deals.length === 1 ? 'trade with this court ends' : deals.length + ' trade agreements end') + ' immediately.' : 'Your units may attack each other immediately.');
+    byId('dip-war-terms').textContent = '선전포고: ' + def.name + '? ' +
+      (pair.status === 'alliance' ? '동맹에 대한 배신이며, 모든 궁정이 기억할 것입니다. ' : '') +
+      (defenders.length ? '그들의 동맹인 ' + defenders.map(c => CIVS_BY_ID[c.templateId]!.name).join('와(과) ') + '이(가) 당신에 대한 전쟁에 참전합니다. ' : '') +
+      (deals.length ? '모든 ' + (deals.length === 1 ? '이 궁정과의 교역 종료' : deals.length + '건의 교역 협정 종료') + ' 즉시.' : '양측 유닛이 즉시 서로를 공격할 수 있습니다.');
     byId('dip-confirm').onclick = () => {
       this.reviewWar(false);
-      this.issue({ ...parties, type: 'DECLARE_WAR' }, 'War declared on ' + def.name + '.', 'dip-treaty-action');
+      this.issue({ ...parties, type: 'DECLARE_WAR' }, '선전포고 완료: ' + def.name + '.', 'dip-treaty-action');
     };
     const aim = !war && !friends ? warAimOptions(state,human.id,rival.id)[0] : undefined;
     const aimText = byId('dip-aim-terms'), aimButton = byId<HTMLButtonElement>('dip-confirm-aim');
     aimText.hidden = aimButton.hidden = !aim;
     aimText.replaceChildren();
     if (aim) {
-      aimText.textContent = 'Recommended war aim: ' + aimTerms(state,aim,CIVS_BY_ID[human.templateId]!.name,true);
+      aimText.textContent = '권장 전쟁 목표: ' + aimTerms(state,aim,CIVS_BY_ID[human.templateId]!.name,true);
       const map = aimMapButton(state,human,rival.id,aim,locate);
       if (map) aimText.append(' ',map);
-      aimButton.textContent = 'Declare war for ' + aimName(state,aim);
+      aimButton.textContent = '선전포고 비용: ' + aimName(state,aim);
       aimButton.onclick = () => {
         this.reviewWar(false);
-        this.issue({...parties,type:'DECLARE_WAR',aim},'War declared on ' + def.name + ' for ' + aimName(state,aim) + '.', 'dip-treaty-action');
+        this.issue({...parties,type:'DECLARE_WAR',aim},'선전포고 완료: ' + def.name + ' 대가 ' + aimName(state,aim) + '.', 'dip-treaty-action');
       };
     }
     renderCourtRecord(pair,state,human,rival,this.history());
@@ -525,15 +525,15 @@ export class DiplomacyScreen {
       if (rivalIsHuman) {
         this.issue(
           { type: 'PROPOSE_DIPLOMACY', civId: human.id, recipientCivId: rival.id, kind: 'trade', terms },
-          'Trade proposal sent to ' + def.name + '.',
+          '교역 제안 전송: ' + def.name + '.',
           'dip-receipt',
         );
         return;
       }
       const offered = describeSide(terms.offer), requested = describeSide(terms.request);
-      const message = requested ? def.name + ' accepted the deal. ' +
-        [offered && 'You gave ' + offered + '.', 'You received ' + requested + '.'].filter(Boolean).join(' ') :
-        def.name + ' received your gift of ' + offered + '.';
+      const message = requested ? def.name + '이(가) 거래를 수락했습니다. ' +
+        [offered && '지급: ' + offered + '.', '수령: ' + requested + '.'].filter(Boolean).join(' ') :
+        def.name + '이(가) 당신의 선물을 받았습니다: ' + offered + '.';
       this.issue({ ...parties, type: 'TRADE_DEAL', ...terms }, message, 'dip-receipt');
     });
   }

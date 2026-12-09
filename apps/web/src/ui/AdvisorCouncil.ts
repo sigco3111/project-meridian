@@ -117,7 +117,7 @@ export class AdvisorCouncil {
         }
       }
     }
-    const message = event ? (event.victoryStage ? 'Victory goal reached · ' + event.body : event.title) : '';
+    const message = event ? (event.victoryStage ? '승리 목표 달성 · ' + event.body : event.title) : '';
     const key = 'meridian.council-read.' + this.campaignKey() + '.' + seat;
     const signature = event && JSON.stringify([event.turn,event.victoryPath,event.title,event.body]);
     if (signature && !this.receipts.has(key)) {
@@ -162,18 +162,18 @@ export class AdvisorCouncil {
     tradeoff.textContent = primary.tradeoff ?? '';
     tradeoff.hidden = !primary.tradeoff;
     const plan = document.querySelector<HTMLButtonElement>('#counsel-plan')!;
-    plan.textContent = 'View ' + name + ' plan';
+    plan.textContent = '보기: ' + name + ' 계획';
     plan.onclick = () => this.showPlan(primary.path,plan);
     this.reviewButton(document.querySelector<HTMLButtonElement>('#counsel-review')!,primary.action,state);
     this.alternative.hidden = !alternative;
     if (alternative) {
       const other = paths[alternative.path].name;
-      this.alternative.querySelector('summary')!.textContent = 'Consider ' + other + ' instead';
+      this.alternative.querySelector('summary')!.textContent = '고려: ' + other + ' (대신)';
       this.alternative.querySelector('p')!.textContent = [alternative.reason,alternative.nextStep,alternative.tradeoff].filter(Boolean).join(' ');
       this.reviewButton(this.alternative.querySelector<HTMLButtonElement>('#counsel-alternative-map')!,
         alternative.action?.kind === 'map' ? alternative.action : undefined,state);
       const link = this.alternative.querySelector<HTMLButtonElement>('.counsel-link')!;
-      link.textContent = 'View ' + other + ' plan';
+      link.textContent = '보기: ' + other + ' 계획';
       link.onclick = () => this.showPlan(alternative.path,link);
     }
   }
@@ -188,14 +188,14 @@ export class AdvisorCouncil {
     if (action.kind === 'map') {
       button.removeAttribute('aria-haspopup');
       button.setAttribute('aria-controls','app');
-      button.textContent = 'Show ' + state.cities[action.cityId]!.name + ' on map';
+      button.textContent = '지도에서 보기: ' + state.cities[action.cityId]!.name + '';
       button.onclick = () => { this.dialog.close(); this.review(action); };
     } else {
       if (action.kind === 'research') button.removeAttribute('aria-haspopup');
       else button.setAttribute('aria-haspopup','dialog');
       button.setAttribute('aria-controls',action.kind === 'research' ? 'map-orders' : 'city-modal');
-      button.textContent = action.kind === 'research' ? 'Review ' + TECHS_BY_ID[action.techId]!.name + ' research' :
-        'Review ' + (BUILDINGS_BY_ID[action.itemId] ?? UNITS_BY_ID[action.itemId])!.name + ' in ' + state.cities[action.cityId]!.name;
+      button.textContent = action.kind === 'research' ? '검토: ' + TECHS_BY_ID[action.techId]!.name + ' 연구' :
+        '검토: ' + (BUILDINGS_BY_ID[action.itemId] ?? UNITS_BY_ID[action.itemId])!.name + ' — 도시: ' + state.cities[action.cityId]!.name;
       button.onclick = () => {
         if (action.kind === 'research') this.dialog.close();
         this.review(action);
@@ -212,11 +212,11 @@ export class AdvisorCouncil {
     this.renderCounsel(state);
     const advice = councilBriefing(state)[this.office];
     this.dialog.querySelector('#council-turn')!.textContent =
-      eras[state.civs.find((c) => c.isHuman)!.era - 1] + ' · Turn ' + state.turn;
+      eras[state.civs.find((c) => c.isHuman)!.era - 1] + ' · 턴 ' + state.turn;
     for (const button of this.dialog.querySelectorAll<HTMLButtonElement>('[data-office]'))
       button.setAttribute('aria-pressed', String(button.dataset.office === this.office));
     const next = this.dialog.querySelector<HTMLButtonElement>('#advice-next')!;
-    next.textContent = this.office === 'attitude' ? 'Adjourn' : 'Next speaker';
+    next.textContent = this.office === 'attitude' ? '산회' : '다음 발언자';
     next.classList.toggle('hud-btn-primary', !advice.order);
     const reply = this.dialog.querySelector<HTMLElement>('#advice-reply')!;
     reply.hidden = !advice.reply;
@@ -236,7 +236,7 @@ export class AdvisorCouncil {
           const rejection = events?.find((e) => e.type === 'COMMAND_REJECTED');
           receipt.textContent =
             rejection?.reason ??
-            (events?.length ? 'Order issued · ' + order.label : 'No order issued.');
+            (events?.length ? '명령 하달 · ' + order.label : '하달된 명령이 없습니다.');
           next.focus();
         }
       : null;

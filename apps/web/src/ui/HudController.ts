@@ -199,10 +199,10 @@ export class HudController {
       actions.onLoyaltySurvey(target.id);
       const key=document.getElementById('loyalty-key')!;
       key.hidden=false;
-      document.getElementById('loyalty-map-title')!.textContent='Claims around '+target.name;
+      document.getElementById('loyalty-map-title')!.textContent='주변의 영유 주장: '+target.name;
       document.getElementById('loyalty-map-claims')!.replaceChildren(...frontierClaims(this.state,target).map(g=>{
         const li = document.createElement('li');
-        const name = !g.source && g.nation ? g.nation + ' · unidentified' : g.name;
+        const name = !g.source && g.nation ? g.nation + ' · 미확인' : g.name;
         li.textContent = g.mark + ' · ' + name + ' (' + g.plots.length + ')';
         return li;
       }));
@@ -303,9 +303,9 @@ export class HudController {
     const choices: TurnChoice[] = [];
     if (!this.human.activeTechId && Object.values(this.state.cities).some(c => c.ownerCivId === this.human.id)) {
       const count = getAvailableTechs(this.state, this.human.id).length;
-      if (count) choices.push({ icon: 'science', label: 'Choose research',
-        detail: this.state.turn === 1 ? 'Choose a discovery for your cities to study each turn.' :
-            count === 1 ? '1 technology available' : count + ' technologies available',
+      if (count) choices.push({ icon: 'science', label: '연구 선택',
+        detail: this.state.turn === 1 ? '도시들이 매 턴 연구할 발견을 선택하세요.' :
+            count === 1 ? '가능한 기술 1개' : count + '개 기술 가능',
         visit: () => this.mapOrders.openResearch(opener, {afterStart: fromTurnHub ? () => {
           const next = this.pendingChoices(true)[0];
           if (next?.icon === 'production') next.visit();
@@ -314,13 +314,13 @@ export class HudController {
     for (const city of Object.values(this.state.cities)) {
       if (city.ownerCivId !== this.human.id) continue;
       if (city.pendingImprovements && growthPlots(this.state, city).length) {
-        choices.push({ icon: 'food', label: 'Choose a tile improvement', detail: city.name, visit: () => {
+        choices.push({ icon: 'food', label: '타일 개선 선택', detail: city.name, visit: () => {
           this.actions.onSelectUnit(null, city.pos);
           this.cities.open(city.id, 'improvements');
         } });
       }
       if (city.productionQueue.length) continue;
-      choices.push({ icon: 'production', label: 'Choose production', detail: city.name, visit: () => this.openCityModal(city.id, opener) });
+      choices.push({ icon: 'production', label: '생산 선택', detail: city.name, visit: () => this.openCityModal(city.id, opener) });
     }
     return choices;
   }
@@ -331,10 +331,10 @@ export class HudController {
       if (city.ownerCivId !== this.human.id) continue;
       const order = city.productionQueue[0];
       if (order && missingSupply(this.state, this.human.id, order).length)
-        choices.push({ icon: 'production', label: orderName(order) + ' needs supply', detail: city.name,
+        choices.push({ icon: 'production', label: orderName(order) + ' 공급 필요', detail: city.name,
           visit: () => this.openCityModal(city.id) });
       if ((city.caravans ?? 0) > (city.tradeRoutes?.length ?? 0) && caravanDestinations(this.state, city).length)
-        choices.push({ icon: 'gold', label: 'Assign caravan', detail: city.name, visit: () => {
+        choices.push({ icon: 'gold', label: '상인 배정', detail: city.name, visit: () => {
           this.actions.onSelectUnit(null, city.pos);
           this.cities.open(city.id, 'trade');
         } });
@@ -355,8 +355,8 @@ export class HudController {
     const choices = this.pendingChoices();
     if (review) {
       const ready = Object.values(this.state.units).filter(u => u.ownerCivId === this.human.id && awaitsOrders(u));
-      if (ready.length) choices.push({ icon: 'movement', label: 'Review units',
-        detail: ready.length + (ready.length === 1 ? ' unit awaits orders.' : ' units await orders.'),
+      if (ready.length) choices.push({ icon: 'movement', label: '유닛 검토',
+        detail: ready.length + (ready.length === 1 ? '개 유닛이 명령을 기다립니다.' : '개 유닛이 명령을 기다립니다.'),
         visit: () => {
           this.decisions.close();
           this.actions.onSelectUnit(ready[0]!.id, ready[0]!.pos);
@@ -366,7 +366,7 @@ export class HudController {
       const section = document.createElement('section');
       section.id = 'decision-recap';
       const heading = document.createElement('h3');
-      heading.textContent = this.state.turn === 1 ? 'Before your first turn' : 'Since your last turn';
+      heading.textContent = this.state.turn === 1 ? '첫 턴 전에' : '지난 턴 이후';
       section.append(heading);
       for (const entry of recap.slice().reverse()) {
         const details = document.createElement('details'), title = document.createElement('summary'), body = document.createElement('p');
@@ -388,7 +388,7 @@ export class HudController {
     report.ontoggle = null;
     if (!report.hidden) {
       const entries = recentReports(this.actions.history(), this.state.turn);
-      report.querySelector('summary')!.textContent = 'Turn report · ' + entries.length + (entries.length === 1 ? ' event' : ' events');
+      report.querySelector('summary')!.textContent = '턴 보고 · ' + entries.length + (entries.length === 1 ? '건' : '건');
       report.ontoggle = () => {
         if (report.open) {
           this.council.updateNews(true);
@@ -400,7 +400,7 @@ export class HudController {
       };
     }
 
-    document.getElementById('decision-turn')!.textContent = 'Turn ' + this.state.turn;
+    document.getElementById('decision-turn')!.textContent = '턴 ' + this.state.turn;
     const list = document.getElementById('decision-list')!;
     const row = (choice: TurnChoice) => {
       const button = document.createElement('button');
@@ -413,14 +413,14 @@ export class HudController {
     };
     list.replaceChildren(...choices.map(row));
     if (review) {
-      if (!choices.length) list.textContent = 'All orders given.';
+      if (!choices.length) list.textContent = '모든 명령 완료.';
       const optional = this.optionalCityOrders();
       const offers = this.diplomacy.actionableOffers.length;
-      if (offers) optional.unshift({ icon: 'diplomacy', label: 'Open diplomacy inbox',
-        detail: offers + (offers === 1 ? ' proposal waiting' : ' proposals waiting'), visit: () => this.inboxBtn.click() });
+      if (offers) optional.unshift({ icon: 'diplomacy', label: '외교 수신함 열기',
+        detail: offers + (offers === 1 ? '건의 제안 대기 중' : '건의 제안 대기 중'), visit: () => this.inboxBtn.click() });
       if (optional.length) {
         const heading = document.createElement('h3');
-        heading.textContent = 'Optional this turn';
+        heading.textContent = '이번 턴 선택 사항';
         list.append(heading, ...optional.map(row));
       }
     }
@@ -446,7 +446,7 @@ export class HudController {
     const cities = Object.values(this.state.cities).filter(city => city.ownerCivId === this.human.id);
     if (cityBtn) {
       cityBtn.hidden = !cities.length;
-      cityBtn.textContent = 'Cities (' + cities.length + ')';
+      cityBtn.textContent = '도시 (' + cities.length + ')';
       cityBtn.onclick = () => this.cityOverview.open();
     }
     this.victory.addRivalAlerts(nav);
@@ -463,7 +463,7 @@ export class HudController {
         icon.src = '/assets/ui/actions/frames/attack.png';
         icon.alt = '';
         const text = document.createElement('span');
-        text.textContent = 'At war with ' + CIVS_BY_ID[rival.templateId]!.name;
+        text.textContent = '전쟁 중: ' + CIVS_BY_ID[rival.templateId]!.name;
         alert.append(icon, text);
         alert.onclick = () => {
           this.victory.close();
@@ -489,17 +489,17 @@ export class HudController {
     const refits = unitUpgradeRoster(this.state, this.human.id);
     if (refits.length) {
       const ready = refits.filter(order => !order.reason).length;
-      const button = add(ready ? 'Unit upgrades · ' + ready + ' ready' : 'Review unit upgrades', this.actions.onReviewUpgrades);
+      const button = add(ready ? '유닛 업그레이드 · ' + ready + ' 대기' : '유닛 업그레이드 검토', this.actions.onReviewUpgrades);
       button.setAttribute('aria-haspopup','dialog');
       button.id = 'btn-review-upgrades';
       button.setAttribute('aria-controls','era-dispatch');
     }
     for (const choice of this.pendingChoices())
-      add(choice.icon === 'science' ? 'Choose tech' : choice.detail +
-        (choice.icon === 'food' ? ' · Choose improvement' : ' · City idle'), choice.visit);
+      add(choice.icon === 'science' ? '기술 선택' : choice.detail +
+        (choice.icon === 'food' ? ' · 개선 선택' : ' · 도시 유휴'), choice.visit);
     for (const city of cities) {
       const loss=cityOutlook(this.state,city).loss;
-      if (loss || city.loyalty<100) add(city.name + (loss ? ' · Loyalty falling' : ' · Loyalty '+city.loyalty+'/100'), () => {
+      if (loss || city.loyalty<100) add(city.name + (loss ? ' · 충성심 하락' : ' · 충성심 '+city.loyalty+'/100'), () => {
         this.actions.onSelectUnit(null,city.pos);this.cities.open(city.id,'loyalty');
       });
     }
@@ -519,7 +519,7 @@ export class HudController {
       const size = (stacks.get(key) ?? 0) + 1;
       stacks.set(key, size);
       if (size === 3)
-        add(UNITS_BY_ID[u.typeId]!.name + ' · Army ready to merge', () =>
+        add(UNITS_BY_ID[u.typeId]!.name + ' · 군단 편성 가능', () =>
           this.actions.onSelectUnit(u.id, u.pos),
         );
     }
@@ -539,7 +539,7 @@ export class HudController {
     this.forcesEl.textContent = info?.forces ?? '';
     if (!info) {
       this.coordEl.textContent = '(—, —)';
-      this.terrainEl.textContent = 'Uncharted';
+      this.terrainEl.textContent = '미탐험';
       this.yieldsEl.textContent = '—';
       delete this.yieldsEl.dataset.values;
       this.featureRowEl.classList.add('hidden');
@@ -570,13 +570,13 @@ export class HudController {
     if (!readout) return;
     const {odds, context} = readout;
     const chance = odds.shot?.hitProbability ?? odds.winProbability;
-    document.getElementById('combat-chance-label')!.textContent = odds.shot ? 'Chance to hit' : 'Chance to win';
+    document.getElementById('combat-chance-label')!.textContent = odds.shot ? '명중률' : '승률';
     const shotLine = document.getElementById('combat-shot')!;
     shotLine.hidden = !odds.shot;
-    if (odds.shot) shotLine.textContent = 'On hit: −' + odds.shot.damage + ' HP' +
-      (odds.shot.damage === odds.defenderHp ? (odds.siteOwnerId ? ' · Opens site to capture' : ' · Lethal') : '') + ' · No retaliation';
+    if (odds.shot) shotLine.textContent = '명중 시 −' + odds.shot.damage + ' 체력' +
+      (odds.shot.damage === odds.defenderHp ? (odds.siteOwnerId ? ' · 점령 가능 상태로 전환' : ' · 치명적') : '') + ' · 반격 없음';
     this.fireButton.hidden = !odds.shot || !readout.inRange;
-    this.fireButton.textContent = readout.surpriseWarOn ? 'Review surprise attack' : 'Fire shot';
+    this.fireButton.textContent = readout.surpriseWarOn ? '기습 공격 검토' : '발사';
     this.fireButton.onclick = this.fireButton.hidden ? null : () => {
       if (this.selectedUnitId === odds.attackerId)
         this.actions.dispatch({type:'ATTACK_TILE', attackerId:odds.attackerId, target:readout.target,
@@ -587,7 +587,7 @@ export class HudController {
     this.combatContext.hidden = !context;
     this.combatAtkName.textContent = odds.attackerName;
     this.combatAtkStr.textContent = odds.terrain ? String(odds.attackerEffective) : '—';
-    this.combatDefName.textContent = odds.defenderName + (odds.siteOwnerId ? ' · ' + odds.defenderHp + ' HP' : '');
+    this.combatDefName.textContent = odds.defenderName + (odds.siteOwnerId ? ' · ' + odds.defenderHp + ' 체력' : '');
     this.combatDefStr.textContent = odds.terrain ? String(odds.defenderEffective) : '—';
     const ground = odds.terrain;
     this.combatGroundArt.hidden = !ground;
@@ -599,21 +599,21 @@ export class HudController {
 
   updateMoveMode(mode: MoveMode, hasTargets = false): void {
     this.attackBtn.setAttribute('aria-pressed', String(mode === 'attack'));
-    this.moveBtn.dataset.tip = mode === 'group' ? 'Stop choosing a destination for these units.' :
-      mode === 'unit' ? 'Choose a highlighted tile to move this turn, or a farther tile for a multi-turn march.' :
-      'Show where this unit can move this turn. Choose a farther tile and it will keep moving toward it on later turns.';
+    this.moveBtn.dataset.tip = mode === 'group' ? '이 유닛들의 목적지 선택을 중단합니다.' :
+      mode === 'unit' ? '강조된 타일을 골라 이번 턴에 이동하거나, 더 먼 타일을 골라 여러 턴 행군하세요.' :
+      '이 유닛이 이번 턴에 이동할 수 있는 곳을 표시합니다. 더 먼 타일을 고르면 이후 턴에도 계속 이동합니다.';
     this.moveBtn.setAttribute('aria-pressed', String(mode === 'unit' || mode === 'group'));
     this.moveBtn.replaceChildren(mode === 'group' ? medal('actions', 'move_stack') : medal('tactical', 'path_dest_move'),
-      mode === 'group' ? 'Cancel group move' : mode === 'unit' ? 'Choose destination…' : 'Move');
+      mode === 'group' ? '집단 이동 취소' : mode === 'unit' ? '목적지 선택…' : '이동');
     const unit = this.selectedUnitId && this.state.units[this.selectedUnitId];
     if (unit) this.unitPositionEl.textContent = mode === 'group'
-      ? `Choose a destination for ${getMoveGroup(this.state, unit).length} units`
-      : mode === 'attack' ? (hasTargets ? 'Choose a red enemy target' : 'No visible enemies in range') :
-        `Tile (${unit.pos.x}, ${unit.pos.y})`;
+      ? `${getMoveGroup(this.state, unit).length}기 유닛의 목적지를 고르세요`
+      : mode === 'attack' ? (hasTargets ? '붉은 적 목표 선택' : '사거리 안에 보이는 적 없음') :
+        `타일 (${unit.pos.x}, ${unit.pos.y})`;
   }
 
   updateZoom(zoom: number, strategic: boolean): void {
-    this.zoomEl.textContent = `${strategic ? 'Strategic · ' : ''}${zoom.toFixed(2)}x`;
+    this.zoomEl.textContent = `${strategic ? '전략 · ' : ''}${zoom.toFixed(2)}x`;
   }
 
   setBusy(busy: boolean) {
@@ -638,16 +638,16 @@ export class HudController {
   private showEventToast(events: SimEvent[], before: GameState): void {
     for (const ev of events) {
       if (ev.type === 'LOYALTY_CHANGED' && ev.loss > 0)
-        this.showToast(this.state.cities[ev.cityId]!.name + ' · Loyalty falling');
+        this.showToast(this.state.cities[ev.cityId]!.name + ' · 충성심 하락');
       else if (ev.type === 'RESEARCH_INSIGHT' && ev.civId === this.human.id)
-        this.showToast(TECHS_BY_ID[ev.techId]!.name + ' insight · ' + ev.amount + ' science saved');
+        this.showToast(TECHS_BY_ID[ev.techId]!.name + ' 통찰 · ' + ev.amount + ' 과학 저장');
       else if (ev.type === 'RANGED_ATTACK_RESOLVED') {
         const sides = playerCombatants(before, ev, this.human.id);
         if (sides) {
-          const atkName = (sides.attacking ? 'Your ' : 'Enemy ') + sides.attacker;
-          const defName = (sides.attacking ? 'enemy ' : 'your ') + sides.defender;
+          const atkName = (sides.attacking ? '아군 ' : '적 ') + sides.attacker;
+          const defName = (sides.attacking ? '적 ' : '아군 ') + sides.defender;
           const outcome = ev.damage
-            ? `${atkName} hit ${defName} for −${ev.damage} HP${ev.defenderHpAfter ? ` (${ev.defenderHpAfter} left)` : ev.siteOwnerId ? ' · Ready for occupation' : ' · Defeated'}`
+            ? `${atkName} hit ${defName} for −${ev.damage} HP${ev.defenderHpAfter ? ` (${ev.defenderHpAfter} left)` : ev.siteOwnerId ? ' · 점령 준비 완료' : ' · 격파됨'}`
             : `${atkName} missed ${defName}`;
           this.showToast(outcome + ' · ' + combatGround(ev.terrain).summary, 5500);
         }
@@ -662,40 +662,40 @@ export class HudController {
             : undefined;
         const hp = survivor ? ` (${survivor.hp}/${survivor.maxHp} HP)` : '';
         const result = ev.withdrew
-          ? `${atkName} withdrew from ${defName}${hp}`
+          ? `${atkName}이(가) ${defName}에게서 후퇴${hp}`
           : attacking
             ? ev.attackerWon
               ? `${atkName} defeated ${defName}${hp}`
-              : `${atkName} was defeated by ${defName}${hp}`
+              : `${atkName}이(가) ${defName}에게 패배${hp}`
             : ev.attackerWon
-              ? `${defName} was defeated by ${atkName}${hp}`
+              ? `${defName}이(가) ${atkName}에게 패배${hp}`
               : `${defName} repelled ${atkName}${hp}`;
-        const subject = ev.withdrew && !attacking ? 'Enemy ' : 'Your ';
+        const subject = ev.withdrew && !attacking ? '적 ' : '아군 ';
         this.showToast(subject + result + ' · ' + combatGround(ev.terrain).summary, 5500);
       } else if (ev.type === 'UNIT_PURCHASED' && this.state.units[ev.unitId]?.ownerCivId === this.human.id) {
         const name = UNITS_BY_ID[this.state.units[ev.unitId]!.typeId]!.name;
-        this.cities.showPurchase(ev.cityId, name + ' purchased for ' + ev.costGold + ' gold.');
+        this.cities.showPurchase(ev.cityId, name + ' 구매, 비용 ' + ev.costGold + ' 금.');
       } else if (ev.type === 'UNIT_UPGRADED' && this.state.units[ev.unitId]?.ownerCivId === this.human.id) {
-        this.showToast(UNITS_BY_ID[ev.fromTypeId]!.name + ' upgraded to ' + UNITS_BY_ID[ev.toTypeId]!.name);
+        this.showToast(UNITS_BY_ID[ev.fromTypeId]!.name + ' 업그레이드 → ' + UNITS_BY_ID[ev.toTypeId]!.name);
       } else if (ev.type === 'UNIT_REST_CHANGED') {
         const unit = this.state.units[ev.unitId];
         if (unit?.ownerCivId === this.human.id) {
           const name = UNITS_BY_ID[unit.typeId]!.name;
-          if (ev.resting) this.showToast(`${name} resting until healed`);
-          else if (unit.hp === unit.maxHp) this.showToast(`${name} fully healed`);
+          if (ev.resting) this.showToast(`${name} 치유될 때까지 휴식 중`);
+          else if (unit.hp === unit.maxHp) this.showToast(`${name} 완전 회복`);
         }
       } else if (ev.type === 'AUTO_EXPLORE_CHANGED' && this.state.units[ev.unitId]?.ownerCivId === this.human.id) {
         const notes = {
-          started: 'Scout is auto-exploring',
-          cancelled: 'Scout is back under your control',
-          danger: 'Scout stopped exploring · Enemy nearby',
-          complete: 'Scout stopped exploring · No safe route to uncharted ground',
+          started: '정찰병이 자동 탐험 중',
+          cancelled: '정찰병이 다시 당신의 지휘 아래에 있습니다',
+          danger: '정찰병 탐험 중단 · 근처에 적',
+          complete: '정찰병 탐험 중단 · 미탐험 지역으로 가는 안전한 경로 없음',
         };
         this.showToast(notes[ev.status]);
       } else if (ev.type === 'MOVE_ORDER_CHANGED' && !events.some(e => e.type === 'RALLY_ORDERED')) {
         const unit = this.state.units[ev.unitId];
         if (unit?.ownerCivId === this.human.id) {
-          const notes = {queued:'Route queued', cancelled:'Route cancelled', blocked:'Route blocked', arrived:'Arrived'};
+          const notes = {queued:'경로 등록됨', cancelled:'경로 취소됨', blocked:'경로 차단됨', arrived:'도착'};
           this.showToast(UNITS_BY_ID[unit.typeId]!.name + ' · ' + notes[ev.status]);
         }
       } else if (ev.type === 'COMMAND_REJECTED') {
@@ -780,16 +780,16 @@ export class HudController {
     const human = this.human;
     const pendingOffers = this.diplomacy.actionableOffers.length;
     this.inboxBtn.hidden = pendingOffers === 0;
-    const noun = pendingOffers === 1 ? 'proposal' : 'proposals';
+    const noun = '제안';
     this.inboxBtn.querySelector('strong')!.textContent = String(pendingOffers);
-    this.inboxBtn.querySelector('span')!.textContent = 'diplomatic ' + noun;
-    this.inboxBtn.setAttribute('aria-label', `Diplomacy inbox, ${pendingOffers} incoming ${noun}`);
+    this.inboxBtn.querySelector('span')!.textContent = '외교 ' + noun;
+    this.inboxBtn.setAttribute('aria-label', `외교 수신함, 받은 ${noun} ${pendingOffers}건`);
     const dipBtn = document.getElementById('btn-diplomacy');
     if (dipBtn) {
       dipBtn.dataset.pending = pendingOffers > 0 ? String(pendingOffers) : '';
       dipBtn.setAttribute(
         'aria-label',
-        pendingOffers > 0 ? `Diplomacy (${pendingOffers} incoming ${noun})` : 'Diplomacy',
+        pendingOffers > 0 ? `외교 (받은 ${noun} ${pendingOffers}건)` : '외교',
       );
     }
     this.turnEl.textContent = String(this.state.turn);
@@ -805,7 +805,7 @@ export class HudController {
     if (this.techBtn.dataset.sig !== techSig) {
       this.techBtn.dataset.sig = techSig;
       this.techBtn.nextElementSibling?.remove();
-      this.techBtn.dataset.tip = 'Choose what to research next. Your cities earn science toward it each turn.';
+      this.techBtn.dataset.tip = '다음에 연구할 것을 선택하세요. 도시들이 매 턴 그쪽으로 과학을 얻습니다.';
       if (human.activeTechId) {
         const tech = TECHS_BY_ID[human.activeTechId];
         this.techBtn.replaceChildren(
@@ -815,13 +815,13 @@ export class HudController {
         if (tech) {
           const remaining = Math.max(0, techCost - human.techProgress);
           const turns = Math.max(1, Math.ceil(remaining / income.science));
-          this.techBtn.dataset.tip = tech.name + ' needs ' + remaining + ' more science. ' + (income.science > 0
-            ? 'About ' + turns + (turns === 1 ? ' turn' : ' turns') + ' at your current rate.'
-            : 'Your cities currently produce no science per turn.');
+          this.techBtn.dataset.tip = tech.name + ' 필요: ' + remaining + ' 과학. ' + (income.science > 0
+            ? '약 ' + turns + (turns === 1 ? ' 턴' : ' 턴') + ' (현재 속도 기준).'
+            : '현재 도시들이 턴당 과학을 생산하지 않습니다.');
           this.techBtn.after(codexBook('techs/' + tech.id));
         }
       } else {
-        this.techBtn.replaceChildren(medal('codex', 'cat_techs'), 'Research');
+        this.techBtn.replaceChildren(medal('codex', 'cat_techs'), '연구');
       }
     }
 
@@ -837,21 +837,21 @@ export class HudController {
     const choices = active ? this.pendingChoices(true) : [];
     const ready = active ? Object.values(this.state.units).filter(u => u.ownerCivId === this.human.id && awaitsOrders(u)) : [];
     const count = choices.length + ready.length;
-    const remaining = count + (count === 1 ? ' action remaining' : ' actions remaining');
+    const remaining = count + (count === 1 ? ' 남은 행동' : ' 남은 행동');
     const review = document.querySelector<HTMLButtonElement>('#btn-review-orders')!;
     review.disabled = !active;
-    review.setAttribute('aria-label', 'Review orders, ' + remaining);
+    review.setAttribute('aria-label', '명령 검토, ' + remaining);
     const badge = document.getElementById('turn-order-count')!;
     badge.hidden = !count;
     badge.textContent = String(count);
 
-    let label = active ? 'End Turn' : this.state.winner ? 'Game over' : 'Please wait';
+    let label = active ? '턴 종료' : this.state.winner ? '게임 종료' : '잠시 기다려 주세요';
     let subject = '';
     let picture = art('actions', 'end_turn');
     let visit = () => this.finishTurn();
     const choice = choices[0];
     if (choice) {
-      label = choice.icon === 'food' ? 'Improve a tile' : choice.label;
+      label = choice.icon === 'food' ? '타일 개선' : choice.label;
       subject = choice.icon === 'science' ? '' : choice.detail;
       picture = art('icons', choice.icon);
       visit = choice.visit;
@@ -859,8 +859,8 @@ export class HudController {
       const settler = foundingSettler(this.state);
       const founding = settler && awaitsOrders(settler) ? settler : undefined;
       const unit = founding ?? nextReadyUnit(this.state, this.selectedUnitId)!;
-      label = founding ? 'Settle capital' : 'Give orders';
-      subject = UNITS_BY_ID[unit.typeId]!.name + (unit.isArmy ? ' Army' : '');
+      label = founding ? '수도 건설' : '명령 내리기';
+      subject = UNITS_BY_ID[unit.typeId]!.name + (unit.isArmy ? ' 군단' : '');
       picture = founding ? art('actions', 'found_city') : unitPortrait(unit.typeId, unit.isArmy);
       visit = () => {
         this.actions.onSelectUnit(unit.id, unit.pos);
@@ -891,31 +891,31 @@ export class HudController {
     const def = UNITS_BY_ID[unit.typeId];
     const afloat = isCoastEmbarked(this.state, unit);
     const status = unitStatus(unit);
-    this.unitStatusEl.textContent = status === 'Ready' ? 'Ready for orders' : status;
-    if (afloat) this.unitStatusEl.textContent = 'Coastal passage · ' + status;
+    this.unitStatusEl.textContent = status === 'Ready' ? '명령 대기' : status;
+    if (afloat) this.unitStatusEl.textContent = '연안 항해 · ' + status;
     const upgrade = unitUpgrade(this.state, unit);
     document.getElementById('unit-upgrade')!.hidden = !upgrade;
     if (upgrade) {
       this.upgradeBtn.querySelector('img')!.src = unitPortrait(upgrade.target.id, unit.isArmy);
-      this.upgradeBtn.querySelector('span')!.textContent = 'Upgrade to ' + upgrade.target.name + ' · ' + upgrade.costGold + ' gold';
+      this.upgradeBtn.querySelector('span')!.textContent = '업그레이드: ' + upgrade.target.name + ' · ' + upgrade.costGold + ' 금';
       this.upgradeBtn.disabled = !!upgrade.reason;
-      document.getElementById('upgrade-note')!.textContent = upgrade.reason || describeRefit(def!,upgrade.target,unit.isArmy) + '. Uses remaining movement.';
+      document.getElementById('upgrade-note')!.textContent = upgrade.reason || describeRefit(def!,upgrade.target,unit.isArmy) + '. 남은 이동력을 소모합니다.';
       this.upgradeBtn.onclick = () => this.actions.dispatch({ type: 'UPGRADE_UNIT', unitId: unit.id, targetTypeId: upgrade.target.id });
     }
     this.cancelRoute.hidden = !unit.march;
     if (unit.march) {
       const target = unit.march.path[unit.march.path.length - 1]!;
-      this.unitStatusEl.textContent = (afloat ? 'Sailing' : 'Marching') + ` to (${target.x}, ${target.y})`;
+      this.unitStatusEl.textContent = (afloat ? '항해 중' : '행군 중') + ` → (${target.x}, ${target.y})`;
     }
-    this.unitPositionEl.textContent = `Tile (${unit.pos.x}, ${unit.pos.y})`;
+    this.unitPositionEl.textContent = `타일 (${unit.pos.x}, ${unit.pos.y})`;
     const unitLabelSig = `${unit.typeId}:${unit.isArmy ? 1 : 0}`;
     if (this.unitNameEl.dataset.sig !== unitLabelSig) {
       this.unitNameEl.dataset.sig = unitLabelSig;
       this.unitThumb.src = unitPortrait(unit.typeId, unit.isArmy);
       this.unitThumb.alt = '';
-      this.unitNameEl.replaceChildren(codexLink('units/' + unit.typeId, (def?.name ?? unit.typeId) + (unit.isArmy ? ' Army' : '')));
+      this.unitNameEl.replaceChildren(codexLink('units/' + unit.typeId, (def?.name ?? unit.typeId) + (unit.isArmy ? ' 군단' : '')));
     }
-    this.unitStatsEl.textContent = `HP ${unit.hp}/${unit.maxHp} • Moves ${Number(unit.movesLeft.toFixed(2))} • Attack ${def?.attack ?? 0} / Defense ${def?.defense ?? 0}`;
+    this.unitStatsEl.textContent = `체력 ${unit.hp}/${unit.maxHp} • 이동 ${Number(unit.movesLeft.toFixed(2))} • 공격 ${def?.attack ?? 0} / 방어 ${def?.defense ?? 0}`;
 
     const stack = Object.values(this.state.units).filter(
       (u) => u.ownerCivId === unit.ownerCivId && u.pos.x === unit.pos.x && u.pos.y === unit.pos.y,
@@ -928,15 +928,15 @@ export class HudController {
     let instruction = site?.description ?? '';
     if (def?.domain === 'naval') {
       const research = oceanResearch(this.human);
-      instruction = research ? 'Sail along the coast. ' + research + '.' :
-        capacity ? (unit.cargoUnitIds.length ? 'Cross open ocean with your passengers. Open Cargo to select a unit for landing.' :
-          'This ship can cross open ocean. Select a nearby land unit and choose Board to take it along.') : '';
-    } else if (afloat) instruction = 'This unit can sail along the coast. Board a transport to cross open ocean.';
+      instruction = research ? '해안을 따라 항해하세요. ' + research + '.' :
+        capacity ? (unit.cargoUnitIds.length ? '승객을 태우고 대양을 건너세요. 화물칸을 열어 상륙시킬 유닛을 선택하세요.' :
+          '이 배는 대양을 건널 수 있습니다. 가까운 육상 유닛을 선택하고 승선을 눌러 태우세요.') : '';
+    } else if (afloat) instruction = '이 유닛은 해안을 따라 항해할 수 있습니다. 대양을 건너려면 수송선에 승선하세요.';
     note.hidden = !instruction;
     if (note.textContent !== instruction) note.textContent = instruction;
     this.stackTrigger.hidden = !capacity && stack.length < 2;
-    this.stackTrigger.textContent = capacity ? `Cargo · ${unit.cargoUnitIds.length}/${capacity}` : `${stack.length} units here`;
-    document.getElementById('stack-title')!.textContent = capacity ? def!.name + ' cargo' : 'Units on this tile';
+    this.stackTrigger.textContent = capacity ? `Cargo · ${unit.cargoUnitIds.length}/${capacity}` : `이곳의 유닛 ${stack.length}기`;
+    document.getElementById('stack-title')!.textContent = capacity ? def!.name + ' 적재' : '이 타일의 유닛';
     this.stackTabsEl.replaceChildren();
     this.moveGroupBtn.hidden = true;
     if (stack.length > 1) {
@@ -950,7 +950,7 @@ export class HudController {
         const name = UNITS_BY_ID[u.typeId]?.name ?? u.typeId;
         const detail = document.createElement('small');
         detail.textContent = `${unitStatus(u)} · ${u.hp}/${u.maxHp} HP`;
-        row.append(portrait, name + (u.isArmy ? ' Army' : ''), detail);
+        row.append(portrait, name + (u.isArmy ? ' 군단' : ''), detail);
         row.onclick = () => {
           this.roster.hidePopover();
           this.actions.onSelectUnit(u.id);
@@ -965,10 +965,10 @@ export class HudController {
       const count = group.length;
       const combatCount = group.filter((u) => isCombatUnit(u.typeId)).length;
       this.moveGroupBtn.hidden = count < 2 || combatCount > 1;
-      this.moveGroupBtn.querySelector('span')!.textContent = `Move ${count} units together`;
+      this.moveGroupBtn.querySelector('span')!.textContent = `${count}기 함께 이동`;
     }
     if (capacity) {
-      if (!unit.cargoUnitIds.length) this.stackTabsEl.append('No passengers aboard.');
+      if (!unit.cargoUnitIds.length) this.stackTabsEl.append('탑승한 승객이 없습니다.');
       for (const passenger of Object.values(this.state.units)) {
         if (!canEmbark(this.state, passenger, unit)) continue;
         const load = document.createElement('button');
@@ -978,21 +978,21 @@ export class HudController {
         portrait.alt = '';
         const location = document.createElement('small');
         location.textContent = `(${passenger.pos.x}, ${passenger.pos.y})`;
-        load.append(portrait, 'Load ' + UNITS_BY_ID[passenger.typeId]!.name + (passenger.isArmy ? ' Army' : ''), location);
+        load.append(portrait, '적재: ' + UNITS_BY_ID[passenger.typeId]!.name + (passenger.isArmy ? ' 군단' : ''), location);
         load.onclick = () => {
           this.actions.dispatch({type:'EMBARK', unitId:passenger.id, shipId:unit.id});
           this.stackTrigger.focus();
         };
         this.stackTabsEl.append(load);
       }
-      if (this.stackTabsEl.childElementCount === 0) this.stackTabsEl.append(' Bring a land unit with movement left alongside to board.');
+      if (this.stackTabsEl.childElementCount === 0) this.stackTabsEl.append(' 이동력이 남은 육상 유닛을 옆에 대고 승선시키세요.');
     }
 
     const station = Object.values(this.state.cities).find(
       (c) => c.ownerCivId === this.human.id && c.pos.x === unit.pos.x && c.pos.y === unit.pos.y,
     );
     this.openCityBtn.hidden = !station;
-    this.openCityBtn.textContent = station ? 'Open ' + station.name : '';
+    this.openCityBtn.textContent = station ? '열기: ' + station.name : '';
     this.openCityBtn.onclick = station ? () => this.openCityModal(station.id) : null;
 
     const orders = document.getElementById('transport-orders')!;
@@ -1008,7 +1008,7 @@ export class HudController {
       const { width, height } = this.state.map;
       for (const target of [unit.pos, ...getNeighbors8(unit.pos, width, height)]) {
         if (!canDisembark(this.state, unit, target)) continue;
-        add('Land at ' + target.x + ', ' + target.y, {
+        add('상륙 지점: ' + target.x + ', ' + target.y, {
           type: 'DISEMBARK',
           unitId: unit.id,
           target,
@@ -1017,7 +1017,7 @@ export class HudController {
     } else if (def?.domain === 'land' && unit.movesLeft) {
       for (const ship of Object.values(this.state.units)) {
         if (canEmbark(this.state, unit, ship))
-          add('Board ' + UNITS_BY_ID[ship.typeId]!.name + ' at ' + ship.pos.x + ', ' + ship.pos.y, {
+          add('승선: ' + UNITS_BY_ID[ship.typeId]!.name + ' 위치 ' + ship.pos.x + ', ' + ship.pos.y, {
             type: 'EMBARK',
             unitId: unit.id,
             shipId: ship.id,
@@ -1027,32 +1027,32 @@ export class HudController {
     const unavailable = Boolean(unit.transportId || unit.resting || unit.skippedMoves);
     this.autoExploreBtn.hidden = !def?.canAutoExplore || unavailable;
     this.autoExploreBtn.setAttribute('aria-pressed', String(!!unit.autoExplore));
-    const exploreHint = unit.autoExplore ? 'Stop exploring and take control of this scout.'
-      : 'Chart new ground each turn. The scout stops if threatened or out of safe routes.';
+    const exploreHint = unit.autoExplore ? '탐험을 멈추고 이 정찰병을 직접 지휘합니다.'
+      : '매 턴 새 땅을 지도에 담습니다. 위협받거나 안전한 경로가 없으면 정찰병이 멈춥니다.';
     this.autoExploreBtn.dataset.tip = exploreHint;
     this.autoExploreBtn.setAttribute('aria-description', exploreHint);
     this.moveBtn.classList.toggle('hidden', unavailable);
     this.attackBtn.hidden = unavailable || afloat || !def?.attack;
     this.attackBtn.disabled = unit.movesLeft <= 0;
-    this.attackBtn.querySelector('span')!.textContent = def?.rangedShot ? 'Shoot · ' + def.rangedShot.range + ' tiles' : 'Attack';
-    this.attackBtn.dataset.tip = def?.rangedShot ? 'Choose a visible enemy within ' + def.rangedShot.range +
-      ' tiles. Fire from this tile without taking return damage.' : 'Choose a red enemy target to attack this turn.';
+    this.attackBtn.querySelector('span')!.textContent = def?.rangedShot ? '사격 · ' + def.rangedShot.range + '타일' : '공격';
+    this.attackBtn.dataset.tip = def?.rangedShot ? '타일 안의 보이는 적을 선택하세요. 범위: ' + def.rangedShot.range +
+      ' 이 타일에서 반격 피해 없이 발사합니다.' : '이번 턴에 공격할 붉은 적 목표를 선택하세요.';
     this.fortifyBtn.classList.toggle('hidden', unavailable || afloat);
     this.skipBtn.hidden = !awaitsOrders(unit);
     this.restBtn.hidden = Boolean(unit.transportId) || unit.hp >= unit.maxHp;
     if (!this.restBtn.hidden) {
       const rate = healingPerTurn(this.state, unit, true);
-      const hint = unit.resting ? 'End rest early. Spent movement stays spent.'
-        : `Spend remaining movement to recover ${rate} HP per turn here until fully healed. Rest gives no fortification bonus.`;
+      const hint = unit.resting ? '휴식을 일찍 끝냅니다. 소모한 이동력은 돌아오지 않습니다.'
+        : `남은 이동력을 써서 완전히 회복될 때까지 여기서 턴당 체력 ${rate}을 회복합니다. 휴식은 방어 태세 보너스를 주지 않습니다.`;
       this.restBtn.disabled = !unit.resting && unit.movesLeft <= 0;
-      this.restBtn.querySelector('span')!.textContent = unit.resting ? 'Wake' : `Rest (+${rate} HP)`;
+      this.restBtn.querySelector('span')!.textContent = unit.resting ? '깨우기' : `휴식 (+${rate} 체력)`;
       this.restBtn.dataset.tip = hint;
       this.restBtn.setAttribute('aria-description', hint);
-      if (unit.resting) this.unitStatusEl.textContent = `Resting · +${rate} HP/turn`;
+      if (unit.resting) this.unitStatusEl.textContent = `휴식 · 체력 +${rate}/턴`;
     }
     const matchingCount = armyCandidates(this.state, unit.ownerCivId, unit.pos, unit.typeId).length;
     this.formArmyBtn.classList.toggle('hidden', unavailable || matchingCount < 3 || (def?.attack ?? 0) <= 0);
-    this.formArmyBtn.dataset.tip = 'Merge 3 matching units on this tile or adjacent into an Army (' + BALANCE.combat.armyMultiplier + '× strength).';
+    this.formArmyBtn.dataset.tip = '이 타일이나 인접 타일의 같은 유닛 3기를 군단으로 합칩니다 (' + BALANCE.combat.armyMultiplier + '배 전력).';
     this.foundCityBtn.classList.toggle(
       'hidden',
       !def?.canFoundCity || unavailable || afloat,

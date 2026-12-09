@@ -137,7 +137,7 @@ export class TechTreeModal {
     this.board.classList.toggle('filter-available', enabled);
     if (enabled) this.board.classList.remove('has-focus');
     this.nav.querySelector('.available-toggle')?.setAttribute('aria-pressed', String(enabled));
-    this.scroll.setAttribute('aria-label', enabled ? 'Available research choices' : 'Technology tree by prerequisite depth');
+    this.scroll.setAttribute('aria-label', enabled ? '선택 가능한 연구' : '선행 깊이별 기술 트리');
     this.syncActiveEra();
   }
 
@@ -204,8 +204,8 @@ export class TechTreeModal {
     const summary = this.dialog.querySelector<HTMLElement>('#tree-government summary')!;
     const current = civ.governmentId && GOVERNMENTS_BY_ID[civ.governmentId];
     const standing = governmentStanding(state, civ);
-    summary.textContent = 'Government · ' + (current ? current.name + ' · ' + governmentBenefit(current) + (standing ? ' · ' + standing : '') :
-      GOVERNMENTS.some(g => civ.unlockedTechs.includes(g.civic)) ? 'Choose a government' : 'Local rule');
+    summary.textContent = '정부 · ' + (current ? current.name + ' · ' + governmentBenefit(current) + (standing ? ' · ' + standing : '') :
+      GOVERNMENTS.some(g => civ.unlockedTechs.includes(g.civic)) ? '정부 선택' : '지방 통치');
     const tiers = TECH_LIST.filter(t => t.governments);
     const known = tiers.filter(t => civ.unlockedTechs.includes(t.id)).reverse();
     const locked = tiers.filter(t => !civ.unlockedTechs.includes(t.id));
@@ -214,7 +214,7 @@ export class TechTreeModal {
       heading.textContent = eras[tech.era - 1] + ' · ' + tech.name;
       section.append(heading);
       if (!civ.unlockedTechs.includes(tech.id)) {
-        section.append(codexLink(techKey(tech.id), 'Research ' + tech.name + ' to unlock ' + (tech.governments!.length === 4 ? 'four' : 'three') + ' governments'));
+        section.append(codexLink(techKey(tech.id), '연구: ' + tech.name + ' — 해금: ' + (tech.governments!.length === 4 ? 'four' : 'three') + '개 정부'));
         return section;
       }
       for (const g of tech.governments!) section.append(governmentRow(g, civ.governmentId, id => {
@@ -274,7 +274,7 @@ export class TechTreeModal {
       const image = document.createElement('img');
       image.src = art('eras', 'era_' + name.toLowerCase());
       image.alt = '';
-      header.append(image, name + ' Era');
+      header.append(image, name + ' 시대');
       header.style.left = start + 'px';
       header.style.width = Math.max(...xs) - start + width + 'px';
       this.board.append(header);
@@ -301,7 +301,7 @@ export class TechTreeModal {
       availBtn.className = 'available-toggle';
       const badge = document.createElement('small');
       badge.textContent = String(available.size);
-      availBtn.append('Available ', badge);
+      availBtn.append('가능 ', badge);
       availBtn.onclick = () => {
         this.showAvailable(!this.filterAvailable);
         const target = this.filterAvailable ? null : this.board.querySelector<HTMLElement>('.tech-card.active, .tech-card.available');
@@ -312,7 +312,7 @@ export class TechTreeModal {
     if (civ.activeTechId) {
       const currentBtn = document.createElement('button');
       currentBtn.type = 'button';
-      currentBtn.textContent = 'Current';
+      currentBtn.textContent = '현재';
       currentBtn.onclick = () => {
         this.showAvailable(false);
         const activeCard = this.board.querySelector<HTMLElement>('.tech-card.active');
@@ -364,10 +364,10 @@ export class TechTreeModal {
       if (status === 'Locked') {
         const missing = tech.prerequisites.filter(id => !civ.unlockedTechs.includes(id));
         const requirements = document.createElement('span');
-        requirements.textContent = 'Locked · Requires ' + missing.map(id => TECHS_BY_ID[id]!.name).join(' and ');
+        requirements.textContent = '잠김 · 필요: ' + missing.map(id => TECHS_BY_ID[id]!.name).join(' 및 ');
         heading.append(requirements);
       } else {
-        heading.textContent = active ? 'Researching' : status;
+        heading.textContent = active ? '연구 중' : ({Researched:'연구 완료',Active:'진행 중',Available:'가능',Locked:'잠김'} as Record<string,string>)[status] ?? status;
       }
       const picks = recommendations.filter(pick => pick.techId === tech.id);
       if (picks.length) heading.append(advisorSeal(tech.name, picks, this.dialog.querySelector('#research-advice')!, techKey(tech.id)));
@@ -379,7 +379,7 @@ export class TechTreeModal {
       img.alt = '';
       const copy = document.createElement('span'), name = document.createElement('strong'), linkText = document.createElement('span');
       name.textContent = tech.name;
-      linkText.textContent = 'View details';
+      linkText.textContent = '자세히 보기';
       copy.append(name, linkText);
       details.replaceChildren(img, copy);
       const cost = document.createElement('span');
@@ -390,12 +390,12 @@ export class TechTreeModal {
       cost.textContent =
         (active ? civ.techProgress + '/' : '') +
         science +
-        ' science' + (civ.researchBoosts?.[tech.id] ? ' · ' + civ.researchBoosts[tech.id] + ' saved by insight' : '') +
+        ' 과학' + (civ.researchBoosts?.[tech.id] ? ' · ' + civ.researchBoosts[tech.id] + ' 통찰로 절약' : '') +
         (known || status === 'Locked'
           ? ''
           : turns !== null
-            ? ' · About ' + turns + (turns === 1 ? ' turn' : ' turns')
-            : ' · No science income');
+            ? ' · 약 ' + turns + (turns === 1 ? '턴' : '턴')
+            : ' · 과학 수입 없음');
       const purpose = document.createElement('p');
       purpose.className = 'tech-purpose';
       purpose.id = 'research-payoff-' + tech.id;
@@ -404,7 +404,7 @@ export class TechTreeModal {
       if (tech.insight && !known && !civ.researchBoosts?.[tech.id]) {
         const hint = document.createElement('small');
         hint.className = 'tech-hint';
-        hint.textContent = tech.insight.hint + ' for ' + tech.insight.percent + '% off.';
+        hint.textContent = tech.insight.hint + ' 대상 ' + tech.insight.percent + '% 할인.';
         hint.title = hint.textContent;
         card.append(hint);
       }
@@ -412,7 +412,7 @@ export class TechTreeModal {
         const progress = document.createElement('progress');
         progress.max = science;
         progress.value = civ.techProgress;
-        progress.setAttribute('aria-label', 'Research progress');
+        progress.setAttribute('aria-label', '연구 진행도');
         card.append(progress);
       }
       const footer = document.createElement('div');
@@ -426,8 +426,8 @@ export class TechTreeModal {
       if (status === 'Available') {
         const choose = document.createElement('button');
         choose.className = 'tech-choice hud-btn hud-btn-primary';
-        choose.textContent = civ.activeTechId ? 'Switch' : 'Research';
-        choose.setAttribute('aria-label', (civ.activeTechId ? 'Switch research' : 'Start research') + ': ' + tech.name);
+        choose.textContent = civ.activeTechId ? '전환' : '연구';
+        choose.setAttribute('aria-label', (civ.activeTechId ? '연구 전환' : '연구 시작') + ': ' + tech.name);
         choose.setAttribute('aria-describedby', purpose.id + ' ' + cost.id);
         choose.onclick = () => {
           if (this.select(civ.id, tech.id) && this.prompted) this.dialog.close();

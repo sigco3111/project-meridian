@@ -18,9 +18,9 @@ export function supplyDetails(state: GameState, civ: Civilization, resource: Res
     const tile = state.map.tiles[getTileIndex(x, y, state.map.width)]!;
     return tile.ownerCivId === civ.id && tile.resource === resource && !tile.connectedResource && blocksDeposit(state,civ.id,unit);
   });
-  const cause = occupier ? 'An enemy ' + UNITS_BY_ID[occupier.typeId]!.name.toLowerCase() + ' occupies your ' +
-    def.name + ' deposit at (' + occupier.pos.x + ', ' + occupier.pos.y + ').' :
-    (civ.resources?.[resource] ?? 0) > 0 ? 'Your connected ' + def.name + ' is committed to exports.' : '';
+  const cause = occupier ? '적 ' + UNITS_BY_ID[occupier.typeId]!.name.toLowerCase() + '이(가) 당신의 매장지를 점령: ' +
+    def.name + ' 위치 (' + occupier.pos.x + ', ' + occupier.pos.y + ').' :
+    (civ.resources?.[resource] ?? 0) > 0 ? '연결된 ' + def.name + '은(는) 수출에 묶여 있습니다.' : '';
   return {resource, name:def.name, cause, location:occupier ? occupier.pos : undefined};
 }
 
@@ -53,15 +53,15 @@ export function supplyChanges(before: GameState, state: GameState, civ: Civiliza
       const reasons = details.map(d=>d.cause).filter(Boolean);
       for (const deal of endedImports) {
         const supplier = before.civs.find(c=>c.id === deal.seller)!;
-        const note = 'Your ' + RESOURCES_BY_ID[deal.resource]!.name + ' import from ' + CIVS_BY_ID[supplier.templateId]!.name + ' ended.';
+        const note = '당신의 ' + RESOURCES_BY_ID[deal.resource]!.name + ' 수입 (출처: ' + CIVS_BY_ID[supplier.templateId]!.name + ') 종료.';
         if (!reasons.includes(note)) reasons.push(note);
       }
-      changes.push({cityId:city.id, title:city.name + ' paused ' + name, body:'Needs ' + details.map(d=>d.name).join(', ') + '. ' +
-        reasons.concat('Review the order in the city workshop.').join(' ')});
+      changes.push({cityId:city.id, title:city.name + ' 일시 중지: ' + name, body:'필요: ' + details.map(d=>d.name).join(', ') + '. ' +
+        reasons.concat('도시 작업장에서 항목을 검토하세요.').join(' ')});
     } else if (!missing.length && !block && productionBlock(before,previous,order) === 'waiting') {
       const resources = new Intl.ListFormat('en').format(prior.map(id=>RESOURCES_BY_ID[id]!.name));
-      changes.push({cityId:city.id, title:city.name + ' resumed ' + name, body:resources + (prior.length === 1 ? ' is' : ' are') +
-        ' available again. The existing order can continue.'});
+      changes.push({cityId:city.id, title:city.name + ' 재개: ' + name, body:resources + (prior.length === 1 ? '' : '') +
+        ' 다시 사용 가능. 기존 항목을 계속할 수 있습니다.'});
     }
   }
   return changes;

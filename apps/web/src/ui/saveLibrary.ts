@@ -16,9 +16,9 @@ export function openSaveLibrary(mode: 'save' | 'load', campaignId?: string, curr
   let choice: LibraryChoice | undefined;
   let saved = false;
   const saving = mode === 'save' && !!current;
-  dialog.querySelector('h2')!.textContent = saving ? 'Save game' : 'Load game';
+  dialog.querySelector('h2')!.textContent = saving ? '게임 저장' : '게임 불러오기';
   form.hidden = !saving;
-  input.value = current ? civilizationName(current.state) + ' · Turn ' + current.state.turn : '';
+  input.value = current ? civilizationName(current.state) + ' · 턴 ' + current.state.turn : '';
   input.oninput = () => input.setCustomValidity('');
   input.setCustomValidity('');
   list.replaceChildren();
@@ -63,55 +63,55 @@ export function openSaveLibrary(mode: 'save' | 'load', campaignId?: string, curr
       const name = document.createElement('strong');
       name.textContent = info.name;
       const meta = document.createElement('small');
-      meta.textContent = [auto ? (info.id === campaignId ? 'Current autosave' : 'Autosave') : 'Manual',
-        info.civilization, info.turn ? 'Turn ' + info.turn : 'Unreadable', auto && info.seed !== undefined ? 'Seed ' + info.seed : '',
+      meta.textContent = [auto ? (info.id === campaignId ? '현재 자동 저장' : '자동 저장') : '수동',
+        info.civilization, info.turn ? '턴 ' + info.turn : '읽기 불가', auto && info.seed !== undefined ? '시드 ' + info.seed : '',
         info.updated ? new Date(info.updated).toLocaleString(undefined, {dateStyle:'short', timeStyle:'short'}) : '']
         .filter(Boolean).join(' · ');
       details.append(name, meta);
       const actions = document.createElement('div');
       actions.className = 'save-actions';
       function confirm(label: string, perform: () => Promise<void>) {
-        const yes = button(label, () => void run(perform, 'Could not update this save. Reopen the list and try again.'));
-        const cancel = button('Cancel', () => { row.replaceChildren(details, actions); actions.querySelector('button')?.focus(); });
+        const yes = button(label, () => void run(perform, '이 저장을 갱신할 수 없습니다. 목록을 다시 열고 시도하세요.'));
+        const cancel = button('취소', () => { row.replaceChildren(details, actions); actions.querySelector('button')?.focus(); });
         row.replaceChildren(details, yes, cancel);
         cancel.focus();
       }
       const load = async () => {
         const game = await loadCampaign(info.id);
-        if (!game) throw new Error('Save missing');
+        if (!game) throw new Error('저장 파일 없음');
         return game;
       };
       actions.append(saving
-        ? button('Replace', () => confirm('Confirm replace', () => write(info.id, info.name, info)))
-        : button('Load', () => void run(async () => {
+        ? button('덮어쓰기', () => confirm('덮어쓰기 확인', () => write(info.id, info.name, info)))
+        : button('불러오기', () => void run(async () => {
           choice = {info, game: await load()};
           dialog.close();
-        }, 'Could not read this save. Choose another one.')));
-      if (!saving) actions.append(button('Export', () => void run(async () => {
+        }, '이 저장을 읽을 수 없습니다. 다른 것을 고르세요.')));
+      if (!saving) actions.append(button('내보내기', () => void run(async () => {
         const url = URL.createObjectURL(saveFile(info, await load()));
         const link = document.createElement('a');
         link.href = url;
         link.download = (info.name.replace(/[^\p{L}\p{N}_-]+/gu, '-').slice(0, 80) || 'campaign') + '.meridian.json';
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 30000);
-      }, 'Could not export this save.'), 'save-tool'));
-      if (info.id !== campaignId) actions.append(button('Delete', () => confirm('Confirm delete', async () => {
+      }, '이 저장을 내보낼 수 없습니다.'), 'save-tool'));
+      if (info.id !== campaignId) actions.append(button('삭제', () => confirm('삭제 확인', async () => {
         await deleteSave(info);
         await refresh();
-        message.textContent = 'Save deleted.';
+        message.textContent = '저장이 삭제되었습니다.';
         close.focus();
       }), 'save-tool'));
       row.append(details, actions);
       list.append(row);
     }
-    if (!entries.length) message.textContent = saving ? 'No manual saves yet.' : 'No saved games yet.';
+    if (!entries.length) message.textContent = saving ? '수동 저장이 아직 없습니다.' : '저장된 게임이 아직 없습니다.';
   }
 
   form.onsubmit = event => {
     event.preventDefault();
     const name = input.value.trim();
-    if (!name) { input.setCustomValidity('Enter a save name.'); input.reportValidity(); return; }
-    void run(() => write(newSlot('save'), name), 'Save failed. Check available storage and try again.');
+    if (!name) { input.setCustomValidity('저장 이름을 입력하세요.'); input.reportValidity(); return; }
+    void run(() => write(newSlot('save'), name), '저장에 실패했습니다. 저장 공간을 확인하고 다시 시도하세요.');
   };
   dialog.querySelector<HTMLButtonElement>('#save-import')!.onclick = () => file.click();
   file.onchange = () => {
@@ -120,15 +120,15 @@ export function openSaveLibrary(mode: 'save' | 'load', campaignId?: string, curr
     if (selected) void run(async () => {
       await importSaveFile(selected);
       await refresh();
-      message.textContent = 'Save imported.';
-    }, 'Could not import this file. Choose a Project Meridian save file.');
+      message.textContent = '저장을 가져왔습니다.';
+    }, '이 파일을 가져올 수 없습니다. 프로젝트 메리디안 저장 파일을 고르세요.');
   };
   dialog.oncancel = e => { if (body.inert) e.preventDefault(); };
   const result = new Promise<{choice?: LibraryChoice; saved: boolean}>(resolve => {
     dialog.addEventListener('close', () => resolve({choice, saved}), {once:true});
   });
   dialog.showModal();
-  void run(refresh, 'Could not read saved games. Check your local storage.').then(() => {
+  void run(refresh, '저장된 게임을 읽을 수 없습니다. 로컬 저장소를 확인하세요.').then(() => {
     if (saving) { input.focus(); input.select(); }
     else (list.querySelector('button') ?? close).focus();
   });

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#483522" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/meridian-192.png" />
-    <title>Project Meridian</title>
+    <title>프로젝트 메리디안</title>
     <link rel="icon" href="/assets/ui/icons/frames/victory.png" />
   </head>
   <body>
@@ -14,57 +14,57 @@
     <section id="start-menu" class="start-menu" aria-labelledby="start-title">
       <div class="start-folio">
         <div class="start-device" aria-hidden="true"><img src="/assets/title/rose.webp" width="96" height="96" alt="" /></div>
-        <h1 id="start-title"><span>Project</span>Meridian</h1>
-        <nav id="campaign-choices" aria-label="Campaign menu" inert>
-          <button id="start-guided" class="start-order" hidden>First campaign <small>Guided · Settler · Rome</small></button>
-          <button id="start-continue" class="start-order" hidden>Continue campaign <small></small></button>
-          <button id="start-new" class="start-order">New campaign</button>
-          <button id="start-manual" class="start-order" aria-haspopup="dialog">Load game</button>
-          <button id="start-shared" class="start-order" aria-haspopup="dialog">Multiplayer</button>
-          <button id="start-scenarios" class="start-order" aria-haspopup="dialog">Scenarios</button>
-          <button id="start-settings" class="start-order" aria-haspopup="dialog">Settings</button>
+        <h1 id="start-title"><span>프로젝트</span>메리디안</h1>
+        <nav id="campaign-choices" aria-label="캠페인 메뉴" inert>
+          <button id="start-guided" class="start-order" hidden>첫 캠페인 <small>안내 · 정착민 · 로마</small></button>
+          <button id="start-continue" class="start-order" hidden>캠페인 이어하기 <small></small></button>
+          <button id="start-new" class="start-order">새 캠페인</button>
+          <button id="start-manual" class="start-order" aria-haspopup="dialog">게임 불러오기</button>
+          <button id="start-shared" class="start-order" aria-haspopup="dialog">멀티플레이</button>
+          <button id="start-scenarios" class="start-order" aria-haspopup="dialog">시나리오</button>
+          <button id="start-settings" class="start-order" aria-haspopup="dialog">설정</button>
           <div class="start-links">
-            <button id="start-sound" class="start-link" aria-label="Mute game sounds" aria-pressed="false"><img src="/assets/ui/controls/frames/ctrl_audio_on.png" alt="" /></button>
-            <button id="start-codex" class="start-link"><img src="/assets/ui/codex/frames/codex_button.png" alt="" />Meridian Codex</button>
+            <button id="start-sound" class="start-link" aria-label="게임 소리 끄기" aria-pressed="false"><img src="/assets/ui/controls/frames/ctrl_audio_on.png" alt="" /></button>
+            <button id="start-codex" class="start-link"><img src="/assets/ui/codex/frames/codex_button.png" alt="" />메리디안 대백과</button>
           </div>
         </nav>
-        <p id="start-status" role="status">Opening the atlas…</p>
+        <p id="start-status" role="status">지도를 펼치는 중…</p>
       </div>
       <div class="start-edition">
         <small id="start-version">__MERIDIAN_VERSION__</small>
-        <aside id="update-dispatch" aria-label="Game update" hidden>
+        <aside id="update-dispatch" aria-label="게임 업데이트" hidden>
           <img src="/assets/ui/chrome/sealed-dispatch.webp" width="46" height="40" alt="" />
           <div class="dispatch-copy">
             <strong id="dispatch-title" role="status"></strong>
             <span id="dispatch-message" role="status"></span>
             <div class="dispatch-actions">
-              <button type="button" class="hud-btn hud-btn-gold" id="dispatch-apply">Update now</button>
-              <button type="button" class="hud-btn" id="dispatch-later" hidden>Later</button>
+              <button type="button" class="hud-btn hud-btn-gold" id="dispatch-apply">지금 업데이트</button>
+              <button type="button" class="hud-btn" id="dispatch-later" hidden>나중에</button>
             </div>
           </div>
         </aside>
       </div>
     </section>
     <dialog id="scenario-atlas" class="folio" aria-labelledby="atlas-title">
-      <header><div><small id="atlas-count"></small><h2 id="atlas-title">Scenario atlas</h2></div>
-        <button class="hud-btn icon-control" id="atlas-close" aria-label="Close scenarios"><img src="/assets/ui/controls/frames/ctrl_close.png" alt=""></button></header>
+      <header><div><small id="atlas-count"></small><h2 id="atlas-title">시나리오 도감</h2></div>
+        <button class="hud-btn icon-control" id="atlas-close" aria-label="시나리오 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt=""></button></header>
       <div class="atlas-scroll">
-        <nav id="atlas-index" aria-label="Choose a scenario"></nav>
+        <nav id="atlas-index" aria-label="시나리오 선택"></nav>
         <article class="atlas-brief">
           <p id="atlas-byline"></p><h3 id="atlas-name"></h3><img id="atlas-art" src="/assets/city-ledger/projects/granary.webp" alt="">
-          <p id="atlas-story"></p><h4>How to win</h4><ul id="atlas-goals"></ul><small>Checked at the end of your turn.</small>
-          <h4>First orders</h4><p id="atlas-hint"></p>
+          <p id="atlas-story"></p><h4>승리 방법</h4><ul id="atlas-goals"></ul><small>턴 종료 시 확인됩니다.</small>
+          <h4>첫 명령</h4><p id="atlas-hint"></p>
         </article>
       </div>
       <footer><small id="atlas-record"></small><button class="hud-btn hud-btn-primary" id="atlas-play"></button></footer>
     </dialog>
     <dialog id="shared-table" class="folio" aria-labelledby="table-title">
-      <header><img id="table-portrait" src="/assets/title/rose.webp" alt=""><div><small id="table-kicker">Campaign table</small><h2 id="table-title">Multiplayer</h2></div>
-        <button class="hud-btn icon-control" id="table-close" aria-label="Return to main menu"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+      <header><img id="table-portrait" src="/assets/title/rose.webp" alt=""><div><small id="table-kicker">캠페인 테이블</small><h2 id="table-title">멀티플레이</h2></div>
+        <button class="hud-btn icon-control" id="table-close" aria-label="메인 메뉴로 돌아가기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
       <section id="table-body"></section><p id="table-message" role="status" aria-live="polite"></p>
     </dialog>
-    <main id="app" aria-label="Game map" inert>
-    <p id="map-keys" class="sr-only">Focus the map and hold the arrow keys or WASD to pan. Enter selects the tile at the center and opens a friendly city there. Y toggles tile yields. Q toggles resource icons. With a unit selected, M chooses a destination and Enter issues the order.</p>
+    <main id="app" aria-label="게임 지도" inert>
+    <p id="map-keys" class="sr-only">지도에 초점을 맞춘 뒤 방향키나 WASD를 누르고 있으면 이동합니다. Enter는 중앙 타일을 선택하고 그곳의 우호 도시를 엽니다. Y는 타일 산출량, Q는 자원 아이콘을 켜고 끕니다. 유닛을 선택한 상태에서 M은 목적지를 고르고 Enter는 명령을 내립니다.</p>
     <span id="map-position" role="status" class="sr-only"></span>
     <div id="resource-tooltip" role="tooltip" hidden></div>
     </main>
@@ -72,80 +72,80 @@
       <!-- Top Strategy Bar -->
       <header class="hud-topbar">
         <div class="topbar-group">
-          <h1 class="wordmark">Meridian</h1>
-          <span class="turn-counter"><img src="/assets/ui/chrome/turn-hourglass.png" width="24" height="28" alt="" /><span class="turn-date"><span>Turn <strong id="hud-turn">1</strong></span><span id="hud-year"></span></span></span>
-          <span class="topbar-stat" tabindex="0" data-tip="The first number is the gold you can spend. The amount in parentheses is how much your treasury changes each turn."><img class="medal" src="/assets/ui/icons/frames/gold.png" alt="Gold" /> <strong id="hud-gold">—</strong></span>
-          <span class="topbar-stat" tabindex="0" data-tip="Your cities earn this much science each turn. It goes toward the technology you chose to research."><img class="medal" src="/assets/ui/icons/frames/science.png" alt="Science" /> <strong id="hud-science">—</strong></span>
-          <span id="current-research"><button id="btn-tech" class="hud-btn" aria-controls="map-orders">Research</button></span>
+          <h1 class="wordmark">메리디안</h1>
+          <span class="turn-counter"><img src="/assets/ui/chrome/turn-hourglass.png" width="24" height="28" alt="" /><span class="turn-date"><span>턴 <strong id="hud-turn">1</strong></span><span id="hud-year"></span></span></span>
+          <span class="topbar-stat" tabindex="0" data-tip="첫 번째 숫자는 쓸 수 있는 금화입니다. 괄호 안의 숫자는 턴마다 금고가 늘거나 줄어드는 양입니다."><img class="medal" src="/assets/ui/icons/frames/gold.png" alt="금화" /> <strong id="hud-gold">—</strong></span>
+          <span class="topbar-stat" tabindex="0" data-tip="도시들이 턴마다 얻는 과학력입니다. 선택한 연구 기술에 쓰입니다."><img class="medal" src="/assets/ui/icons/frames/science.png" alt="과학" /> <strong id="hud-science">—</strong></span>
+          <span id="current-research"><button id="btn-tech" class="hud-btn" aria-controls="map-orders">연구</button></span>
         </div>
-        <button id="btn-actions" class="hud-btn" popovertarget="header-actions">Menu</button>
-        <div id="header-actions" class="topbar-group" role="group" aria-label="Game actions">
+        <button id="btn-actions" class="hud-btn" popovertarget="header-actions">메뉴</button>
+        <div id="header-actions" class="topbar-group" role="group" aria-label="게임 동작">
           <div class="header-reference">
-            <button id="btn-advisors" data-tip="Review field orders and the High Council’s advice on winning the campaign." class="hud-btn" aria-haspopup="dialog" aria-controls="advisor-council"><img class="medal council-seal" src="/assets/advisors/seal.webp" alt="" />Advisors<span id="advisor-news-mark" aria-hidden="true" hidden>!</span></button>
-            <button id="btn-victory" data-tip="See the ways to win. Pin one to track your progress while you play." class="hud-btn" aria-controls="victory-screen" aria-haspopup="dialog"><img class="medal" src="/assets/ui/icons/frames/victory.png" alt="" />Victory</button>
-            <button id="btn-diplomacy" class="hud-btn" aria-haspopup="dialog" aria-controls="diplomacy" aria-expanded="false"><img class="medal" src="/assets/ui/icons/frames/diplomacy.png" alt="" />Diplomacy</button>
-            <button id="btn-codex" class="hud-btn" data-tip="Look up units, technologies, and game rules in the Codex (F1 or ?)." aria-keyshortcuts="F1 ?"><img class="medal" src="/assets/ui/codex/frames/codex_button.png" alt="" />Codex</button>
+            <button id="btn-advisors" data-tip="야전 명령을 확인하고, 대평의회의 캠페인 승리 조언을 받아 보세요." class="hud-btn" aria-haspopup="dialog" aria-controls="advisor-council"><img class="medal council-seal" src="/assets/advisors/seal.webp" alt="" />조언자<span id="advisor-news-mark" aria-hidden="true" hidden>!</span></button>
+            <button id="btn-victory" data-tip="승리하는 방법을 확인합니다. 하나를 고정해 두면 플레이 중 진행 상황을 추적합니다." class="hud-btn" aria-controls="victory-screen" aria-haspopup="dialog"><img class="medal" src="/assets/ui/icons/frames/victory.png" alt="" />승리</button>
+            <button id="btn-diplomacy" class="hud-btn" aria-haspopup="dialog" aria-controls="diplomacy" aria-expanded="false"><img class="medal" src="/assets/ui/icons/frames/diplomacy.png" alt="" />외교</button>
+            <button id="btn-codex" class="hud-btn" data-tip="유닛, 기술, 게임 규칙을 대백과에서 찾아보세요 (F1 또는 ?)." aria-keyshortcuts="F1 ?"><img class="medal" src="/assets/ui/codex/frames/codex_button.png" alt="" />대백과</button>
           </div>
-          <span class="header-settings" role="group" aria-label="Settings and sound">
-            <button id="btn-settings" class="hud-btn icon-control" aria-haspopup="dialog" aria-label="Settings" data-label="Settings" data-tip="Settings"><img src="/assets/ui/icons/frames/production.png" alt="" /></button>
-            <button id="btn-mute" class="hud-btn icon-control" aria-pressed="false" aria-label="Mute game sounds" data-label="Sound" data-tip="Mute game sounds"><img src="/assets/ui/controls/frames/ctrl_audio_on.png" alt="" /></button>
+          <span class="header-settings" role="group" aria-label="설정 및 소리">
+            <button id="btn-settings" class="hud-btn icon-control" aria-haspopup="dialog" aria-label="설정" data-label="설정" data-tip="설정"><img src="/assets/ui/icons/frames/production.png" alt="" /></button>
+            <button id="btn-mute" class="hud-btn icon-control" aria-pressed="false" aria-label="게임 소리 끄기" data-label="소리" data-tip="게임 소리 끄기"><img src="/assets/ui/controls/frames/ctrl_audio_on.png" alt="" /></button>
           </span>
-          <button id="btn-save" class="hud-btn icon-control" aria-label="Save game" data-label="Save" data-tip="Save game"><img src="/assets/ui/controls/frames/ctrl_save.png" alt="" /></button>
-          <button id="btn-load" class="hud-btn icon-control" aria-label="Load saved game" data-label="Load" data-tip="Load saved game"><img src="/assets/ui/controls/frames/ctrl_load.png" alt="" /></button>
-          <button id="btn-main-menu" class="hud-btn icon-control" aria-label="Main menu" data-label="Main menu" data-tip="Save and return to main menu"><img src="/assets/ui/controls/frames/ctrl_menu.png" alt="" /></button>
+          <button id="btn-save" class="hud-btn icon-control" aria-label="게임 저장" data-label="저장" data-tip="게임 저장"><img src="/assets/ui/controls/frames/ctrl_save.png" alt="" /></button>
+          <button id="btn-load" class="hud-btn icon-control" aria-label="저장한 게임 불러오기" data-label="불러오기" data-tip="저장한 게임 불러오기"><img src="/assets/ui/controls/frames/ctrl_load.png" alt="" /></button>
+          <button id="btn-main-menu" class="hud-btn icon-control" aria-label="메인 메뉴" data-label="메인 메뉴" data-tip="저장하고 메인 메뉴로 돌아가기"><img src="/assets/ui/controls/frames/ctrl_menu.png" alt="" /></button>
 
         </div>
       </header>
 
 
-      <nav id="pinned-victories" aria-label="Tracked goals" hidden><button class="hud-btn" id="scenario-tracker" aria-haspopup="dialog" hidden><strong></strong><span></span></button></nav>
+      <nav id="pinned-victories" aria-label="추적 중인 목표" hidden><button class="hud-btn" id="scenario-tracker" aria-haspopup="dialog" hidden><strong></strong><span></span></button></nav>
       <div id="guide-map-slot"></div>
-      <aside id="campaign-guide" aria-label="Guided tutorial" hidden>
+      <aside id="campaign-guide" aria-label="안내 튜토리얼" hidden>
         <img class="guide-illustration" src="/assets/title/rose.webp" alt="" width="32" height="32" />
-        <div id="guide-copy" aria-live="polite" aria-atomic="true"><h2 id="guide-heading"></h2><p id="guide-text"></p><span id="guide-reading" hidden></span><button type="button" class="hud-btn" id="guide-tour" hidden>Map tour</button></div>
-        <button type="button" id="guide-skip" aria-label="Dismiss this hint" data-tip="Dismiss this hint"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button>
+        <div id="guide-copy" aria-live="polite" aria-atomic="true"><h2 id="guide-heading"></h2><p id="guide-text"></p><span id="guide-reading" hidden></span><button type="button" class="hud-btn" id="guide-tour" hidden>지도 투어</button></div>
+        <button type="button" id="guide-skip" aria-label="이 안내 닫기" data-tip="이 안내 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button>
       </aside>
       <span id="ai-status" role="status"></span>
-      <section class="hud-card hud-tile" id="tile-readout" aria-label="Tile information" tabindex="0" data-empty>
+      <section class="hud-card hud-tile" id="tile-readout" aria-label="타일 정보" tabindex="0" data-empty>
         <div class="hud-row">
-          <span class="hud-label">Tile</span>
+          <span class="hud-label">타일</span>
           <span class="hud-value" id="hud-coord">(—, —)</span>
         </div>
         <div class="hud-row">
-          <span class="hud-label">Terrain</span>
-          <span class="hud-value" id="hud-terrain">Hover a tile</span>
+          <span class="hud-label">지형</span>
+          <span class="hud-value" id="hud-terrain">타일 위에 마우스를 올려 보세요</span>
         </div>
         <div class="hud-row">
-          <span class="hud-label">Yields</span>
+          <span class="hud-label">산출량</span>
           <span class="hud-value" id="hud-yields">—</span>
         </div>
         <div class="hud-row" id="hud-forces-row" hidden>
-          <span class="hud-label">Forces</span>
+          <span class="hud-label">병력</span>
           <span class="hud-value" id="hud-forces"></span>
         </div>
         <div class="hud-row hidden" id="hud-feature-row">
-          <span class="hud-label">Details</span>
+          <span class="hud-label">상세</span>
           <span class="hud-value" id="hud-feature">—</span>
         </div>
       </section>
-      <aside class="hud-side" tabindex="0" aria-label="Combat and turn alerts">
+      <aside class="hud-side" tabindex="0" aria-label="전투 및 턴 알림">
         <button id="btn-diplomacy-inbox" type="button" class="hud-btn" aria-haspopup="dialog" aria-controls="diplomacy" hidden><img src="/assets/ui/chrome/sealed-dispatch.webp" alt="" width="27" height="24" /><strong></strong><span></span></button>
-        <div class="hud-rail-tools" role="group" aria-label="Empire ledger">
-          <button id="btn-city-overview" type="button" class="hud-btn" aria-haspopup="dialog" aria-controls="city-overview" hidden>Cities (0)</button>
-          <button id="btn-history" class="hud-btn" aria-haspopup="dialog" aria-controls="event-history"><img src="/assets/events/chronicle.webp" alt="" /><span>Event history</span></button>
+        <div class="hud-rail-tools" role="group" aria-label="제국 장부">
+          <button id="btn-city-overview" type="button" class="hud-btn" aria-haspopup="dialog" aria-controls="city-overview" hidden>도시 (0)</button>
+          <button id="btn-history" class="hud-btn" aria-haspopup="dialog" aria-controls="event-history"><img src="/assets/events/chronicle.webp" alt="" /><span>사건 기록</span></button>
         </div>
-        <section id="loyalty-key" hidden aria-label="Map influence survey"><strong id="loyalty-map-title"></strong>
-          <ul id="loyalty-map-claims"></ul><button class="hud-btn" id="loyalty-return">City report</button>
-          <button class="hud-btn" id="loyalty-done">Close survey</button></section>
+        <section id="loyalty-key" hidden aria-label="지도 영향력 조사"><strong id="loyalty-map-title"></strong>
+          <ul id="loyalty-map-claims"></ul><button class="hud-btn" id="loyalty-return">도시 보고서</button>
+          <button class="hud-btn" id="loyalty-done">조사 닫기</button></section>
         <div class="hud-card hud-combat hidden" id="combat-preview">
-          <div class="combat-title"><img class="medal" src="/assets/ui/actions/frames/attack.png" alt="" /><span id="combat-chance-label">Chance to win</span> <strong id="combat-win"></strong></div>
+          <div class="combat-title"><img class="medal" src="/assets/ui/actions/frames/attack.png" alt="" /><span id="combat-chance-label">승률</span> <strong id="combat-win"></strong></div>
           <small id="combat-shot" hidden></small>
           <div class="hud-row">
-            <span>Attacker · <span id="combat-atk-name"></span></span>
+            <span>공격자 · <span id="combat-atk-name"></span></span>
             <span id="combat-atk-str">1.0</span>
           </div>
           <div class="hud-row">
-            <span>Defender · <span id="combat-def-name"></span></span>
+            <span>방어자 · <span id="combat-def-name"></span></span>
             <span id="combat-def-str">1.0</span>
           </div>
           <div class="combat-ground">
@@ -153,9 +153,9 @@
             <div><strong id="combat-ground-name"></strong><small id="combat-ground-effect"></small></div>
           </div>
           <small id="combat-context" hidden></small>
-          <button type="button" id="combat-fire" class="hud-btn" hidden>Fire shot</button>
+          <button type="button" id="combat-fire" class="hud-btn" hidden>사격</button>
         </div>
-        <nav id="turn-alerts" aria-label="Turn alerts"></nav>
+        <nav id="turn-alerts" aria-label="턴 알림"></nav>
       </aside>
 
       <!-- Event Toast -->
@@ -164,14 +164,14 @@
       <!-- Bottom Unit / Stack Bar -->
       <footer class="hud-bottom">
         <div class="minimap-dock">
-          <div class="minimap-layers" role="group" aria-label="Map layers">
-            <button type="button" id="btn-grid" class="icon-control" aria-pressed="true" aria-keyshortcuts="G" aria-label="Map grid (G)" data-tip="Map grid (G)"><img src="/assets/ui/controls/frames/ctrl_grid.png" alt="" />Grid</button>
-            <button type="button" id="btn-yields" class="icon-control" aria-pressed="false" aria-keyshortcuts="Y" aria-label="Tile yields (Y)" data-tip="Tile yields (Y)"><img src="/assets/ui/yields/toggle.webp" alt="" />Yields</button>
-            <button type="button" id="btn-resources" class="icon-control" aria-pressed="true" aria-keyshortcuts="Q" aria-label="Resource icons (Q)" data-tip="Resource icons (Q)"><img src="/assets/ui/resources/toggle.webp" alt="" />Resources</button>
-            <button type="button" id="btn-effects" class="icon-control" aria-pressed="true" aria-label="Ambient map effects" data-tip="Ambient map effects"><img src="/assets/ui/controls/frames/ctrl_fx.png" alt="" />Effects</button>
+          <div class="minimap-layers" role="group" aria-label="지도 레이어">
+            <button type="button" id="btn-grid" class="icon-control" aria-pressed="true" aria-keyshortcuts="G" aria-label="지도 격자 (G)" data-tip="지도 격자 (G)"><img src="/assets/ui/controls/frames/ctrl_grid.png" alt="" />격자</button>
+            <button type="button" id="btn-yields" class="icon-control" aria-pressed="false" aria-keyshortcuts="Y" aria-label="타일 산출량 (Y)" data-tip="타일 산출량 (Y)"><img src="/assets/ui/yields/toggle.webp" alt="" />산출량</button>
+            <button type="button" id="btn-resources" class="icon-control" aria-pressed="true" aria-keyshortcuts="Q" aria-label="자원 아이콘 (Q)" data-tip="자원 아이콘 (Q)"><img src="/assets/ui/resources/toggle.webp" alt="" />자원</button>
+            <button type="button" id="btn-effects" class="icon-control" aria-pressed="true" aria-label="주변 지도 효과" data-tip="주변 지도 효과"><img src="/assets/ui/controls/frames/ctrl_fx.png" alt="" />효과</button>
           </div>
-          <details class="minimap-frame hud-card"><summary aria-label="Minimap"><span class="minimap-name">Minimap</span><span class="minimap-short" aria-hidden="true">Map</span><strong id="hud-zoom">1.00x</strong></summary>
-            <canvas id="minimap" width="396" height="202" tabindex="0" aria-label="Campaign minimap. Click or drag to pan, or use the arrow keys."></canvas>
+          <details class="minimap-frame hud-card"><summary aria-label="미니맵"><span class="minimap-name">미니맵</span><span class="minimap-short" aria-hidden="true">지도</span><strong id="hud-zoom">1.00x</strong></summary>
+            <canvas id="minimap" width="396" height="202" tabindex="0" aria-label="캠페인 미니맵. 클릭하거나 드래그해서 이동하고, 방향키도 쓸 수 있습니다."></canvas>
           </details>
         </div>
         <section class="hud-card unit-bar hidden" id="unit-bar" aria-labelledby="unit-name">
@@ -188,26 +188,26 @@
           </div>
           <p id="unit-field-note" hidden></p>
           <section id="stack-roster" popover="auto" aria-labelledby="stack-title">
-            <h2 id="stack-title">Units on this tile</h2>
+            <h2 id="stack-title">이 타일의 유닛</h2>
             <div id="stack-tabs"></div>
             <button id="btn-move-group" class="hud-btn" hidden><img class="medal" src="/assets/ui/actions/frames/move_stack.png" alt="" /><span></span></button>
           </section>
           <div class="unit-actions">
-            <button id="btn-found-city" aria-describedby="unit-field-note" class="hud-btn hud-btn-primary hidden"><img class="medal" src="/assets/ui/actions/frames/found_city.png" alt="" />Found City</button>
-            <button id="btn-move" class="hud-btn" aria-pressed="false">Move</button>
-            <button id="btn-attack" class="hud-btn" aria-pressed="false" hidden><img class="medal" src="/assets/ui/tactical/frames/path_dest_attack.png" alt="" /><span>Attack</span></button>
-            <button id="btn-fortify" data-tip="Use this unit’s remaining moves to defend its tile. It will be harder to defeat while fortified." class="hud-btn"><img class="medal" src="/assets/ui/actions/frames/fortify.png" alt="" />Fortify</button>
+            <button id="btn-found-city" aria-describedby="unit-field-note" class="hud-btn hud-btn-primary hidden"><img class="medal" src="/assets/ui/actions/frames/found_city.png" alt="" />도시 건설</button>
+            <button id="btn-move" class="hud-btn" aria-pressed="false">이동</button>
+            <button id="btn-attack" class="hud-btn" aria-pressed="false" hidden><img class="medal" src="/assets/ui/tactical/frames/path_dest_attack.png" alt="" /><span>공격</span></button>
+            <button id="btn-fortify" data-tip="이 유닛의 남은 이동력을 써서 타일을 지킵니다. 방어 태세인 동안은 쓰러뜨리기 더 어렵습니다." class="hud-btn"><img class="medal" src="/assets/ui/actions/frames/fortify.png" alt="" />방어 태세</button>
             <span id="transport-orders"></span>
-            <button id="btn-rally" data-tip="Select units from across your empire, then choose a shared destination." class="hud-btn" type="button" aria-haspopup="dialog"><img class="medal" src="/assets/ui/actions/frames/move_stack.png" alt="" />Rally units</button>
-            <button id="btn-auto-explore" type="button" class="hud-btn" aria-pressed="false" hidden><img class="medal" src="/assets/city-ledger/survey.webp" alt="" />Auto-explore</button>
-            <button id="btn-cancel-route" class="hud-btn" hidden>Cancel route</button>
-            <button id="btn-form-army" class="hud-btn hud-btn-gold hidden"><img class="medal" src="/assets/ui/actions/frames/form_army.png" alt="" />Form Army (3x)</button>
+            <button id="btn-rally" data-tip="제국 전역에서 유닛을 고른 뒤 공통 목적지를 정합니다." class="hud-btn" type="button" aria-haspopup="dialog"><img class="medal" src="/assets/ui/actions/frames/move_stack.png" alt="" />유닛 집결</button>
+            <button id="btn-auto-explore" type="button" class="hud-btn" aria-pressed="false" hidden><img class="medal" src="/assets/city-ledger/survey.webp" alt="" />자동 탐험</button>
+            <button id="btn-cancel-route" class="hud-btn" hidden>경로 취소</button>
+            <button id="btn-form-army" class="hud-btn hud-btn-gold hidden"><img class="medal" src="/assets/ui/actions/frames/form_army.png" alt="" />군대 편성 (3x)</button>
             <span id="unit-upgrade" hidden>
               <button id="btn-upgrade" class="hud-btn" type="button" aria-describedby="upgrade-note"><img class="medal" alt="" /><span></span></button>
               <small id="upgrade-note"></small>
             </span>
-            <button id="btn-skip-unit" class="hud-btn" data-tip="Stay here for this turn. This unit will be ready again next turn." hidden>Skip turn</button>
-            <button id="btn-rest" class="hud-btn" hidden><img class="medal" src="/assets/ui/actions/frames/rest.png" alt="" /><span>Rest</span></button>
+            <button id="btn-skip-unit" class="hud-btn" data-tip="이번 턴은 여기에 머뭅니다. 이 유닛은 다음 턴에 다시 행동할 수 있습니다." hidden>턴 넘기기</button>
+            <button id="btn-rest" class="hud-btn" hidden><img class="medal" src="/assets/ui/actions/frames/rest.png" alt="" /><span>휴식</span></button>
           </div>
           <div class="unit-location">
             <button id="btn-open-city" type="button" class="hud-btn" aria-haspopup="dialog" aria-controls="city-modal" hidden></button>
@@ -215,23 +215,23 @@
           </div>
         </section>
 
-        <section id="rally-order" class="hud-card unit-bar" aria-label="Rally order" hidden>
+        <section id="rally-order" class="hud-card unit-bar" aria-label="집결 명령" hidden>
           <div class="rally-heading"><img src="/assets/ui/actions/frames/move_stack.png" alt="" /><strong id="rally-heading"></strong></div>
           <p id="rally-message" role="status"></p>
-          <div class="rally-tools"><button id="rally-edit" class="hud-btn">Change units</button>
-          <button id="rally-dismiss" class="hud-btn">Cancel</button></div>
+          <div class="rally-tools"><button id="rally-edit" class="hud-btn">유닛 변경</button>
+          <button id="rally-dismiss" class="hud-btn">취소</button></div>
         </section>
         <div class="hud-card hud-controls">
-          <span>Tap or click to select</span>
-          <span>Drag to pan</span>
-          <span>Wheel or pinch to zoom</span>
+          <span>탭하거나 클릭해서 선택</span>
+          <span>드래그해서 이동</span>
+          <span>휠 또는 핀치로 확대/축소</span>
         </div>
-        <div class="turn-control" role="group" aria-label="Turn actions">
+        <div class="turn-control" role="group" aria-label="턴 동작">
           <button id="btn-end-turn" class="end-turn" type="button">
             <i class="turn-emblem" aria-hidden="true"><img src="/assets/ui/actions/frames/end_turn.png" alt="" /></i>
-            <span><strong>End Turn</strong><small></small></span>
+            <span><strong>턴 종료</strong><small></small></span>
           </button>
-          <button id="btn-review-orders" type="button" aria-haspopup="dialog" aria-controls="turn-decisions" aria-label="Review remaining orders" data-tip="Review orders, optional decisions or end the turn early."><small id="turn-order-count" hidden></small>Orders</button>
+          <button id="btn-review-orders" type="button" aria-haspopup="dialog" aria-controls="turn-decisions" aria-label="남은 명령 확인" data-tip="명령, 선택 결정, 조기 턴 종료를 확인합니다."><small id="turn-order-count" hidden></small>명령</button>
         </div>
       </footer>
     </div>
@@ -245,9 +245,9 @@
           <p id="tour-description"></p>
         </div>
         <footer>
-          <button class="hud-btn" id="tour-skip">Skip tour</button>
-          <button class="hud-btn" id="tour-back">Back</button>
-          <button class="hud-btn hud-btn-primary" id="tour-next" autofocus>Next</button>
+          <button class="hud-btn" id="tour-skip">투어 건너뛰기</button>
+          <button class="hud-btn" id="tour-back">뒤로</button>
+          <button class="hud-btn hud-btn-primary" id="tour-next" autofocus>다음</button>
         </footer>
       </section>
     </dialog>
@@ -256,115 +256,115 @@
         <div class="guide-pages">
           <img src="/assets/title/field-guide.webp" width="840" height="280" loading="lazy" decoding="async" alt="" />
           <section class="guide-introduction">
-            <h2 id="guide-invite-title" tabindex="-1" autofocus>Welcome to Meridian</h2>
-            <p>You lead a civilization, one turn at a time. Start by founding your capital, exploring the surrounding land, and choosing what your people build and study. You can win through science, wealth, culture, or conquest.</p>
-            <details name="guide-question"><summary>What should I do on my first turn?</summary><p id="guide-first-turn"></p></details>
-            <details name="guide-question" open><summary>How do I win?</summary><p class="guide-win-note">Complete <strong>any one</strong> of these four paths before a rival does:</p><dl id="guide-victories"></dl></details>
-            <details name="guide-question"><summary>Where can I get advice?</summary><p>The tutorial starts with a short tour of the map screen, then guides your first orders. Visit the High Council for advice on your next move, open the Meridian Codex to look up a rule, or choose Victory to see how close you and your rivals are to winning. You can turn tutorial hints on or off in Settings during a campaign.</p></details>
+            <h2 id="guide-invite-title" tabindex="-1" autofocus>메리디안에 오신 것을 환영합니다</h2>
+            <p>당신은 한 턴씩 문명을 이끕니다. 수도를 세우고, 주변 땅을 탐험하고, 백성이 무엇을 짓고 연구할지 정하면서 시작하세요. 과학, 부, 문화, 정복으로 승리할 수 있습니다.</p>
+            <details name="guide-question"><summary>첫 턴에는 무엇을 해야 하나요?</summary><p id="guide-first-turn"></p></details>
+            <details name="guide-question" open><summary>어떻게 이기나요?</summary><p class="guide-win-note">라이벌보다 먼저 <strong>네 가지 경로 중 하나</strong> 를 달성하세요:</p><dl id="guide-victories"></dl></details>
+            <details name="guide-question"><summary>어디서 조언을 얻나요?</summary><p>튜토리얼은 지도 화면을 둘러보는 짧은 투어로 시작해, 첫 명령을 안내합니다. 다음 행동이 막막하면 대평의회에 조언을 구하고, 규칙이 궁금하면 메리디안 대백과를 열고, 나와 라이벌이 승리에 얼마나 가까운지는 승리 메뉴에서 확인하세요. 캠페인 중에도 설정에서 튜토리얼 힌트를 켜고 끌 수 있습니다.</p></details>
           </section>
         </div>
-        <footer><button class="hud-btn hud-btn-primary" value="guided">Play tutorial</button><button class="hud-btn" value="skip">Skip tutorial</button></footer>
+        <footer><button class="hud-btn hud-btn-primary" value="guided">튜토리얼 시작</button><button class="hud-btn" value="skip">튜토리얼 건너뛰기</button></footer>
       </form>
     </dialog>
     <dialog id="save-library" class="folio" aria-labelledby="save-heading">
       <div class="folio-body">
-        <header class="modal-header"><h2 id="save-heading">Load game</h2><button type="button" class="hud-btn icon-control" data-close aria-label="Close saved games"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
-        <form id="new-save" hidden><label>Save name<input id="save-name" maxlength="80" required autocomplete="off" /></label><button class="hud-btn hud-btn-primary">Create save</button></form>
-        <ul id="save-list" aria-label="Saved games"></ul>
+        <header class="modal-header"><h2 id="save-heading">게임 불러오기</h2><button type="button" class="hud-btn icon-control" data-close aria-label="저장한 게임 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+        <form id="new-save" hidden><label>저장 이름<input id="save-name" maxlength="80" required autocomplete="off" /></label><button class="hud-btn hud-btn-primary">저장 만들기</button></form>
+        <ul id="save-list" aria-label="저장한 게임"></ul>
         <p id="save-message" role="status"></p>
-        <footer><button type="button" id="save-import" class="hud-btn">Import file</button><input id="save-file" type="file" accept=".json,application/json" hidden /></footer>
+        <footer><button type="button" id="save-import" class="hud-btn">파일 가져오기</button><input id="save-file" type="file" accept=".json,application/json" hidden /></footer>
       </div>
     </dialog>
     <dialog id="settings" class="folio" aria-labelledby="settings-title">
       <form method="dialog" class="folio-body">
-        <header class="folio-header"><h2 id="settings-title">Settings</h2><button class="hud-btn icon-control" aria-label="Close settings"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+        <header class="folio-header"><h2 id="settings-title">설정</h2><button class="hud-btn icon-control" aria-label="설정 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
         <div class="settings-fields">
-          <fieldset class="settings-sound"><legend>Sound</legend>
-            <label for="music-volume">Music volume <output for="music-volume">55%</output></label>
+          <fieldset class="settings-sound"><legend>소리</legend>
+            <label for="music-volume">음악 볼륨 <output for="music-volume">55%</output></label>
             <input id="music-volume" type="range" min="0" max="100" value="55" />
-            <label for="effects-volume">Sound effects volume <output for="effects-volume">100%</output></label>
+            <label for="effects-volume">효과음 볼륨 <output for="effects-volume">100%</output></label>
             <input id="effects-volume" type="range" min="0" max="100" value="100" />
           </fieldset>
-          <fieldset class="settings-map"><legend>Map</legend>
-            <label><input type="checkbox" id="settings-canvas" aria-describedby="renderer-help" /> Compatibility renderer</label>
-            <small id="renderer-help">Use simpler graphics with still water if the map appears blank or distorted.</small>
-            <button type="button" class="hud-btn" id="settings-switch-renderer" hidden>Save and switch renderer</button>
+          <fieldset class="settings-map"><legend>지도</legend>
+            <label><input type="checkbox" id="settings-canvas" aria-describedby="renderer-help" /> 호환 렌더러</label>
+            <small id="renderer-help">지도가 비어 있거나 일그러져 보이면 물결이 멈춘 단순한 그래픽을 사용하세요.</small>
+            <button type="button" class="hud-btn" id="settings-switch-renderer" hidden>저장하고 렌더러 전환</button>
             <small id="renderer-status" role="status"></small>
-            <label><input type="checkbox" id="settings-fast-turns" aria-describedby="fast-turns-note" /> Fast rival turns</label>
-            <small id="fast-turns-note" hidden>Your device’s reduced motion setting enables fast rival turns.</small>
+            <label><input type="checkbox" id="settings-fast-turns" aria-describedby="fast-turns-note" /> 라이벌 턴 빠르게</label>
+            <small id="fast-turns-note" hidden>기기의 동작 줄이기 설정 때문에 라이벌 턴이 빠르게 진행됩니다.</small>
             <div class="map-options">
-              <label><input type="checkbox" id="settings-effects" checked /> Ambient animation</label>
-              <label><input type="checkbox" id="settings-grid" checked /> Tile grid</label>
-              <label><input type="checkbox" id="settings-yields" /> Tile yields</label>
-              <label><input type="checkbox" id="settings-resources" checked /> Resource icons</label>
-              <label><input type="checkbox" id="settings-sites" checked /> City site suggestions</label>
+              <label><input type="checkbox" id="settings-effects" checked /> 주변 애니메이션</label>
+              <label><input type="checkbox" id="settings-grid" checked /> 타일 격자</label>
+              <label><input type="checkbox" id="settings-yields" /> 타일 산출량</label>
+              <label><input type="checkbox" id="settings-resources" checked /> 자원 아이콘</label>
+              <label><input type="checkbox" id="settings-sites" checked /> 도시 부지 추천</label>
             </div>
           </fieldset>
-          <fieldset hidden><legend>Campaign reports</legend>
-            <label><input type="checkbox" id="settings-reports" /> Share solo campaign progress for game balancing</label>
-            <small>Private reports track civilizations, economy, research, combat totals and outcomes for 90 days.</small>
+          <fieldset hidden><legend>캠페인 보고서</legend>
+            <label><input type="checkbox" id="settings-reports" /> 게임 밸런스를 위해 솔로 캠페인 진행 상황 공유</label>
+            <small>비공개 보고서에 문명, 경제, 연구, 전투 합계와 결과가 90일간 기록됩니다.</small>
           </fieldset>
-          <fieldset class="settings-tutorial"><legend>Tutorial</legend>
-            <button type="button" class="hud-btn" id="settings-guide" hidden>Guided tutorial</button>
-            <button type="button" class="hud-btn" id="settings-tour" hidden>Replay map tour</button>
+          <fieldset class="settings-tutorial"><legend>튜토리얼</legend>
+            <button type="button" class="hud-btn" id="settings-guide" hidden>안내 튜토리얼</button>
+            <button type="button" class="hud-btn" id="settings-tour" hidden>지도 투어 다시 보기</button>
           </fieldset>
         </div>
       </form>
     </dialog>
     <dialog id="campaign-setup" class="folio" aria-labelledby="setup-title">
       <form class="folio-body">
-        <header class="modal-header"><h2 id="setup-title">New campaign</h2><button type="button" class="hud-btn icon-control" data-close aria-label="Close campaign setup" data-tip="Close campaign setup"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+        <header class="modal-header"><h2 id="setup-title">새 캠페인</h2><button type="button" class="hud-btn icon-control" data-close aria-label="캠페인 설정 닫기" data-tip="캠페인 설정 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
         <div class="setup-columns">
-          <div class="setup-field setup-nation"><label class="setup-label" data-dropdown="setup-player">Civilization</label><cartography-dropdown id="setup-player"></cartography-dropdown></div>
+          <div class="setup-field setup-nation"><label class="setup-label" data-dropdown="setup-player">문명</label><cartography-dropdown id="setup-player"></cartography-dropdown></div>
           <div class="setup-reference">
-            <section class="setup-preview" aria-label="Civilization traits" aria-live="polite">
+            <section class="setup-preview" aria-label="문명 특성" aria-live="polite">
               <header><img class="civ-portrait" alt="" width="88" height="88"/><div><h3 class="civ-name"></h3><p class="civ-leader"></p></div></header>
               <h4 class="civ-trait"></h4><p class="civ-description"></p><dl></dl>
             </section>
             <figure class="setup-chart"><img class="world-plate" src="/assets/worlds/continents.webp" loading="lazy" decoding="async" alt="" width="528" height="180"/><figcaption id="world-help"></figcaption></figure>
           </div>
-          <section class="setup-fields" aria-label="Campaign settings">
-            <div><div class="setup-field"><label class="setup-label" data-dropdown="setup-difficulty">Difficulty</label><cartography-dropdown id="setup-difficulty"></cartography-dropdown></div><p id="difficulty-help"></p></div>
+          <section class="setup-fields" aria-label="캠페인 설정">
+            <div><div class="setup-field"><label class="setup-label" data-dropdown="setup-difficulty">난이도</label><cartography-dropdown id="setup-difficulty"></cartography-dropdown></div><p id="difficulty-help"></p></div>
             <details class="setup-advanced">
-              <summary>Map &amp; starting options</summary>
-              <div class="setup-field"><label class="setup-label" data-dropdown="setup-forces">Starting forces</label><cartography-dropdown id="setup-forces"></cartography-dropdown><p id="forces-help"></p></div>
-              <div class="setup-pair"><div class="setup-field"><label class="setup-label" data-dropdown="setup-world">World type</label><cartography-dropdown id="setup-world"></cartography-dropdown></div>
-              <div class="setup-field"><label class="setup-label" data-dropdown="setup-size">Map size</label><cartography-dropdown id="setup-size"></cartography-dropdown></div></div>
-              <div class="setup-field"><label class="setup-label" data-dropdown="setup-opponents">AI opponents</label><cartography-dropdown id="setup-opponents"></cartography-dropdown></div>
-              <label>Map seed <span class="seed-row"><input id="campaign-seed" name="seed" type="number" min="0" max="4294967295" step="1" placeholder="Random" inputmode="numeric"/><button data-roll type="button" class="hud-btn">Roll seed</button></span></label>
+              <summary>지도 및 시작 옵션</summary>
+              <div class="setup-field"><label class="setup-label" data-dropdown="setup-forces">시작 병력</label><cartography-dropdown id="setup-forces"></cartography-dropdown><p id="forces-help"></p></div>
+              <div class="setup-pair"><div class="setup-field"><label class="setup-label" data-dropdown="setup-world">세계 유형</label><cartography-dropdown id="setup-world"></cartography-dropdown></div>
+              <div class="setup-field"><label class="setup-label" data-dropdown="setup-size">지도 크기</label><cartography-dropdown id="setup-size"></cartography-dropdown></div></div>
+              <div class="setup-field"><label class="setup-label" data-dropdown="setup-opponents">AI 상대</label><cartography-dropdown id="setup-opponents"></cartography-dropdown></div>
+              <label>지도 시드 <span class="seed-row"><input id="campaign-seed" name="seed" type="number" min="0" max="4294967295" step="1" placeholder="무작위" inputmode="numeric"/><button data-roll type="button" class="hud-btn">시드 굴리기</button></span></label>
             </details>
           </section>
         </div>
-        <footer><label class="setup-tutorial"><input type="checkbox" id="setup-tutorial"/> Include guided tutorial</label><span id="setup-hint" role="status"></span><button class="hud-btn hud-btn-primary" type="submit">Start campaign</button></footer>
+        <footer><label class="setup-tutorial"><input type="checkbox" id="setup-tutorial"/> 안내 튜토리얼 포함</label><span id="setup-hint" role="status"></span><button class="hud-btn hud-btn-primary" type="submit">캠페인 시작</button></footer>
       </form>
     </dialog>
     <dialog id="victory-screen" class="folio" aria-labelledby="victory-heading">
       <header class="victory-masthead">
         <img src="/assets/ui/icons/frames/victory.png" alt="" />
-        <div><h2 id="victory-heading">Victory</h2><p id="victory-date"></p></div>
-        <button class="hud-btn icon-control" id="victory-close" aria-label="Close victory screen" autofocus><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button>
+        <div><h2 id="victory-heading">승리</h2><p id="victory-date"></p></div>
+        <button class="hud-btn icon-control" id="victory-close" aria-label="승리 화면 닫기" autofocus><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button>
       </header>
       <div class="victory-scroll">
         <div class="victory-pages">
-          <p id="victory-overview">Complete <strong>any one</strong> of the four victory paths below before a rival does. Select a path to review its requirements or pin it to the map.</p>
-          <button type="button" class="counsel-link" id="victory-counsel" aria-controls="advisor-council" aria-haspopup="dialog" hidden>Ask the High Council about victory</button>
-          <section id="rival-races" aria-labelledby="rival-races-heading" hidden><h3 id="rival-races-heading" tabindex="-1">Rival victory deadlines</h3><ul></ul></section>
-          <nav id="victory-paths" aria-label="Victory paths"></nav>
+          <p id="victory-overview"><strong>네 가지 승리 경로 중 하나</strong>를 라이벌보다 먼저 달성하세요. 경로를 선택하면 조건을 확인하거나 지도에 고정할 수 있습니다.</p>
+          <button type="button" class="counsel-link" id="victory-counsel" aria-controls="advisor-council" aria-haspopup="dialog" hidden>대평의회에 승리에 대해 묻기</button>
+          <section id="rival-races" aria-labelledby="rival-races-heading" hidden><h3 id="rival-races-heading" tabindex="-1">라이벌 승리 기한</h3><ul></ul></section>
+          <nav id="victory-paths" aria-label="승리 경로"></nav>
           <div id="victory-tracks">
             <section class="victory-path" aria-labelledby="victory-path-name">
               <header class="victory-plate"><div><h3 id="victory-path-name" tabindex="-1"></h3><p id="victory-objective"></p><p id="victory-rule"></p><p id="victory-race" aria-live="polite"></p><p id="victory-government"></p></div><img id="victory-illustration" width="240" height="150" decoding="async" alt="" /></header>
-              <h4>Victory requirements</h4><ul id="victory-requirements"></ul>
+              <h4>승리 조건</h4><ul id="victory-requirements"></ul>
               <section class="victory-roadmap" aria-labelledby="victory-goal-label">
-                <header><h4 id="victory-goal-label">Next milestone</h4><button type="button" class="hud-btn" id="victory-pin" aria-pressed="false"><img src="/assets/ui/folio/map-pin.webp" alt=""><span>Pin to map</span></button></header>
+                <header><h4 id="victory-goal-label">다음 이정표</h4><button type="button" class="hud-btn" id="victory-pin" aria-pressed="false"><img src="/assets/ui/folio/map-pin.webp" alt=""><span>지도에 고정</span></button></header>
                 <strong id="victory-goal"></strong><p id="victory-goal-hint"></p>
                 <div id="victory-program" hidden><p></p><button type="button" class="hud-btn"></button></div>
-                <details id="victory-stages"><summary><span></span></summary><p>Milestones are recorded at the end of your turn. You can earn them in any order.</p><ol></ol></details>
+                <details id="victory-stages"><summary><span></span></summary><p>이정표는 턴 종료 시 기록됩니다. 순서와 관계없이 달성할 수 있습니다.</p><ol></ol></details>
               </section>
-              <div class="victory-order"><h4>To secure victory</h4><p id="victory-next"></p><button class="hud-btn hud-btn-primary" id="launch-ship" hidden>Launch spaceship</button></div>
+              <div class="victory-order"><h4>승리를 확정하려면</h4><p id="victory-next"></p><button class="hud-btn hud-btn-primary" id="launch-ship" hidden>우주선 발사</button></div>
             </section>
             <section class="victory-nations" aria-labelledby="victory-nations-title">
-              <h3 id="victory-nations-title">Known civilizations</h3><ul id="victory-standings"></ul>
-              <p id="victory-contact-note">Meet another civilization to compare its progress here.</p>
+              <h3 id="victory-nations-title">알려진 문명</h3><ul id="victory-standings"></ul>
+              <p id="victory-contact-note">다른 문명과 만나면 여기서 진행 상황을 비교할 수 있습니다.</p>
             </section>
           </div>
         </div>
@@ -374,109 +374,109 @@
       <header class="outcome-hero">
         <div class="outcome-heading">
           <p id="endgame-date"></p>
-          <div class="outcome-title"><img class="victory-seal" src="/assets/ui/icons/frames/victory.png" alt=""/><h2 id="endgame-title" tabindex="-1">Victory</h2></div>
+          <div class="outcome-title"><img class="victory-seal" src="/assets/ui/icons/frames/victory.png" alt=""/><h2 id="endgame-title" tabindex="-1">승리</h2></div>
           <p id="endgame-summary"></p>
         </div>
         <img id="outcome-painting" width="320" height="200" decoding="async" alt=""/>
       </header>
-      <nav id="report-nav" aria-label="Campaign report">
-        <button class="hud-btn" data-page="result" aria-pressed="true">Result</button>
-        <button class="hud-btn" data-page="nations" aria-pressed="false">Compare civilizations</button>
-        <button class="hud-btn" data-page="record" aria-pressed="false">Campaign record</button>
+      <nav id="report-nav" aria-label="캠페인 보고서">
+        <button class="hud-btn" data-page="result" aria-pressed="true">결과</button>
+        <button class="hud-btn" data-page="nations" aria-pressed="false">문명 비교</button>
+        <button class="hud-btn" data-page="record" aria-pressed="false">캠페인 기록</button>
       </nav>
-      <div id="report-scroll" tabindex="0" aria-label="Report details">
+      <div id="report-scroll" tabindex="0" aria-label="보고서 상세">
         <section id="report-result">
           <div class="result-spread">
-            <section><h3 id="result-heading">Victory conditions</h3><p id="result-rule"></p><ul id="result-criteria"></ul>
+            <section><h3 id="result-heading">승리 조건</h3><p id="result-rule"></p><ul id="result-criteria"></ul>
               <p id="endgame-conquest" hidden></p>
             </section>
-            <section><h3 id="result-nations-label">Civilizations at the finish</h3><ul id="result-nations"></ul></section>
+            <section><h3 id="result-nations-label">종료 시점의 문명들</h3><ul id="result-nations"></ul></section>
           </div>
-          <section id="result-turns" hidden><h3>Turning points</h3><ol></ol></section>
-          <h3>Your empire at the finish</h3><div id="empire-stats"></div>
+          <section id="result-turns" hidden><h3>전환점</h3><ol></ol></section>
+          <h3>종료 시점의 내 제국</h3><div id="empire-stats"></div>
         </section>
-        <section id="report-nations" hidden><h3>Compare civilizations</h3><div class="report-options" id="nation-metrics" role="group" aria-label="Statistics category"></div><div class="report-table-scroll" tabindex="0" aria-label="Civilization statistics"><table id="nation-table"></table></div></section>
-        <section id="report-record" hidden><h3>Campaign record</h3><div class="report-options" id="record-metrics" role="group" aria-label="Historical statistic"></div>
+        <section id="report-nations" hidden><h3>문명 비교</h3><div class="report-options" id="nation-metrics" role="group" aria-label="통계 분류"></div><div class="report-table-scroll" tabindex="0" aria-label="문명 통계"><table id="nation-table"></table></div></section>
+        <section id="report-record" hidden><h3>캠페인 기록</h3><div class="report-options" id="record-metrics" role="group" aria-label="역대 통계"></div>
           <p id="record-coverage"></p><div id="record-legend"></div><div id="record-chart"></div>
-          <div class="report-table-scroll" tabindex="0" aria-label="Recorded values by turn"><table id="record-table"></table></div>
+          <div class="report-table-scroll" tabindex="0" aria-label="턴별 기록 값"><table id="record-table"></table></div>
         </section>
       </div>
       <footer>
         <div class="endgame-actions">
-          <button id="continue-conquest" class="hud-btn hud-btn-primary" hidden><img class="medal" src="/assets/ui/icons/frames/victory.png" alt="" />Continue conquest</button>
-          <button id="new-campaign" class="hud-btn hud-btn-primary" aria-haspopup="dialog" aria-controls="campaign-setup"><img class="medal" src="/assets/ui/controls/frames/ctrl_new_game.png" alt="" />New campaign</button>
-          <button id="endgame-scenarios" class="hud-btn" aria-haspopup="dialog" hidden>Choose scenario</button>
-          <button id="endgame-main-menu" class="hud-btn"><img class="medal" src="/assets/title/rose.webp" alt="" />Main menu</button>
-          <button id="endgame-history" class="hud-btn" aria-haspopup="dialog" aria-controls="event-history"><img class="medal" src="/assets/events/chronicle.webp" alt="" /><span>Event history</span></button>
-          <button id="endgame-load" class="hud-btn" aria-haspopup="dialog"><img class="medal" src="/assets/ui/controls/frames/ctrl_load.png" alt="" />Load saved game</button>
+          <button id="continue-conquest" class="hud-btn hud-btn-primary" hidden><img class="medal" src="/assets/ui/icons/frames/victory.png" alt="" />정복 계속</button>
+          <button id="new-campaign" class="hud-btn hud-btn-primary" aria-haspopup="dialog" aria-controls="campaign-setup"><img class="medal" src="/assets/ui/controls/frames/ctrl_new_game.png" alt="" />새 캠페인</button>
+          <button id="endgame-scenarios" class="hud-btn" aria-haspopup="dialog" hidden>시나리오 선택</button>
+          <button id="endgame-main-menu" class="hud-btn"><img class="medal" src="/assets/title/rose.webp" alt="" />메인 메뉴</button>
+          <button id="endgame-history" class="hud-btn" aria-haspopup="dialog" aria-controls="event-history"><img class="medal" src="/assets/events/chronicle.webp" alt="" /><span>사건 기록</span></button>
+          <button id="endgame-load" class="hud-btn" aria-haspopup="dialog"><img class="medal" src="/assets/ui/controls/frames/ctrl_load.png" alt="" />저장한 게임 불러오기</button>
         </div>
         <p id="endgame-status" role="status"></p>
       </footer>
     </dialog>
     <dialog id="diplomacy" class="folio" aria-labelledby="dip-title">
       <div class="dip-book">
-        <header class="dip-header"><h2 id="dip-title">Diplomacy</h2><span id="dip-date"></span><button id="dip-close" class="hud-btn icon-control" type="button" aria-label="Close diplomacy"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
-        <div id="dip-empty" hidden><img src="/assets/advisors/foreign.webp" alt="" /><div><h3>No foreign contacts yet</h3><p>Explore until a unit, city, or border of another civilization comes into view. Its leader will appear here.</p></div></div>
+        <header class="dip-header"><h2 id="dip-title">외교</h2><span id="dip-date"></span><button id="dip-close" class="hud-btn icon-control" type="button" aria-label="외교 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+        <div id="dip-empty" hidden><img src="/assets/advisors/foreign.webp" alt="" /><div><h3>아직 외국과 접촉이 없습니다</h3><p>다른 문명의 유닛, 도시, 국경이 시야에 들어올 때까지 탐험하세요. 그 문명의 지도자가 여기에 나타납니다.</p></div></div>
         <div id="dip-content">
-          <nav id="dip-contacts" aria-label="Foreign courts"></nav>
+          <nav id="dip-contacts" aria-label="외국 궁정"></nav>
           <div class="dip-audience">
-            <section id="dip-inbox" hidden aria-labelledby="dip-inbox-title"><h4 id="dip-inbox-title" tabindex="-1">Incoming proposals</h4><div id="dip-inbox-list"></div></section>
+            <section id="dip-inbox" hidden aria-labelledby="dip-inbox-title"><h4 id="dip-inbox-title" tabindex="-1">받은 제안</h4><div id="dip-inbox-list"></div></section>
             <div class="dip-intro">
               <img id="dip-portrait" alt="" width="164" height="164" />
               <div><p id="dip-nation"></p><h3 id="dip-leader"></h3><p id="dip-style"></p><strong id="dip-status"></strong><p id="dip-trait"><b></b> <span></span></p></div>
             </div>
             <p id="dip-viewpoint"></p>
-            <details id="dip-relations"><summary>Relationship <strong id="dip-score"></strong></summary><dl id="dip-factors"></dl></details>
+            <details id="dip-relations"><summary>관계 <strong id="dip-score"></strong></summary><dl id="dip-factors"></dl></details>
             <section id="dip-ledger" aria-labelledby="dip-ledger-title">
-              <h4 id="dip-ledger-title" tabindex="-1"><img src="/assets/events/chronicle.webp" alt=""><span>Court record</span></h4>
+              <h4 id="dip-ledger-title" tabindex="-1"><img src="/assets/events/chronicle.webp" alt=""><span>궁정 기록</span></h4>
               <p id="dip-ledger-empty"></p>
               <div class="dip-ledger-columns">
-                <section id="dip-agreements"><h5>In effect</h5><ul id="dip-deals"></ul></section>
-                <section id="dip-exchanges"><h5>Latest exchange</h5><div id="dip-latest"></div>
+                <section id="dip-agreements"><h5>적용 중</h5><ul id="dip-deals"></ul></section>
+                <section id="dip-exchanges"><h5>최근 교류</h5><div id="dip-latest"></div>
                   <details id="dip-earlier"><summary></summary><ol></ol></details>
                 </section>
               </div>
             </section>
             <details id="dip-atlas" hidden><summary></summary><div class="dip-buttons" id="dip-cities"></div></details>
-            <details id="dip-espionage"><summary><img src="/assets/diplomacy/survey-charts.webp" alt="">Espionage</summary>
-              <div class="spy-dossier"><div class="dip-buttons" role="group" aria-label="Target city" id="spy-cities"></div>
+            <details id="dip-espionage"><summary><img src="/assets/diplomacy/survey-charts.webp" alt="">첩보</summary>
+              <div class="spy-dossier"><div class="dip-buttons" role="group" aria-label="대상 도시" id="spy-cities"></div>
                 <p id="spy-brief"></p><div id="spy-orders"></div><p id="spy-report" role="status" tabindex="-1"></p>
               </div>
             </details>
             <div class="dip-negotiations">
-              <section aria-labelledby="dip-treaties"><h4 id="dip-treaties">Diplomatic actions</h4><div id="dip-envoys"></div><p id="dip-treaty-note"></p><div class="dip-buttons"><button id="dip-treaty-action" class="hud-btn" type="button"></button><button id="dip-war" class="dip-danger" type="button" aria-controls="dip-war-review">Declare war</button></div>
+              <section aria-labelledby="dip-treaties"><h4 id="dip-treaties">외교 행동</h4><div id="dip-envoys"></div><p id="dip-treaty-note"></p><div class="dip-buttons"><button id="dip-treaty-action" class="hud-btn" type="button"></button><button id="dip-war" class="dip-danger" type="button" aria-controls="dip-war-review">전쟁 선포</button></div>
                 <div id="dip-settlement"></div>
-                <div id="dip-war-review" hidden><p id="dip-war-terms"></p><p id="dip-aim-terms" hidden></p><div class="dip-buttons"><button id="dip-cancel" class="hud-btn" type="button">Stay at peace</button><button id="dip-confirm" class="dip-danger" type="button">Confirm war</button><button id="dip-confirm-aim" class="dip-danger" type="button" hidden></button></div></div>
+                <div id="dip-war-review" hidden><p id="dip-war-terms"></p><p id="dip-aim-terms" hidden></p><div class="dip-buttons"><button id="dip-cancel" class="hud-btn" type="button">평화 유지</button><button id="dip-confirm" class="dip-danger" type="button">전쟁 확정</button><button id="dip-confirm-aim" class="dip-danger" type="button" hidden></button></div></div>
               </section>
-              <section aria-labelledby="dip-trade-title"><h4 id="dip-trade-title">Negotiating table</h4><p id="dip-trade-note"></p>
+              <section aria-labelledby="dip-trade-title"><h4 id="dip-trade-title">협상 테이블</h4><p id="dip-trade-note"></p>
                 <form id="dip-form">
                   <button id="dip-suggestion" type="button" class="hud-btn" hidden></button>
-                  <div class="dip-table"><fieldset id="dip-give"><legend>You offer</legend></fieldset><fieldset id="dip-ask"><legend>You request</legend></fieldset></div>
+                  <div class="dip-table"><fieldset id="dip-give"><legend>내가 제시</legend></fieldset><fieldset id="dip-ask"><legend>내가 요청</legend></fieldset></div>
                   <p id="dip-offer" role="status"></p>
-                  <div class="dip-buttons"><button id="dip-trade" type="submit" class="hud-btn hud-btn-primary">Propose deal</button><button id="dip-counter" class="hud-btn" type="button" hidden></button></div>
+                  <div class="dip-buttons"><button id="dip-trade" type="submit" class="hud-btn hud-btn-primary">거래 제안</button><button id="dip-counter" class="hud-btn" type="button" hidden></button></div>
                 </form>
               </section>
             </div>
           </div>
         </div>
       </div>
-      <div id="dip-response" hidden><p id="dip-receipt" role="status" tabindex="-1"></p><button id="dip-view-record" class="hud-btn" type="button">View record</button></div>
+      <div id="dip-response" hidden><p id="dip-receipt" role="status" tabindex="-1"></p><button id="dip-view-record" class="hud-btn" type="button">기록 보기</button></div>
     </dialog>
 
     <dialog id="advisor-council" class="folio" aria-labelledby="council-title">
       <div class="folio-body">
-        <header class="modal-header"><h2 id="council-title">High Council</h2><span class="council-date"><img src="/assets/ui/chrome/turn-hourglass.png" width="16" height="19" alt="" /><span id="council-turn"></span></span><button class="hud-btn icon-control" data-close aria-label="Close High Council" data-tip="Close council"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
-        <nav id="council-offices" aria-label="Choose an advisor"></nav>
+        <header class="modal-header"><h2 id="council-title">대평의회</h2><span class="council-date"><img src="/assets/ui/chrome/turn-hourglass.png" width="16" height="19" alt="" /><span id="council-turn"></span></span><button class="hud-btn icon-control" data-close aria-label="대평의회 닫기" data-tip="평의회 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+        <nav id="council-offices" aria-label="조언자 선택"></nav>
         <article class="council-brief" aria-labelledby="advice-heading" aria-live="polite">
           <h3 id="advice-heading"></h3><p id="advice-message"></p><p id="advice-reply" hidden></p>
         </article>
         <p id="advice-receipt" role="status"></p>
-        <footer class="council-orders"><button id="advice-order" class="hud-btn hud-btn-gold" hidden></button><button id="advice-action" class="hud-btn"></button><button id="advice-next" class="hud-btn hud-btn-primary">Next speaker</button></footer>
+        <footer class="council-orders"><button id="advice-order" class="hud-btn hud-btn-gold" hidden></button><button id="advice-action" class="hud-btn"></button><button id="advice-next" class="hud-btn hud-btn-primary">다음 발언자</button></footer>
         <p id="council-news" tabindex="-1" hidden></p>
         <details id="council-victory" hidden>
-          <summary><img src="/assets/ui/icons/frames/victory.png" alt="" width="26" height="26" /><strong>Victory counsel</strong><span id="counsel-favored"></span></summary>
+          <summary><img src="/assets/ui/icons/frames/victory.png" alt="" width="26" height="26" /><strong>승리 조언</strong><span id="counsel-favored"></span></summary>
           <p id="counsel-reason"></p>
-          <p class="counsel-next"><strong>Next step</strong> <span id="counsel-next"></span></p>
+          <p class="counsel-next"><strong>다음 단계</strong> <span id="counsel-next"></span></p>
           <p id="counsel-tradeoff" hidden></p>
           <div class="counsel-actions"><button type="button" class="hud-btn" id="counsel-review" aria-haspopup="dialog" hidden></button><button type="button" class="counsel-link" id="counsel-plan" aria-controls="victory-screen" aria-haspopup="dialog"></button></div>
           <details id="counsel-alternative" hidden><summary></summary><p></p>
@@ -487,8 +487,8 @@
     </dialog>
     <dialog id="event-history" class="folio" aria-labelledby="history-title">
       <div class="folio-body">
-        <header class="chronicle-header"><img src="/assets/events/chronicle.webp" alt="" /><h2 id="history-title">Event history</h2><button class="hud-btn icon-control" aria-label="Close event history"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
-        <div id="chronicle-tabs" role="tablist" aria-label="Civilization history"></div>
+        <header class="chronicle-header"><img src="/assets/events/chronicle.webp" alt="" /><h2 id="history-title">사건 기록</h2><button class="hud-btn icon-control" aria-label="사건 기록 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+        <div id="chronicle-tabs" role="tablist" aria-label="문명 역사"></div>
         <div id="chronicle-pages" class="chronicle-pages" tabindex="0" role="tabpanel"></div>
       </div>
     </dialog>
@@ -497,7 +497,7 @@
         <h2 id="surprise-title"></h2>
         <p id="surprise-terms"></p>
         <p id="surprise-opinion"></p>
-        <div class="dip-buttons"><button class="hud-btn" value="cancel" autofocus>Stay at peace</button><button class="dip-danger" value="attack">Attack now</button></div>
+        <div class="dip-buttons"><button class="hud-btn" value="cancel" autofocus>평화 유지</button><button class="dip-danger" value="attack">지금 공격</button></div>
       </form>
     </dialog>
     <dialog id="event-notice" class="folio" role="alertdialog" aria-labelledby="event-kind event-title" aria-describedby="event-body event-rewards">
@@ -510,82 +510,82 @@
           <p id="event-body"></p>
           <div id="event-rewards" hidden><strong></strong><ul></ul></div>
         </div>
-        <button class="hud-btn hud-btn-primary" type="submit">Acknowledge</button>
+        <button class="hud-btn hud-btn-primary" type="submit">확인</button>
       </form>
     </dialog>
     <dialog id="turn-decisions" class="folio" aria-labelledby="decision-title">
-      <div class="folio-body"><header class="modal-header"><h2 id="decision-title">Your orders</h2><span id="decision-turn"></span></header>
+      <div class="folio-body"><header class="modal-header"><h2 id="decision-title">내 명령</h2><span id="decision-turn"></span></header>
         <div id="decision-list"></div>
         <details id="decision-report" hidden><summary></summary><div></div></details>
-        <footer><button id="decision-map" class="hud-btn" type="button">Back to map</button><button id="decision-end" class="hud-btn" type="button">End turn now</button></footer>
+        <footer><button id="decision-map" class="hud-btn" type="button">지도로 돌아가기</button><button id="decision-end" class="hud-btn" type="button">지금 턴 종료</button></footer>
       </div>
     </dialog>
     <dialog id="rally-roster" class="folio" aria-labelledby="rally-title">
-      <header class="modal-header"><h2 id="rally-title">Rally units</h2><button class="hud-btn icon-control" data-close aria-label="Close rally roster"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
-      <p>Choose units from anywhere on the map. You can also Shift-click troops directly on the map.</p>
-      <div class="rally-tools"><button class="hud-btn" id="rally-military">Select military</button><button class="hud-btn" id="rally-clear">Clear selection</button></div>
-      <div id="rally-list" role="group" aria-label="Your units"></div>
-      <footer><strong id="rally-count" aria-live="polite"></strong><button class="hud-btn hud-btn-gold" id="rally-pick">Choose destination</button></footer>
+      <header class="modal-header"><h2 id="rally-title">유닛 집결</h2><button class="hud-btn icon-control" data-close aria-label="집결 명단 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+      <p>지도 어디서든 유닛을 고르세요. 지도에서 Shift-클릭으로 부대를 직접 고를 수도 있습니다.</p>
+      <div class="rally-tools"><button class="hud-btn" id="rally-military">군사 유닛 선택</button><button class="hud-btn" id="rally-clear">선택 해제</button></div>
+      <div id="rally-list" role="group" aria-label="내 유닛"></div>
+      <footer><strong id="rally-count" aria-live="polite"></strong><button class="hud-btn hud-btn-gold" id="rally-pick">목적지 선택</button></footer>
     </dialog>
     <dialog id="era-dispatch" class="folio" aria-labelledby="era-title">
       <header><img id="era-seal" width="56" height="56" decoding="async" alt=""><div><p id="era-date"></p><h2 id="era-title" tabindex="-1"></h2></div></header>
       <div class="era-pages">
         <section id="era-arrival"><img id="era-painting" width="480" height="270" decoding="async" alt=""><p id="era-bonus"></p></section>
-        <section class="era-roll" aria-labelledby="era-roll-title"><header><h3 id="era-roll-title">Unit upgrades</h3><strong id="era-gold"></strong></header>
+        <section class="era-roll" aria-labelledby="era-roll-title"><header><h3 id="era-roll-title">유닛 업그레이드</h3><strong id="era-gold"></strong></header>
           <p id="era-instructions"></p><ul id="era-units"></ul></section>
       </div>
-      <footer><span role="status" id="era-result"></span><button class="hud-btn" id="era-continue">Continue</button></footer>
+      <footer><span role="status" id="era-result"></span><button class="hud-btn" id="era-continue">계속</button></footer>
     </dialog>
     <dialog id="government-choice" class="folio" aria-labelledby="government-title" aria-describedby="government-context">
       <div class="folio-body">
         <div class="government-pages">
-          <header><h2 id="government-title" tabindex="-1">Choose a government</h2><p id="government-context"></p></header>
+          <header><h2 id="government-title" tabindex="-1">정부 선택</h2><p id="government-context"></p></header>
           <div class="government-options"></div>
         </div>
-        <footer><button type="button" class="hud-btn" id="government-later">Decide later</button><small>You can change governments in the Technology Tree.</small></footer>
+        <footer><button type="button" class="hud-btn" id="government-later">나중에 결정</button><small>기술 트리에서 정부를 바꿀 수 있습니다.</small></footer>
       </div>
     </dialog>
     <aside id="map-order-advice" class="advisor-advice" popover="auto" aria-labelledby="map-order-advice-title">
       <h3 id="map-order-advice-title"></h3><dl></dl>
-      <button class="hud-btn" type="button" popovertarget="map-order-advice" popovertargetaction="hide">Close advice</button>
+      <button class="hud-btn" type="button" popovertarget="map-order-advice" popovertargetaction="hide">조언 닫기</button>
     </aside>
     <dialog id="tech-modal" class="folio" aria-labelledby="tree-title">
       <div class="folio-body">
-        <header class="modal-header"><h2 id="tree-title">Technology Tree</h2><button class="hud-btn icon-control" data-close aria-label="Close technology tree" data-tip="Close technology tree"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
-        <aside id="research-advice" class="advisor-advice" popover="auto" aria-labelledby="recommend-title"><h3 id="recommend-title"></h3><dl></dl><button class="hud-btn" type="button" popovertarget="research-advice" popovertargetaction="hide">Close advice</button></aside>
+        <header class="modal-header"><h2 id="tree-title">기술 트리</h2><button class="hud-btn icon-control" data-close aria-label="기술 트리 닫기" data-tip="기술 트리 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+        <aside id="research-advice" class="advisor-advice" popover="auto" aria-labelledby="recommend-title"><h3 id="recommend-title"></h3><dl></dl><button class="hud-btn" type="button" popovertarget="research-advice" popovertargetaction="hide">조언 닫기</button></aside>
         <details id="tree-government"><summary></summary><div class="government-list"></div></details>
-        <nav class="era-nav" aria-label="Jump to era"></nav>
-        <div class="tree-scroll" tabindex="0" aria-label="Technology tree by prerequisite depth"><div class="tree-board"></div></div>
+        <nav class="era-nav" aria-label="시대로 이동"></nav>
+        <div class="tree-scroll" tabindex="0" aria-label="선행 기술 깊이별 기술 트리"><div class="tree-board"></div></div>
       </div>
     </dialog>
     <dialog id="codex-modal" class="folio" aria-labelledby="codex-title">
       <div class="folio-body">
-        <header class="modal-header"><h2 id="codex-title">Meridian Codex</h2><button class="hud-btn icon-control" data-close aria-label="Close Codex" data-tip="Close Codex"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+        <header class="modal-header"><h2 id="codex-title">메리디안 대백과</h2><button class="hud-btn icon-control" data-close aria-label="대백과 닫기" data-tip="대백과 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
         <div class="codex-layout">
           <aside class="codex-sidebar">
             <div class="codex-lookup">
-              <div class="codex-search"><input type="search" placeholder="Search all entries" aria-label="Search all Codex entries" /><button type="button" id="codex-clear" aria-label="Clear search" hidden><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></div>
-              <button id="codex-browse" class="hud-btn" type="button" aria-expanded="false" aria-controls="codex-catalog">Browse index</button>
+              <div class="codex-search"><input type="search" placeholder="모든 항목 검색" aria-label="대백과 전체 검색" /><button type="button" id="codex-clear" aria-label="검색 지우기" hidden><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></div>
+              <button id="codex-browse" class="hud-btn" type="button" aria-expanded="false" aria-controls="codex-catalog">색인 보기</button>
             </div>
             <div id="codex-catalog">
-              <nav class="codex-tabs" aria-label="Codex categories"></nav>
-              <nav class="codex-index" aria-label="Codex entries"></nav>
+              <nav class="codex-tabs" aria-label="대백과 분류"></nav>
+              <nav class="codex-index" aria-label="대백과 항목"></nav>
             </div>
           </aside>
-          <article tabindex="0" aria-label="Selected entry"></article>
+          <article tabindex="0" aria-label="선택한 항목"></article>
         </div>
       </div>
     </dialog>
 
     <dialog id="city-overview" class="folio" aria-labelledby="overview-title">
-      <header class="modal-header"><img src="/assets/city-ledger/buildings.webp" class="overview-seal" alt="" /><div><h2 id="overview-title">City overview</h2><p id="overview-position"></p></div><button type="button" class="hud-btn icon-control" data-close aria-label="Close city overview"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
+      <header class="modal-header"><img src="/assets/city-ledger/buildings.webp" class="overview-seal" alt="" /><div><h2 id="overview-title">도시 개요</h2><p id="overview-position"></p></div><button type="button" class="hud-btn icon-control" data-close aria-label="도시 개요 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button></header>
       <div class="folio-body">
         <p id="overview-order"></p>
-        <div id="overview-columns" aria-hidden="true"><span>City</span><span>Production</span><span>Growth, trade &amp; territory</span></div>
-        <ol id="overview-cities" aria-label="Your cities"></ol>
+        <div id="overview-columns" aria-hidden="true"><span>도시</span><span>생산</span><span>성장, 교역 및 영토</span></div>
+        <ol id="overview-cities" aria-label="내 도시"></ol>
         <section id="overview-resources" aria-labelledby="overview-resources-title">
-          <h3 id="overview-resources-title">Resources</h3>
-          <p class="overview-resource-rule">One copy of a luxury or strategic resource is all your cities need; extra copies are spares to trade.</p>
+          <h3 id="overview-resources-title">자원</h3>
+          <p class="overview-resource-rule">도시가 필요한 사치 자원이나 전략 자원은 한 개면 충분합니다. 여분은 교역용 예비분입니다.</p>
           <ul id="overview-resource-list"></ul>
           <p id="overview-resource-missing"></p>
         </section>
@@ -596,61 +596,61 @@
         <header class="city-mast">
           <img id="city-panorama" class="city-panorama" width="640" height="160" decoding="async" alt="" />
           <div class="city-heading">
-            <div class="city-context-line"><p id="city-context"></p><button type="button" id="city-all" aria-haspopup="dialog" aria-controls="city-overview">All cities</button></div>
-            <h2 id="city-modal-title"><span class="sr-only">Population <span id="city-population"></span> </span><span id="city-name"></span></h2>
+            <div class="city-context-line"><p id="city-context"></p><button type="button" id="city-all" aria-haspopup="dialog" aria-controls="city-overview">모든 도시</button></div>
+            <h2 id="city-modal-title"><span class="sr-only">인구 <span id="city-population"></span> </span><span id="city-name"></span></h2>
             <p id="city-standing"><span id="city-pop-label"></span> <button id="city-loyalty" type="button" class="hud-btn" data-section="loyalty" aria-controls="loyalty-page" aria-pressed="false"><img class="medal" src="/assets/ui/icons/frames/culture.png" alt=""><span></span></button></p>
           </div>
-          <button id="btn-close-city" class="hud-btn icon-control" aria-label="Close city"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button>
+          <button id="btn-close-city" class="hud-btn icon-control" aria-label="도시 닫기"><img src="/assets/ui/controls/frames/ctrl_close.png" alt="" /></button>
         </header>
-        <dl id="city-yields" aria-label="City yields per turn"></dl>
-        <nav class="city-sections" aria-label="City management">
-          <button type="button" data-section="production" aria-controls="production-page" aria-pressed="true"><img src="/assets/city-ledger/production.webp" alt="" />Production</button>
-          <button type="button" data-section="citizens" aria-controls="citizens-page" aria-pressed="false"><img src="/assets/city-ledger/citizens.webp" alt="" />Citizens</button>
-          <button type="button" data-section="improvements" aria-controls="citizens-page" aria-pressed="false"><img src="/assets/improvements/farm.webp" alt="" />Improvements<span id="city-improvement-count" hidden></span></button>
-          <button type="button" data-section="holdings" aria-controls="holdings-page" aria-pressed="false"><img src="/assets/city-ledger/buildings.webp" alt="" />Holdings</button>
-          <button type="button" data-section="trade" aria-controls="trade-page" aria-pressed="false"><img src="/assets/city-ledger/trade.webp" alt="" />Trade</button>
+        <dl id="city-yields" aria-label="턴당 도시 산출량"></dl>
+        <nav class="city-sections" aria-label="도시 관리">
+          <button type="button" data-section="production" aria-controls="production-page" aria-pressed="true"><img src="/assets/city-ledger/production.webp" alt="" />생산</button>
+          <button type="button" data-section="citizens" aria-controls="citizens-page" aria-pressed="false"><img src="/assets/city-ledger/citizens.webp" alt="" />시민</button>
+          <button type="button" data-section="improvements" aria-controls="citizens-page" aria-pressed="false"><img src="/assets/improvements/farm.webp" alt="" />개선 시설<span id="city-improvement-count" hidden></span></button>
+          <button type="button" data-section="holdings" aria-controls="holdings-page" aria-pressed="false"><img src="/assets/city-ledger/buildings.webp" alt="" />보유 자산</button>
+          <button type="button" data-section="trade" aria-controls="trade-page" aria-pressed="false"><img src="/assets/city-ledger/trade.webp" alt="" />교역</button>
         </nav>
         <div id="city-pages" class="city-pages">
           <section id="loyalty-page" class="city-spread" hidden>
-            <div class="city-column"><h3>Border survey</h3><p>Nearby cities compete for land with the culture they have built up. Their claim weakens with distance.</p><div id="loyalty-chart" role="group" aria-label="Claims around the city center"></div><ul id="loyalty-claims"></ul>
-              <button class="hud-btn" id="loyalty-locate"><img class="medal" src="/assets/city-ledger/survey.webp" alt="">Show claims on map</button></div>
-            <div class="city-column"><h3>Loyalty outlook</h3><div id="loyalty-outlook"></div><div id="loyalty-factors"></div>
-              <h3>Influence abroad</h3><div id="loyalty-reach"></div></div>
+            <div class="city-column"><h3>국경 조사</h3><p>인근 도시는 쌓아 둔 문화로 땅을 두고 경쟁합니다. 거리가 멀수록 영향력이 약해집니다.</p><div id="loyalty-chart" role="group" aria-label="도시 중심부 주변 영토"></div><ul id="loyalty-claims"></ul>
+              <button class="hud-btn" id="loyalty-locate"><img class="medal" src="/assets/city-ledger/survey.webp" alt="">지도에 영향권 표시</button></div>
+            <div class="city-column"><h3>충성도 전망</h3><div id="loyalty-outlook"></div><div id="loyalty-factors"></div>
+              <h3>해외 영향력</h3><div id="loyalty-reach"></div></div>
           </section>
           <section id="production-page" class="city-spread">
             <div class="city-column">
-              <h3>Production queue</h3>
+              <h3>생산 대기열</h3>
               <div id="city-active-prod"></div>
               <button id="btn-rush-buy" class="hud-btn hud-btn-gold"></button>
               <p id="city-rush-note" class="city-note"></p>
-              <ol id="city-queue" aria-label="Production orders"></ol>
+              <ol id="city-queue" aria-label="생산 명령"></ol>
             </div>
             <div class="city-column">
-              <div class="city-column-heading"><h3>Build catalogue</h3><cartography-dropdown id="city-filter"></cartography-dropdown></div>
+              <div class="city-column-heading"><h3>건설 목록</h3><cartography-dropdown id="city-filter"></cartography-dropdown></div>
               <div id="city-build-list"></div>
-              <aside id="production-advice" class="advisor-advice" popover="auto" aria-labelledby="production-advice-title"><h3 id="production-advice-title"></h3><dl></dl><button type="button" class="hud-btn" popovertarget="production-advice" popovertargetaction="hide">Close advice</button></aside>
+              <aside id="production-advice" class="advisor-advice" popover="auto" aria-labelledby="production-advice-title"><h3 id="production-advice-title"></h3><dl></dl><button type="button" class="hud-btn" popovertarget="production-advice" popovertargetaction="hide">조언 닫기</button></aside>
             </div>
           </section>
           <section id="citizens-page" class="city-spread" hidden>
-            <div class="city-column"><h3 id="city-growth-heading">Population &amp; growth</h3><div id="city-growth"></div>
+            <div class="city-column"><h3 id="city-growth-heading">인구 및 성장</h3><div id="city-growth"></div>
               <div id="growth-plan" hidden>
                 <h3 id="growth-title"></h3><p id="growth-help" class="city-note"></p>
-                <button type="button" id="city-earthworks" class="hud-btn">Survey earthworks</button>
+                <button type="button" id="city-earthworks" class="hud-btn">토목 시설 조사</button>
               </div>
-              <div class="city-column-heading" id="city-governor"><h4>Governor focus</h4><cartography-dropdown id="city-focus"></cartography-dropdown></div>
-              <div id="city-territory" role="group" aria-label="City territory and worker assignments"></div>
+              <div class="city-column-heading" id="city-governor"><h4>총독 중점</h4><cartography-dropdown id="city-focus"></cartography-dropdown></div>
+              <div id="city-territory" role="group" aria-label="도시 영토와 일꾼 배치"></div>
               <div id="growth-advice" hidden></div>
-              <p class="city-note" id="worker-help">Look for the straw hat to see where a citizen works. Pin a plot to keep a citizen there. The governor favors improved plots, then follows your focus.</p>
+              <p class="city-note" id="worker-help">밀짚모자를 찾으면 시민이 일하는 곳을 알 수 있습니다. 부지를 고정하면 시민이 그곳에 머뭅니다. 총독은 개선된 부지를 우선하고, 그다음 설정한 중점을 따릅니다.</p>
             </div>
-            <div class="city-column"><h3 id="city-plots-title">Workable land</h3><div id="growth-result" role="status" tabindex="-1"></div><p id="city-workers" class="city-note"></p><div id="city-plots"><div id="growth-preview" hidden></div></div></div>
+            <div class="city-column"><h3 id="city-plots-title">작업 가능 토지</h3><div id="growth-result" role="status" tabindex="-1"></div><p id="city-workers" class="city-note"></p><div id="city-plots"><div id="growth-preview" hidden></div></div></div>
           </section>
           <section id="holdings-page" class="city-spread" hidden>
-            <div class="city-column"><h3>Buildings &amp; wonders</h3><div id="city-buildings"></div></div>
-            <div class="city-column"><h3>City survey</h3><div id="city-survey"></div></div>
+            <div class="city-column"><h3>건물 및 불가사의</h3><div id="city-buildings"></div></div>
+            <div class="city-column"><h3>도시 조사</h3><div id="city-survey"></div></div>
           </section>
           <section id="trade-page" class="city-spread" hidden>
-            <div class="city-column"><h3>Caravan ledger</h3><div id="city-caravans"></div></div>
-            <div class="city-column"><h3>Trade destinations</h3><div id="city-trade-destinations"></div></div>
+            <div class="city-column"><h3>상단 장부</h3><div id="city-caravans"></div></div>
+            <div class="city-column"><h3>교역 목적지</h3><div id="city-trade-destinations"></div></div>
           </section>
         </div>
         <div id="city-purchase-ledger"><span id="city-purchase-receipt" role="status"></span><strong id="city-purchase-balance"></strong></div>

@@ -26,11 +26,11 @@ export function eraBonus(nation: CivDef, era: typeof eras[number]) {
   return nation.eraBonuses[era.toLowerCase() as keyof CivDef['eraBonuses']];
 }
 export const categories = {
-  mechanics: 'Game mechanics',
+  mechanics: '게임 규칙',
   units: 'Units',
   buildings: 'Buildings',
   techs: 'Technologies',
-  terrain: 'Terrain & resources',
+  terrain: '지형과 자원',
   civs: 'Civilizations',
 };
 export type Category = keyof typeof categories;
@@ -74,14 +74,14 @@ function add(entry: CodexEntry) {
 }
 
 for (const [id, name, image, description] of [
-  ['village', 'Village', '/assets/events/village.webp', 'Enter a friendly village to receive a gift from its people.'],
-  ['ruins', 'Ancient ruins', '/assets/landmarks/frames/ancient_ruins.png', 'Enter the ruins to recover a cache or learn from surviving records.'],
-  ['camp', 'Barbarian camp', '/assets/landmarks/frames/barbarian_camp.png', `Barbarian warriors patrol near their camp and attack nearby units. Even when they leave, guards with ${SITE_DEFENSES.camp.strength} defense and ${SITE_DEFENSES.camp.hp} HP hold the camp. Occupy it with a land unit to collect the gold bounty. A camp can offer one bonus. Mongolia has a ${Math.round(BALANCE.barbarians.mongolSettlementChance * 100)}% chance to gain a city. Other civilizations have a ${Math.round(BALANCE.barbarians.campSettlementChance * 100)}% chance until their first camp joins them. A new city must be at least three tiles from every existing city. Instead of a settlement, a camp has a ${Math.round(BALANCE.barbarians.campResearchChance * 100)}% chance to grant science. If there is no room for a settlement or research is complete, the corresponding bonus is lost. New camps appear in unwatched wilderness until the Modern era, and their raiders sack towns without holding them.`],
+  ['village', '마을', '/assets/events/village.webp', '우호적인 마을에 들어가 주민들의 선물을 받으세요.'],
+  ['ruins', '고대 유적', '/assets/landmarks/frames/ancient_ruins.png', '유적에 들어가 저장고를 찾거나 남은 기록에서 배우세요.'],
+  ['camp', '야만인 야영지', '/assets/landmarks/frames/barbarian_camp.png', `야만인 전사들이 야영지 근처를 순찰하며 인근 유닛을 공격합니다. 그들이 떠나도 방어 ${SITE_DEFENSES.camp.strength}, 체력 ${SITE_DEFENSES.camp.hp}의 경비병이 야영지를 지킵니다. 육상 유닛으로 점령해 금 현상금을 받으세요. 야영지는 보너스 하나를 줄 수 있습니다. 몽골은 도시를 얻을 확률이 ${Math.round(BALANCE.barbarians.mongolSettlementChance * 100)}%이고, 다른 문명은 첫 야영지가 합류할 때까지 ${Math.round(BALANCE.barbarians.campSettlementChance * 100)}%입니다. 새 도시는 기존 모든 도시에서 3타일 이상 떨어져야 합니다. 정착지 대신 야영지는 ${Math.round(BALANCE.barbarians.campResearchChance * 100)}% 확률로 과학을 줍니다. 정착지를 세울 자리가 없거나 연구가 끝났다면 해당 보너스는 사라집니다. 새 야영지는 현대까지 감시되지 않는 황야에 나타나며, 그 약탈자는 마을을 약탈하되 점령하지는 못합니다.`],
 ] as const) {
-  add({ key: 'sites/' + id, name, image, description, category: 'terrain', kind: 'Exploration site',
-    facts: [['Possible rewards', DISCOVERIES[id].map(r => r.kind === 'insight' ? r.percent + '% off one available discovery' : r.amount + ' ' + r.kind).concat(id === 'camp' ? ['New city'] : []).join(' · ')],
-      ['Claimed by', id === 'camp' ? 'The occupying civilization collects gold and may gain a bonus.' : 'The first civilization to enter. Each site gives one reward.']],
-    links: [group('Field guide', id === 'camp' ? ['mechanics/combat', 'mechanics/movement'] : ['mechanics/movement', 'mechanics/research'])],
+  add({ key: 'sites/' + id, name, image, description, category: 'terrain', kind: '탐험지',
+    facts: [['가능한 보상', DISCOVERIES[id].map(r => r.kind === 'insight' ? r.percent + '% 할인 (가능한 발견 1개)' : r.amount + ' ' + r.kind).concat(id === 'camp' ? ['새 도시'] : []).join(' · ')],
+      ['점령 문명', id === 'camp' ? '점령한 문명은 금을 얻고 보너스를 받을 수 있습니다.' : '가장 먼저 들어간 문명이 얻습니다. 각 탐험지는 보상 하나를 줍니다.']],
+    links: [group('야전 안내', id === 'camp' ? ['mechanics/combat', 'mechanics/movement'] : ['mechanics/movement', 'mechanics/research'])],
   });
 }
 
@@ -95,7 +95,7 @@ for (const guide of mechanicsGuides) {
     description: guide.introduction,
     sections: guide.sections,
     facts: [],
-    links: [group('Related reading', guide.related)],
+    links: [group('관련 항목', guide.related)],
   });
 }
 
@@ -112,34 +112,34 @@ for (const u of units) {
     key: 'units/' + u.id,
     category: 'units',
     name: u.name,
-    kind: eras[u.era - 1] + (u.refitOf ? ' field refit' : ' unit'),
+    kind: eras[u.era - 1] + (u.refitOf ? ' 야전 개장' : ' 유닛'),
     image: unitPortrait(u.id),
     description: u.role,
-    sections: [['In the field', u.special], ['Upgrade path', u.refitOf ? 'This is the final field refit.' : route.join(' → ')]],
+    sections: [['야전에서', u.special], ['업그레이드 경로', u.refitOf ? '최종 야전 개장입니다.' : route.join(' → ')]],
     facts: facts({
       Attack: u.attack,
-      'Bow range': u.rangedShot && u.rangedShot.range + ' tiles',
-      'Damage on hit': u.rangedShot && u.rangedShot.damage + ' HP',
+      '활 사거리': u.rangedShot && u.rangedShot.range + '타일',
+      '명중 피해': u.rangedShot && u.rangedShot.damage + ' 체력',
       Defense: u.defense,
       Movement: u.move,
-      'Mountain travel': u.crossesMountains ? 'Climbing ends movement for the turn' : undefined,
+      '산지 이동': u.crossesMountains ? '등반 시 그 턴 이동 종료' : undefined,
       Production: u.refitOf ? undefined : u.cost,
-      'Next upgrade': next?.unlockTech ? TECHS_BY_ID[next.unlockTech]!.name + ' · ' + (next.cost - u.cost) + ' gold' : undefined,
-      'Extra sight': u.sightBonus ? '+' + u.sightBonus : undefined,
+      '다음 업그레이드': next?.unlockTech ? TECHS_BY_ID[next.unlockTech]!.name + ' · ' + (next.cost - u.cost) + ' 금' : undefined,
+      '추가 시야': u.sightBonus ? '+' + u.sightBonus : undefined,
       Domain: title(u.domain),
-      Withdrawal: u.mounted ? 'At 1 HP against a non-mounted defender with at least 2 HP' : undefined,
-      'Attacks per turn': u.attacksPerTurn,
-      'Ignores walls': u.ignoresWalls ? 'Yes' : undefined,
-      'Coastal support': u.coastalSupport ? '+' + u.coastalSupport * 100 + '%' : undefined,
-      [u.againstWallsOnly ? 'Attack against walled cities' : 'City attack bonus']: u.cityAttackBonus ? '+' + u.cityAttackBonus * 100 + '%' : undefined,
-      'Cargo capacity': u.cargoCapacity,
-      'Can found cities': u.canFoundCity ? 'Yes' : undefined,
+      Withdrawal: u.mounted ? '체력 2 이상의 비기병 수비병 상대 체력 1에서' : undefined,
+      '턴당 공격': u.attacksPerTurn,
+      '성벽 무시': u.ignoresWalls ? '예' : undefined,
+      '연안 지원': u.coastalSupport ? '+' + u.coastalSupport * 100 + '%' : undefined,
+      [u.againstWallsOnly ? '성벽 도시 공격' : '도시 공격 보너스']: u.cityAttackBonus ? '+' + u.cityAttackBonus * 100 + '%' : undefined,
+      '적재량': u.cargoCapacity,
+      '도시 건설 가능': u.canFoundCity ? '예' : undefined,
     }),
     links: [
-      group('Required technology', u.unlockTech ? [techKey(u.unlockTech)] : []),
-      group('Required resources', byId('resources', u.requiredResources)),
-      group('Upgrades to', u.upgradesTo ? ['units/' + u.upgradesTo] : []),
-      group('Upgrades from', units.filter(source => source.upgradesTo === u.id).map(source => 'units/' + source.id)),
+      group('필요 기술', u.unlockTech ? [techKey(u.unlockTech)] : []),
+      group('필요 자원', byId('resources', u.requiredResources)),
+      group('업그레이드 →', u.upgradesTo ? ['units/' + u.upgradesTo] : []),
+      group('업그레이드 ←', units.filter(source => source.upgradesTo === u.id).map(source => 'units/' + source.id)),
     ],
   });
 }
@@ -147,10 +147,10 @@ for (const [index, era] of eras.entries()) {
   add({
     key: 'buildings/city_era_' + (index + 1),
     category: 'buildings',
-    name: era + ' city',
-    kind: 'City architecture',
+    name: era + ' 도시',
+    kind: '도시 건축',
     image: '/assets/cities/frames/city_era_' + (index + 1) + '.png',
-    description: 'Cities display this architecture in the ' + era + ' era. A new settlement gains a fuller skyline at three population. Capitals use the larger layout from the start.',
+    description: '도시는 이 건축 양식을 다음 시대에 표시합니다: ' + era + ' 시대. 새 정착지는 인구 3에서 더 풍성한 스카이라인을 얻습니다. 수도는 처음부터 큰 배치를 씁니다.',
     facts: [],
     links: [],
   });
@@ -165,10 +165,10 @@ for (const b of BUILDING_LIST)
     description: b.description,
     facts: facts({
       Production: b.cost,
-      ...(b.program ? { 'On completion': programReward(b.id), 'Rest after each performance': b.program.cooldownTurns + ' turns' } : { 'Gold upkeep': b.maintenance }),
+      ...(b.program ? { '완료 시': programReward(b.id), '공연 후 휴식': b.program.cooldownTurns + ' 턴' } : { '금 유지비': b.maintenance }),
     }),
-    links: [group('Required technology', b.unlockTech ? [techKey(b.unlockTech)] : []),
-      ...(b.program ? [group('Required building', ['buildings/' + b.program.venue])] : [])],
+    links: [group('필요 기술', b.unlockTech ? [techKey(b.unlockTech)] : []),
+      ...(b.program ? [group('필요 건물', ['buildings/' + b.program.venue])] : [])],
   });
 for (const t of TERRAIN_LIST) {
   add({
@@ -182,15 +182,15 @@ for (const t of TERRAIN_LIST) {
       Food: t.food,
       Production: t.prod,
       Trade: t.trade,
-      Domain: t.id === 'mountain' ? 'High ground' : title(t.domain),
-      'Movement cost': t.id === 'mountain' ? 'Climbing ends movement for the turn' : t.passable ? (t.moveCost ?? '—') : 'Impassable',
-      'Defense bonus': 100 * t.defenseBonus + '%',
-      'Mounted or tank attack into this terrain': t.mountedAttackBonus ? Math.round(100 * t.mountedAttackBonus) + '%' : undefined,
+      Domain: t.id === 'mountain' ? '고지' : title(t.domain),
+      '이동 비용': t.id === 'mountain' ? '등반 시 그 턴 이동 종료' : t.passable ? (t.moveCost ?? '—') : 'Impassable',
+      '방어 보너스': 100 * t.defenseBonus + '%',
+      '이 지형으로의 기병·전차 공격': t.mountedAttackBonus ? Math.round(100 * t.mountedAttackBonus) + '%' : undefined,
     }),
     links: [
-      ...(t.id === 'mountain' ? [group('Can climb', units.filter(u => u.crossesMountains).map(u => 'units/' + u.id))] : []),
+      ...(t.id === 'mountain' ? [group('등반 가능', units.filter(u => u.crossesMountains).map(u => 'units/' + u.id))] : []),
       group(
-        'Local resources',
+        '지역 자원',
         byId(
           'resources',
           RESOURCE_LIST.filter((r) => r.validTerrains.includes(t.id)).map((r) => r.id),
@@ -202,40 +202,40 @@ for (const t of TERRAIN_LIST) {
 for (const r of RESOURCE_LIST) {
   const improvement = IMPROVEMENTS.find(i => i.resources.includes(r.id));
   const benefit = Object.entries(r.bonusYields).map(([yieldId, n]) =>
-    '+' + n + ' ' + (yieldId === 'prod' ? 'production' : yieldId)).join(' and ');
+    '+' + n + ' ' + (yieldId === 'prod' ? 'production' : yieldId)).join(' 및 ');
   add({
     key: 'resources/' + r.id,
     category: 'terrain',
     name: r.name,
-    kind: title(r.category) + ' resource',
+    kind: title(r.category) + ' 자원',
     image: '/assets/landmarks/frames/' + (r.id === 'iron' ? 'iron_mine' : r.id) + '.png',
-    description: 'A worked tile containing ' + r.name + ' provides ' + benefit + '. ' +
-      (r.category === 'luxury' ? 'Connect a domestic supply or import one to raise the happiness cap in every city by one. Extra copies can be traded.' :
-        r.category === 'strategic' ? 'A domestic supply connection or a trade agreement supplies this resource for the units listed below.' :
-        'Its benefit goes to the city working the tile.') +
-      (r.category !== 'bonus' && improvement ? ' Build a ' + improvement.name + ' on a connected deposit to supply ' +
-        (1 + improvement.extraResourceCopies) + ' copies, even while the plot is unworked.' : ''),
+    description: '작업 중인 타일에 있으면: ' + r.name + ' 제공: ' + benefit + '. ' +
+      (r.category === 'luxury' ? '국내 공급을 연결하거나 수입하면 모든 도시의 행복도 상한이 1 오릅니다. 여분은 교역할 수 있습니다.' :
+        r.category === 'strategic' ? '국내 공급 연결이나 교역 협정이 아래 유닛들에 이 자원을 공급합니다.' :
+        '혜택은 타일을 작업하는 도시에 돌아갑니다.') +
+      (r.category !== 'bonus' && improvement ? ' 건설: ' + improvement.name + ' — 연결된 매장지에 지으면 공급: ' +
+        (1 + improvement.extraResourceCopies) + '개 (토지 미작업 시에도).' : ''),
     facts: facts({
-      'Bonus food': r.bonusYields.food ?? 0,
-      'Bonus production': r.bonusYields.prod ?? 0,
-      'Bonus trade': r.bonusYields.trade ?? 0,
+      '보너스 식량': r.bonusYields.food ?? 0,
+      '보너스 생산': r.bonusYields.prod ?? 0,
+      '보너스 교역': r.bonusYields.trade ?? 0,
       Happiness: r.happiness ?? 0,
     }),
     sections: [
-      ['What it does', resourceUse(r.id).replace(/^./, c => c.toUpperCase()) + '.'],
-      ['How many you need', resourceNeed(r.id)],
+      ['효과', resourceUse(r.id).replace(/^./, c => c.toUpperCase()) + '.'],
+      ['필요 수량', resourceNeed(r.id)],
       ...(r.category === 'bonus' ? [] : [['Trading', resourceTrade(r.id)] as [string, string]]),
     ],
     links: [
-      group('Revealed by', r.revealTech ? [techKey(r.revealTech)] : []),
+      group('공개 기술', r.revealTech ? [techKey(r.revealTech)] : []),
       group(
-        'Required by',
+        '필요 항목',
         byId(
           'units',
           units.filter((u) => u.requiredResources.includes(r.id)).map((u) => u.id),
         ),
       ),
-      group('Found on', byId('terrain', r.validTerrains)),
+      group('분포 지형', byId('terrain', r.validTerrains)),
     ],
   });
 }
@@ -244,9 +244,9 @@ for (const c of CIV_LIST) {
   const wonders = c.effects.startingWonders ?? [];
   for (const name of wonders) {
     add({
-      key: wonderKey(name), category: 'buildings', name, kind: 'Ancient wonder',
+      key: wonderKey(name), category: 'buildings', name, kind: '고대 불가사의',
       image: '/assets/city-ledger/projects/' + name.toLowerCase().replaceAll(' ', '-') + '.webp',
-      description: 'One of the wonders that can be founded with the first capital of ' + c.name + '. It adds 1 culture per turn to that city.',
+      description: '의 첫 수도와 함께 세울 수 있는 불가사의 중 하나: ' + c.name + '. 그 도시에 턴당 문화 1을 더합니다.',
       facts: [], links: [group('Civilization', ['civs/' + c.id])],
     });
   }
@@ -260,52 +260,52 @@ for (const c of CIV_LIST) {
     facts: facts({
       Leader: c.leader,
       Personality: c.personality.style,
-      'Base relationship': c.personality.base,
-      'Military priority': c.personality.military,
-      'Expansion priority': c.personality.expansion,
-      'Infrastructure priority': c.personality.infrastructure,
+      '기본 관계': c.personality.base,
+      '군사 우선도': c.personality.military,
+      '확장 우선도': c.personality.expansion,
+      '기반시설 우선도': c.personality.infrastructure,
       ...Object.fromEntries(
         Object.entries(c.eraBonuses).map(([era, bonus]) => [title(era), bonus]),
       ),
       Cities: c.cityNames.join(', '),
     }),
-    links: [group('Starting technologies', c.startingTechs.map(techKey)), group('Starting wonders', wonders.map(wonderKey))],
+    links: [group('시작 기술', c.startingTechs.map(techKey)), group('시작 불가사의', wonders.map(wonderKey))],
   });
 }
 
 export const unlocks = new Map<string, string[]>();
-/** A government's illustration, or its civic's while the government has none of its own. */
+/** A government'의 삽화 또는 해당 제도's while the government has none of its own. */
 export const governmentArt = (g: { id: string; art?: string }) => g.art ? '/assets/' + g.art : art('techs', GOVERNMENTS.find(x => x.id === g.id)!.civic);
 export const governmentBenefit = (g: Pick<typeof GOVERNMENTS[number], 'amount' | 'yieldType' | 'penaltyType' | 'penalty'>) =>
-  '+' + g.amount + ' ' + g.yieldType + ', −' + g.penalty + ' ' + g.penaltyType + ' per city each turn';
+  '+' + g.amount + ' ' + g.yieldType + ', −' + g.penalty + ' ' + g.penaltyType + ' (도시당 매 턴)';
 for (const g of GOVERNMENTS) {
-  const use = g.yieldType === 'gold' ? 'Use the extra income to cover building upkeep, pay for trade or rush production.' :
-    g.yieldType === 'science' ? 'Choose it when you want your next discovery sooner.' : g.yieldType === 'culture' ? 'Choose it to grow your borders and earn Great People sooner.' :
-    'Choose it when several cities are training units or constructing buildings.';
-  add({ key: articleKey('unlocks/' + g.id), name: g.name, category: 'techs', kind: 'Form of government',
+  const use = g.yieldType === 'gold' ? '추가 수입으로 건물 유지비를 충당하고 교역비를 치르거나 생산을 앞당기세요.' :
+    g.yieldType === 'science' ? '다음 발견을 앞당기고 싶을 때 선택하세요.' : g.yieldType === 'culture' ? '국경을 넓히고 위인을 더 빨리 얻고 싶을 때 선택하세요.' :
+    '여러 도시가 유닛을 생산하거나 건물을 지을 때 선택하세요.';
+  add({ key: articleKey('unlocks/' + g.id), name: g.name, category: 'techs', kind: '정부 형태',
     image: governmentArt(g),
-    description: 'Adopting ' + g.name + ' gives each of your cities ' + g.amount + ' extra ' + g.yieldType + ' per turn and costs ' + g.penalty + ' ' + g.penaltyType + ' per city. ' + use +
+    description: '채택 효과: ' + g.name + ' — 도시마다 추가: ' + g.amount + ' ' + g.yieldType + ' /턴, 비용: ' + g.penalty + ' ' + g.penaltyType + ' (도시당). ' + use +
       (g.perk ? ' ' + perkSummary(g.perk, g.yieldType) : ''),
-    sections: [['How to adopt it', 'Research ' + TECHS_BY_ID[g.civic]!.name + ' to unlock this government. Choose Adopt when the choices appear, or decide later through Government in the Technology Tree. Switching replaces both the benefit and the cost.']],
-    facts: facts({ 'While adopted': governmentBenefit(g) }), links: [group('Required research', [techKey(g.civic)])],
+    sections: [['채택 방법', '연구: ' + TECHS_BY_ID[g.civic]!.name + ' — 이 정부를 엽니다. 선택지가 뜨면 채택을 고르거나, 기술 트리의 정부에서 나중에 결정하세요. 전환 시 이득과 비용이 모두 바뀝니다.']],
+    facts: facts({ '채택 중': governmentBenefit(g) }), links: [group('필요 연구', [techKey(g.civic)])],
   });
 }
-for (const [id, name, tech] of [['engineering','River road trade','engineering'], ['rail_network','Rail network','railroads']] as const) {
+for (const [id, name, tech] of [['engineering','강변 도로 교역','engineering'], ['rail_network','철도망','railroads']] as const) {
   const discovery = TECH_LIST.find(t => t.id === tech)!;
   add({ key: 'unlocks/' + id, name, kind: 'Infrastructure', category: 'techs', image: art('techs', discovery.id),
-    description: discovery.description, facts: [], links: [group('Required technology', [techKey(discovery.id)]), group('Field guide', ['mechanics/roads'])] });
+    description: discovery.description, facts: [], links: [group('필요 기술', [techKey(discovery.id)]), group('야전 안내', ['mechanics/roads'])] });
 }
 add({ key: 'unlocks/earthworks', name: 'Earthworks', kind: 'Infrastructure', category: 'techs',
   image: art('techs', EARTHWORKS_TECH.id),
-  description: 'Open Improvements in a city and choose Survey earthworks. Select an owned plot to preview its yields and fund one permanent change. Grading removes its improvement and preserves its roads, rivers and resource deposit.',
-  facts: EARTHWORKS_TECH.earthworks!.map(work => [TERRAIN_BY_ID[work.from]!.name + ' → ' + TERRAIN_BY_ID[work.to]!.name, work.gold + ' gold']),
-  links: [group('Required technology', [techKey(EARTHWORKS_TECH.id)]), group('Terrain', ['terrain/mountain', 'terrain/hills', 'terrain/plains'])] });
-add({ key: 'unlocks/ocean_voyages', name: 'Deep ocean travel', kind: 'Movement', category: 'techs',
-  image: unitPortrait('galley'), description: 'Celestial Navigation lets existing Galleys cross deep ocean. Build a Galley after Alphabet, research Writing and Celestial Navigation, then use Move to cross deep water. To take troops or settlers, bring them alongside and open Cargo to load them before sailing.',
-  facts: [], links: [group('Required technology', [techKey('celestial_navigation')]),group('Transport', ['units/galley','mechanics/transport'])] });
-add({ key: 'unlocks/coastal_embarkation', name: 'Coastal embarkation', kind: 'Movement', category: 'techs',
-  image: art('techs', 'navigation'), description: 'Move any land unit onto a Coast tile to launch a small boat. Embarking and landing use the rest of the turn. Embarked units can defend themselves. Load them aboard a Galley, Caravel or Troopship to cross Ocean.',
-  facts: [], links: [group('Field guide', ['mechanics/transport']), group('Required technology', [techKey('navigation')])] });
+  description: '도시에서 개선을 열고 토목 측량을 선택하세요. 소유 토지를 골라 산출을 미리 보고 영구 변경에 자금을 대세요. 정지 작업은 개선을 없애고 도로·강·자원 매장지는 보존합니다.',
+  facts: EARTHWORKS_TECH.earthworks!.map(work => [TERRAIN_BY_ID[work.from]!.name + ' → ' + TERRAIN_BY_ID[work.to]!.name, work.gold + ' 금']),
+  links: [group('필요 기술', [techKey(EARTHWORKS_TECH.id)]), group('Terrain', ['terrain/mountain', 'terrain/hills', 'terrain/plains'])] });
+add({ key: 'unlocks/ocean_voyages', name: '깊은 대양 항해', kind: 'Movement', category: 'techs',
+  image: unitPortrait('galley'), description: '천문 항해술은 기존 갤리선이 깊은 대양을 건너게 합니다. 알파벳 이후 갤리선을 건조하고 문자와 천문 항해술을 연구한 뒤 이동으로 깊은 바다를 건너세요. 병력이나 정착민을 태우려면 옆에 대고 항해 전에 화물칸을 열어 적재하세요.',
+  facts: [], links: [group('필요 기술', [techKey('celestial_navigation')]),group('Transport', ['units/galley','mechanics/transport'])] });
+add({ key: 'unlocks/coastal_embarkation', name: '연안 승선', kind: 'Movement', category: 'techs',
+  image: art('techs', 'navigation'), description: '아무 육상 유닛이나 해안 타일로 옮겨 작은 배를 띄우세요. 승선과 상륙은 그 턴의 나머지를 씁니다. 승선한 유닛은 스스로를 지킬 수 있습니다. 대양을 건너려면 갤리선·카라벨선·수송선에 태우세요.',
+  facts: [], links: [group('야전 안내', ['mechanics/transport']), group('필요 기술', [techKey('navigation')])] });
 for (const t of TECH_LIST) {
   const civicKey = techKey(t.id);
   const government = entries.get(civicKey);
@@ -314,7 +314,7 @@ for (const t of TECH_LIST) {
     const key = ['units/', 'buildings/', 'resources/', 'unlocks/']
       .map((prefix) => articleKey(prefix + id))
       .find((k) => entries.has(k));
-    if (!key) throw new Error('Missing Codex article for ' + t.name + ' unlock ' + id);
+    if (!key) throw new Error('대백과 항목 없음: ' + t.name + ' 해금: ' + id);
     keys.add(key);
   }
   for (const b of BUILDING_LIST) if (b.unlockTech === t.id) keys.add('buildings/' + b.id);
@@ -325,16 +325,16 @@ for (const t of TECH_LIST) {
     key: civicKey,
     category: 'techs',
     name: t.name,
-    kind: eras[t.era - 1] + ' ' + t.kind + (government ? ' and government' : ''),
+    kind: eras[t.era - 1] + ' ' + t.kind + (government ? ' 및 정부' : ''),
     image: government?.image ?? art('techs', t.id),
     description: t.description,
-    sections: [['When to research', t.purpose], ...(t.insight ? [['Research insight', t.insight.hint + ' to save ' + t.insight.percent + '% of the current science cost.'] as [string, string]] : []), ...(government ? [['Government benefit', government.description] as [string, string], ...(government.sections ?? [])] : [])],
-    facts: facts({ 'Base science cost': t.cost }),
+    sections: [['연구 시점', t.purpose], ...(t.insight ? [['연구 통찰', t.insight.hint + ' — 절약: ' + t.insight.percent + '% (현재 과학 비용).'] as [string, string]] : []), ...(government ? [['정부 혜택', government.description] as [string, string], ...(government.sections ?? [])] : [])],
+    facts: facts({ '기초 과학 비용': t.cost }),
     links: [
       group('Prerequisites', t.prerequisites.map(techKey)),
-      group('Unlocks', [...keys].filter(key => key !== civicKey)),
+      group('해금', [...keys].filter(key => key !== civicKey)),
       group(
-        'Leads to',
+        '후속 기술',
         TECH_LIST.filter((next) => next.prerequisites.includes(t.id)).map((next) =>
           techKey(next.id),
         ),

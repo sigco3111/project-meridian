@@ -9,7 +9,7 @@ import './endgameReport.css';
 
 type NationSample = CampaignSample['nations'][string];
 const metrics = {population:'Population', cities:'Cities', gold:'Treasury', discoveries:'Discoveries'} as const;
-const categories = ['Empire','Economy','Armed forces','Knowledge & culture','Victory paths'] as const;
+const categories = ['Empire','Economy','무력','지식과 문화','승리 경로'] as const;
 type Category = typeof categories[number];
 const ink = ['#76362d','#27544b','#364b78','#825c19','#6f4372','#54472d'];
 const nameOf = (c: Civilization) => CIVS_BY_ID[c.templateId]!.name;
@@ -36,22 +36,22 @@ function nationStats(state: GameState, civ: Civilization, category: Category): R
   const units = Object.values(state.units).filter(u => u.ownerCivId === civ.id);
   switch (category) {
     case 'Empire': return {Cities:cities.length, Population:cities.reduce((n,c) => n+c.population,0),
-      'Land & sea tiles':state.map.tiles.filter(t => t.ownerCivId === civ.id).length,
+      '육지와 바다 타일':state.map.tiles.filter(t => t.ownerCivId === civ.id).length,
       Buildings:cities.reduce((n,c) => n+c.buildings.length,0),
-      'Wonders held':cities.reduce((n,c) => n+(c.wonders ?? []).filter(id => BUILDINGS_BY_ID[id]?.kind === 'wonder').length,0)};
+      '보유 불가사의':cities.reduce((n,c) => n+(c.wonders ?? []).filter(id => BUILDINGS_BY_ID[id]?.kind === 'wonder').length,0)};
     case 'Economy': {
       const income = computeEmpireIncome(state,civ);
-      return {Treasury:civ.gold,'Gold per turn':income.gold,'Science per turn':income.science,
-        'Active trade routes':cities.reduce((n,c) => n+(c.tradeRoutes?.length ?? 0),0)};
+      return {Treasury:civ.gold,'턴당 금':income.gold,'턴당 과학':income.science,
+        '활성 교역로':cities.reduce((n,c) => n+(c.tradeRoutes?.length ?? 0),0)};
     }
-    case 'Armed forces': return {'Units in field':units.length,'Armies':units.filter(u => u.isArmy).length,
-      'Veteran units':units.filter(u => u.veteranTier > 0).length,'Fortified units':units.filter(u => u.fortified).length,
-      'Units aboard ships':units.filter(u => u.transportId).length,
-      'Battles won by surviving units':units.reduce((total,u) => total + u.winsCount,0)};
-    case 'Knowledge & culture': return {Discoveries:civ.unlockedTechs.length,'Cultural milestones':civ.culturalMilestones,
-      'Culture in cities':cities.reduce((n,c) => n+c.cultureTotal,0),'Ship modules':civ.spaceshipModules.length,
-      'Great People':civ.greatPeople ?? 0,'Victory stages earned':civ.victoryStages?.length ?? 0};
-    case 'Victory paths': return Object.fromEntries((Object.keys(paths) as Path[]).filter(path => !state.conquestOnly || path === 'domination')
+    case '무력': return {'야전 유닛':units.length,'Armies':units.filter(u => u.isArmy).length,
+      '베테랑 유닛':units.filter(u => u.veteranTier > 0).length,'방어 태세 유닛':units.filter(u => u.fortified).length,
+      '함재 유닛':units.filter(u => u.transportId).length,
+      '생존 유닛이 이긴 전투':units.reduce((total,u) => total + u.winsCount,0)};
+    case '지식과 문화': return {Discoveries:civ.unlockedTechs.length,'문화 이정표':civ.culturalMilestones,
+      '도시 문화':cities.reduce((n,c) => n+c.cultureTotal,0),'선체 모듈':civ.spaceshipModules.length,
+      '위인':civ.greatPeople ?? 0,'획득한 승리 단계':civ.victoryStages?.length ?? 0};
+    case '승리 경로': return Object.fromEntries((Object.keys(paths) as Path[]).filter(path => !state.conquestOnly || path === 'domination')
       .map(path => [paths[path].name,pathStatus(state,civ,path).standing]));
   }
 }
@@ -89,7 +89,7 @@ function drawHistory(samples: CampaignSample[], nations: Civilization[], metric:
   for (const tick of [...new Set([0,Math.round(top/2),top])]) {
     line('58,'+y(tick)+' 722,'+y(tick),'#b6a27d','1'); label(number(tick),51,y(tick)+4,'end');
   }
-  label('Turn '+first,58,162,'start'); label('Turn '+last,722,162,'end');
+  label('턴 '+first,58,162,'start'); label('턴 '+last,722,162,'end');
   nations.forEach((c,i) => {
     const known = samples.filter(s => s.nations[c.id]);
     line(known.map(s => x(s.turn)+','+y(s.nations[c.id]![metric])).join(' '),ink[i % ink.length]!,'2.5');
@@ -117,28 +117,28 @@ export class EndgameReport {
     const won = winner === human;
     if (scenario && won) recordScenarioWin(scenario.id,turn);
     byId('endgame-scenarios').hidden = !scenario;
-    const title = scenario && won ? scenario.name + ' complete' : won && path ? paths[path].name + ' victory' : 'Defeat';
+    const title = scenario && won ? scenario.name + ' 완료' : won && path ? paths[path].name + ' 승리' : 'Defeat';
     byId('endgame-title').textContent = title;
-    byId('endgame-date').textContent = campaignDate(state,turn) + ' · Turn ' + turn + (state.difficulty ? ' · ' + state.difficulty : '');
-    const summary = won ? nameOf(human)+' · '+CIVS_BY_ID[human.templateId]!.leader : winner && path ? nameOf(winner) + ' won ' + (path === 'economic' ? 'an ' : 'a ') + paths[path].name.toLowerCase() + ' victory.' :
-      nameOf(human) + ' has been eliminated. No civilization had secured victory at the time of your defeat.';
-    byId('endgame-summary').textContent = scenario && won ? scenario.ending + (turn <= scenario.distinctionTurn ? ' You earned a distinction by finishing by turn ' + scenario.distinctionTurn + '.' : '') : summary;
+    byId('endgame-date').textContent = campaignDate(state,turn) + ' · 턴 ' + turn + (state.difficulty ? ' · ' + state.difficulty : '');
+    const summary = won ? nameOf(human)+' · '+CIVS_BY_ID[human.templateId]!.leader : winner && path ? nameOf(winner) + ' 승리: ' + (path === 'economic' ? '' : '') + paths[path].name.toLowerCase() + '' :
+      nameOf(human) + '이(가) 멸망했습니다. 패배 시점에 승리를 확정한 문명은 없었습니다.';
+    byId('endgame-summary').textContent = scenario && won ? scenario.ending + (turn <= scenario.distinctionTurn ? ' 특별 기한 턴까지 완료한 공로: ' + scenario.distinctionTurn + '.' : '') : summary;
     document.querySelector<HTMLImageElement>('#endgame .victory-seal')!.src = won ? '/assets/ui/icons/frames/victory.png' : '/assets/events/defeat.webp';
     const painting = byId('outcome-painting') as HTMLImageElement;
     painting.src = scenario ? scenario.image : path ? paths[path].image : '/assets/diplomacy/'+human.templateId+'.webp';
-    byId('result-heading').textContent = scenario ? 'Scenario objectives' : path ? 'The winning conditions' : 'Your final position';
-    byId('result-rule').textContent = scenario ? scenario.brief : path ? paths[path].objective : 'A civilization is eliminated when it loses its last city, or its last founding settler before establishing a city.';
-    const steps = scenario ? scenarioProgress(state).map(g => ({...g,status:g.target > 1 ? g.value+'/'+g.target : g.done ? 'Met' : 'Outstanding'})) : winner && path ? pathStatus(state,winner,path).steps : [];
+    byId('result-heading').textContent = scenario ? '시나리오 목표' : path ? '승리 조건' : '최종 위치';
+    byId('result-rule').textContent = scenario ? scenario.brief : path ? paths[path].objective : '문명은 마지막 도시를 잃거나, 도시를 세우기 전 마지막 건국 정착민을 잃으면 멸망합니다.';
+    const steps = scenario ? scenarioProgress(state).map(g => ({...g,status:g.target > 1 ? g.value+'/'+g.target : g.done ? '달성' : '미달성'})) : winner && path ? pathStatus(state,winner,path).steps : [];
     byId('result-criteria').replaceChildren(...steps.map(step => {
       const li = el('li'), img = el('img'); img.src = '/assets/ui/folio/'+(step.done?'checked':'socket')+'.webp';
-      img.alt = step.done?'Met':'Outstanding'; li.append(img,el('span',step.label),el('strong',step.status)); return li;
+      img.alt = step.done?'달성':'미달성'; li.append(img,el('span',step.label),el('strong',step.status)); return li;
     }));
     const owned = Object.values(state.cities).filter(c => c.ownerCivId === human.id);
     const turningPoints = campaignTurningPoints(history,human.id);
     const turns = byId('result-turns');
     turns.hidden = !turningPoints.length;
     turns.querySelector('ol')!.replaceChildren(...turningPoints.map(entry => {
-      const item = el('li'), link = el('a','Turn ' + entry.turn + ' · ' + entry.title);
+      const item = el('li'), link = el('a','턴 ' + entry.turn + ' · ' + entry.title);
       link.href = '#chronicle-turn-' + entry.turn;
       link.setAttribute('aria-haspopup','dialog');
       item.append(link,el('p',entry.body));
@@ -147,13 +147,13 @@ export class EndgameReport {
     const conquest = byId('endgame-conquest');
     conquest.hidden = !canContinueConquest(state);
     conquest.textContent = (path === 'domination' && winner && !pathStatus(state,winner,path).steps.every(s => s.done)
-      ? 'This victory was recorded under earlier domination rules. ' : '') +
-      'You control '+owned.length+' of '+Object.keys(state.cities).length+' cities. Continue conquest to play for the remaining cities.';
-    byId('result-nations-label').textContent = privateSeat ? 'Your civilization' : 'Civilizations at the finish';
+      ? '이 승리는 이전 정복 규칙으로 기록되었습니다. ' : '') +
+      '지배 중: '+owned.length+' / '+Object.keys(state.cities).length+' 개 도시. 정복을 계속해 남은 도시를 노리세요.';
+    byId('result-nations-label').textContent = privateSeat ? '내 문명' : '종료 시 문명들';
     byId('result-nations').replaceChildren(...nations.map(c => {
       const li = el('li'), img = el('img'), copy = el('div'); img.src='/assets/diplomacy/'+c.templateId+'.webp'; img.alt='';
-      const status = c === winner ? 'Victor' : isEliminated(state,c) ? 'Eliminated' : 'Survived';
-      copy.append(el('strong',nameOf(c)+(c === human?' · You':'')),el('span',path ? pathStatus(state,c,path).standing : CIVS_BY_ID[c.templateId]!.leader));
+      const status = c === winner ? '승자' : isEliminated(state,c) ? '멸망' : '생존';
+      copy.append(el('strong',nameOf(c)+(c === human?' · 당신':'')),el('span',path ? pathStatus(state,c,path).standing : CIVS_BY_ID[c.templateId]!.leader));
       li.append(img,copy,el('small',status)); return li;
     }));
     const snap = sampleCampaign(state), own = snap.nations[human.id]!;
@@ -163,14 +163,14 @@ export class EndgameReport {
     }));
     const comparisons = () => {
       const stats = nations.map(c => nationStats(state,c,this.category));
-      table('nation-table',['Statistic',...nations.map(c => nameOf(c)+(c === human?' · You':''))],
+      table('nation-table',['항목',...nations.map(c => nameOf(c)+(c === human?' · 당신':''))],
         Object.keys(stats[0]!).map(label => [label,...stats.map(n => n[label]!)]));
     };
     const record = () => {
       const samples = [...(state.campaignRecord ?? []).filter(s => s.turn < turn),{...snap,turn}];
       const first = samples[0]!.turn;
-      byId('record-coverage').textContent = samples.length === 1 ? 'Only the final figures are available for this campaign.' :
-        'Figures recorded from turn '+first+' through turn '+turn+'. The last reading is the final position.';
+      byId('record-coverage').textContent = samples.length === 1 ? '이 캠페인은 최종 수치만 제공됩니다.' :
+        '기록 구간: 턴 '+first+' ~ 턴 '+turn+'. 마지막 수치가 최종 위치입니다.';
       const chart = byId('record-chart');
       chart.replaceChildren(...(samples.length > 1 ? [drawHistory(samples,nations,this.metric)] : []));
       byId('record-legend').replaceChildren(...(samples.length > 1 ? nations.map((c,i) => {
@@ -184,7 +184,7 @@ export class EndgameReport {
         b.setAttribute('aria-pressed',String(b.dataset.page === page)); byId('report-'+b.dataset.page).hidden = b.dataset.page !== page;
       }
       if (page === 'nations') {
-        options('nation-metrics',scenario ? categories.filter(c=>c !== 'Victory paths') : categories,this.category,k => k,k => {this.category=k; comparisons();}); comparisons();
+        options('nation-metrics',scenario ? categories.filter(c=>c !== '승리 경로') : categories,this.category,k => k,k => {this.category=k; comparisons();}); comparisons();
       } else if (page === 'record') {
         options('record-metrics',Object.keys(metrics) as (keyof NationSample)[],this.metric,k => metrics[k],k => {this.metric=k; record();}); record();
       }

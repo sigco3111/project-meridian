@@ -103,9 +103,9 @@ export class CityScreen {
         id('city-pages').scrollTop = 0;
       };
     }
-    this.focus.configure('City focus', [['balanced', 'Balanced'], ['food', 'Food'], ['production', 'Production'], ['trade', 'Trade']]);
+    this.focus.configure('도시 중점', [['balanced', '균형'], ['food', '식량'], ['production', '생산'], ['trade', '교역']]);
     this.focus.onchange = () => this.dispatch({ type: 'SET_CITY_FOCUS', cityId: this.cityId, focus: this.focus.value as City['focus'] });
-    this.filter.configure('Filter build catalogue', [['all', 'All projects'], ['unit', 'Units'], ['building', 'Buildings'], ['wonder', 'Wonders & projects']]);
+    this.filter.configure('건설 목록 필터', [['all', '모든 항목'], ['unit', 'Units'], ['building', 'Buildings'], ['wonder', '불가사의와 프로젝트']]);
     this.filter.onchange = () => this.render();
     id('btn-rush-buy').onclick = () => this.requireConfirm('rush', () => this.dispatch({ type: 'RUSH_BUY', cityId: this.cityId }));
   }
@@ -144,26 +144,26 @@ export class CityScreen {
     const civ = state.civs.find(c => c.isHuman);
     if (!city || !civ || city.ownerCivId !== civ.id) { this.dialog.close(); return; }
     id('city-purchase-ledger').hidden = this.section !== 'production';
-    id('city-purchase-balance').textContent = 'Treasury · ' + civ.gold + ' gold';
+    id('city-purchase-balance').textContent = '금고 · ' + civ.gold + '금';
     const last = (document.activeElement as HTMLElement | null)?.dataset.cityAction;
     const workforce = cityWorkforce(state, city);
     const y = computeCityYields(state, city, workforce);
     const era = eras[civ.era - 1]!;
     (id('city-panorama') as HTMLImageElement).src = asset(era.toLowerCase());
     id('city-name').textContent = city.name;
-    id('city-context').textContent = (city.isCapital ? 'Capital' : 'City') + ' · ' + era + ' era';
+    id('city-context').textContent = (city.isCapital ? 'Capital' : 'City') + ' · ' + era + ' 시대';
     id('city-population').textContent = String(city.population);
-    id('city-pop-label').textContent = 'Population ' + city.population + ' ·';
+    id('city-pop-label').textContent = '인구 ' + city.population + ' ·';
     const change=cityOutlook(state,city).projected-city.loyalty;
-    id('city-loyalty').querySelector('span')!.textContent = 'Loyalty ' + city.loyalty + '/100'+
+    id('city-loyalty').querySelector('span')!.textContent = '충성심 ' + city.loyalty + '/100'+
       (change ? ' · '+(change>0?'+':'−')+Math.abs(change)+'/turn' : '');
     const stats = [
-      ['food', 'Food surplus', y.netFood], ['production', 'Production', y.prod],
-      ['gold', 'Net gold', y.gold], ['science', 'Science', y.science], ['culture', 'Culture', y.culture],
+      ['food', '식량 잉여', y.netFood], ['production', 'Production', y.prod],
+      ['gold', '순수입 금', y.gold], ['science', 'Science', y.science], ['culture', 'Culture', y.culture],
     ] as const;
     id('city-yields').replaceChildren(...stats.map(([icon, label, value]) => {
       const block = el('div'), term = el('dt', label), amount = el('dd', (value > 0 ? '+' : '') + value);
-      if (icon === 'culture') block.dataset.tip = 'Expands city borders, pressures nearby rivals, and fills your empire’s Great Person pool for automatic Cultural Victory milestones.';
+      if (icon === 'culture') block.dataset.tip = '도시 국경을 넓히고, 주변 라이벌을 압박하며, 자동 문화 승리 이정표를 위한 제국의 위인 풀을 채웁니다.';
       term.prepend(image(art('icons', icon)));
       block.append(term, amount);
       return block;
@@ -202,12 +202,12 @@ export class CityScreen {
     current.replaceChildren();
     const finished = city.lastCompletedProduction;
     if (finished) {
-      current.append(entry(orderName(finished), ['Last completed · Turn ' + finished.turn, programReward(finished.id)].filter(Boolean).join(' · '),
+      current.append(entry(orderName(finished), ['마지막 완료 · 턴 ' + finished.turn, programReward(finished.id)].filter(Boolean).join(' · '),
         finished.kind === 'unit' ? unitPortrait(finished.id) : projectArt(finished.id)));
     }
     rush.hidden = !head;
     id('city-rush-note').textContent = '';
-    if (!head) current.append(el('p', 'No active production. Add a project from the catalogue.'));
+    if (!head) current.append(el('p', '진행 중인 생산이 없습니다. 목록에서 항목을 추가하세요.'));
     else {
       const cost = getProductionItemCost(head.kind, head.id, civ);
       const forecast = productionForecast(state,city,civ,output,avail);
@@ -216,33 +216,33 @@ export class CityScreen {
       const project = el('div');
       project.className = 'current-project';
       const caption = el('div');
-      caption.append(el('small', forecast.missing ? 'Current order' : 'Producing'), el('h4', orderName(head)));
+      caption.append(el('small', forecast.missing ? '현재 항목' : 'Producing'), el('h4', orderName(head)));
       project.append(image(head.kind === 'unit' ? unitPortrait(head.id) : projectArt(head.id)), caption);
       current.append(project,
-        progress('City production', city.productionProgress, cost),
-        el('p', Math.floor(city.productionProgress) + ' / ' + cost + ' production · ' +
-          (forecast.detail || left + (left === 1 ? ' turn remaining' : ' turns remaining'))));
+        progress('도시 생산', city.productionProgress, cost),
+        el('p', Math.floor(city.productionProgress) + ' / ' + cost + ' 생산 · ' +
+          (forecast.detail || left + (left === 1 ? '남은 턴: ' : '남은 턴: '))));
       const price = productionGoldPrice(civ,head,city.productionProgress);
-      rush.textContent = (this.confirmKey === 'rush' ? 'Confirm rush · ' : 'Rush buy · ') + price + ' gold';
+      rush.textContent = (this.confirmKey === 'rush' ? '즉시 구매 확정 · ' : '즉시 구매 · ') + price + '금';
       const mustBuild = head.kind === 'wonder' || !!BUILDINGS_BY_ID[head.id]?.program;
       rush.hidden = mustBuild;
       rush.disabled = !ready || civ.gold < price;
-      rush.dataset.tip = !ready ? 'Production requirements must be met before you can rush this order.' :
-        civ.gold < price ? 'You need ' + (price - civ.gold) + ' more gold to finish ' + orderName(head) + ' immediately.' :
-        'Finish ' + orderName(head) + ' immediately. Your treasury will have ' + (civ.gold - price) + ' gold left.';
+      rush.dataset.tip = !ready ? '이 항목을 앞당기려면 생산 요구 조건이 충족되어야 합니다.' :
+        civ.gold < price ? '필요한 금액: ' + (price - civ.gold) + ' — 즉시 완료 대상: ' + orderName(head) + '' :
+        '즉시 완료: ' + orderName(head) + '. 완료 후 금고 잔액: ' + (civ.gold - price) + ' 금.';
       id('city-rush-note').textContent = forecast.missing ?
-        (forecast.missing.some(d=>d.location) ? 'Clear the deposit for the next supply check, or arrange an import. ' :
-          'Connect a deposit or arrange an import. ') + 'This order resumes when supply returns. To switch work, move another order to the front.' :
-        !ready ? 'Requirements are no longer met. Reorder or remove this project.' :
-        mustBuild ? 'This project must be built over time.' : '';
+        (forecast.missing.some(d=>d.location) ? '다음 공급 확인 전에 매장지를 확보하거나 수입을 마련하세요. ' :
+          '매장지를 연결하거나 수입을 마련하세요. ') + '공급이 돌아오면 이 항목이 재개됩니다. 작업을 바꾸려면 다른 항목을 앞으로 옮기세요.' :
+        !ready ? '요구 조건이 더는 충족되지 않습니다. 순서를 바꾸거나 이 항목을 제거하세요.' :
+        mustBuild ? '이 항목은 시간을 들여 지어야 합니다.' : '';
       if (forecast.missing) {
         const choices = el('div');
         choices.className = 'supply-actions';
         for (const {resource,name,location} of forecast.missing) {
-          if (location) choices.append(action('Show ' + name + ' deposit','Show occupied ' + name + ' deposit on the map',
+          if (location) choices.append(action('지도에서 보기: ' + name + ' 매장지','점령된 매장지 지도에서 보기: ' + name + '',
             'locate-' + resource, () => { this.dialog.close(); this.locateDeposit(location); }));
           const partner = supplyPartner(state,civ.id,resource);
-          if (partner) choices.append(action('Negotiate for ' + name,'Negotiate for ' + name + ' with ' + CIVS_BY_ID[partner.templateId]!.name,
+          if (partner) choices.append(action('협상 대상: ' + name,'협상 대상: ' + name + ' 상대: ' + CIVS_BY_ID[partner.templateId]!.name,
             'import-' + resource, () => { this.dialog.close(); this.negotiateSupply(partner.id,resource); }));
         }
         if (choices.childElementCount) current.append(choices);
@@ -254,7 +254,7 @@ export class CityScreen {
       item.tabIndex = -1;
       item.append(el('span', String(index + 1).padStart(2, '0')), el('strong', orderName(order)));
       for (const op of ['earlier', 'later', 'remove'] as const) {
-        const label = op === 'remove' ? 'Remove ' + orderName(order) : 'Move ' + orderName(order) + ' ' + op;
+        const label = op === 'remove' ? '제거: ' + orderName(order) : '이동: ' + orderName(order) + ' ' + op;
         const btn = action('', label, op + index, () => this.dispatch({ type: 'EDIT_QUEUE', cityId: city.id, index, action: op }));
         btn.append(image(op === 'remove' ? '/assets/ui/controls/frames/ctrl_close.png' : '/assets/ui/folio/pointer.webp'));
         btn.disabled = (op === 'earlier' && index === 0) || (op === 'later' && index === queue.length - 1);
@@ -272,10 +272,10 @@ export class CityScreen {
         const row = entry(b.name, b.description, projectArt(b.id), programReward(b.id));
         const choice = el('div');
         choice.className = 'city-price';
-        choice.append(el('small', 'Ready turn ' + ready));
-        const btn = action('Resting', b.name + ' is resting', 'rest-' + b.id, () => {});
+        choice.append(el('small', '완료 예정 턴: ' + ready));
+        const btn = action('휴식 중', b.name + ' 휴식 중', 'rest-' + b.id, () => {});
         btn.disabled = true;
-        btn.dataset.tip = 'The ' + BUILDINGS_BY_ID[b.program.venue]!.name + ' rests until turn ' + ready + ' before it can host another ' + b.name + '.';
+        btn.dataset.tip = '' + BUILDINGS_BY_ID[b.program.venue]!.name + '은(는) 턴까지 휴식합니다: ' + ready + ' — 다음 호스팅 전까지: ' + b.name + '.';
         choice.append(btn);
         row.append(choice);
         list.append(row);
@@ -285,33 +285,33 @@ export class CityScreen {
       const kind = 'attack' in def ? 'unit' : def.kind === 'module' ? 'wonder' : def.kind;
       if (this.filter.value !== 'all' && this.filter.value !== (kind === 'project' ? 'wonder' : kind)) continue;
       const cost = getProductionItemCost(kind, def.id, civ);
-      const stats = 'attack' in def ? 'Attack ' + def.attack + ' · Defense ' + def.defense + ' · Moves ' + def.move +
-        (def.sightBonus ? ' · +' + def.sightBonus + ' sight' : '') : programReward(def.id) || undefined;
+      const stats = 'attack' in def ? '공격 ' + def.attack + ' · 방어 ' + def.defense + ' · 이동 ' + def.move +
+        (def.sightBonus ? ' · +' + def.sightBonus + ' 시야' : '') : programReward(def.id) || undefined;
       const row = entry(def.name, 'attack' in def ? def.role : def.description + insightNote(state, civ, def.id), kind === 'unit' ? unitPortrait(def.id) : projectArt(def.id), stats);
       const choice = el('div');
       choice.className = 'city-price';
       const queued = kind !== 'unit' && city.productionQueue.some(p => p.id === def.id);
-      const btn = action(queued ? 'Queued' : 'Queue', (queued ? 'Queued ' : 'Queue ') + def.name, 'add-' + def.id, () =>
+      const btn = action(queued ? '대기 중' : '대기', (queued ? '대기 중: ' : '대기: ') + def.name, 'add-' + def.id, () =>
         this.dispatch({ type: 'QUEUE_PRODUCTION', cityId: city.id, kind, id: def.id }));
       const progress = head ? 0 : city.productionProgress;
       const turns = turnsToFinish(cost, progress, rateFor(def.id));
-      const duration = turns === null ? '' : turns + (turns === 1 ? ' turn' : ' turns');
+      const duration = turns === null ? '' : turns + (turns === 1 ? ' 턴' : ' 턴');
       const payoff = row.querySelector('small')!;
       payoff.id = 'production-payoff-' + def.id;
-      let costAndTime = cost + ' production';
+      let costAndTime = cost + ' 생산';
       if (!queued) {
-        costAndTime += duration ? ' · About ' + duration + (head ? ' of work' : ' to finish') : ' · No production income';
+        costAndTime += duration ? ' · 완료까지 약 ' + duration + (head ? ' 작업' : '') : ' · 생산 수입 없음';
       }
       const priceLabel = el('small', costAndTime);
       priceLabel.className = 'project-estimate';
       priceLabel.id = 'production-cost-' + def.id;
       payoff.parentElement!.append(priceLabel);
       btn.setAttribute('aria-describedby', payoff.id + ' ' + priceLabel.id);
-      const estimate = duration ? 'About ' + duration + ' to finish once work begins.' :
-        'The city needs to produce more before it can finish this order.';
-      btn.dataset.tip = queued ? def.name + ' is already in this city’s queue.' :
-        (head ? 'Add ' + def.name + ' after ' + (city.productionQueue.length === 1 ? 'the current order' :
-          'the ' + city.productionQueue.length + ' orders already in line') + '. ' : 'Start ' + def.name + ' now. ') + estimate;
+      const estimate = duration ? '완료까지 약 ' + duration + ' (작업 시작 후).' :
+        '도시가 이 항목을 완료하려면 더 생산해야 합니다.';
+      btn.dataset.tip = queued ? def.name + '은(는) 이미 이 도시의 대기열에 있습니다.' :
+        (head ? '추가: ' + def.name + ' — 위치: ' + (city.productionQueue.length === 1 ? '현재 항목 뒤' :
+          '' + city.productionQueue.length + '개 항목 뒤') + '. ' : '즉시 시작: ' + def.name + '') + estimate;
       btn.disabled = queued;
       if (kind === 'unit') {
         row.classList.add('city-unit-offer');
@@ -319,16 +319,16 @@ export class CityScreen {
         const buyKey = 'buy-' + def.id;
         const confirmingBuy = this.confirmKey === buyKey;
         const buy = action(
-          (confirmingBuy ? 'Confirm · ' : 'Buy · ') + price + ' gold',
-          (confirmingBuy ? 'Confirm buying ' : 'Buy ') + def.name + ' for ' + price + ' gold',
+          (confirmingBuy ? '확정 · ' : '구매 · ') + price + '금',
+          (confirmingBuy ? '구매 확정: ' : '구매: ') + def.name + ' 가격 ' + price + '금',
           buyKey,
           () => this.requireConfirm(buyKey, () => this.dispatch({type:'BUY_UNIT',cityId:city.id,unitTypeId:def.id})),
         );
         buy.classList.add('hud-btn-gold');
         buy.disabled = civ.gold < price;
-        buy.dataset.tip = buy.disabled ? 'Need ' + (price - civ.gold) + ' more gold to buy ' + def.name + '.' :
-          'Recruit ' + def.name + ' immediately and keep the production queue in place.' +
-          (def.id === 'settler' ? ' Uses one population.' : '');
+        buy.dataset.tip = buy.disabled ? '부족: ' + (price - civ.gold) + ' — 구매 대상: ' + def.name + '.' :
+          '즉시 모집: ' + def.name + ' — 생산 대기열은 유지됩니다.' +
+          (def.id === 'settler' ? ' 인구 1을 소모합니다.' : '');
         const buttons = el('div');
         buttons.className = 'city-unit-actions';
         buttons.append(btn,buy);
@@ -343,19 +343,19 @@ export class CityScreen {
       row.append(choice);
       list.append(row);
     }
-    if (!list.childElementCount) list.append(el('p', 'No eligible projects in this category.'));
+    if (!list.childElementCount) list.append(el('p', '이 분류에 가능한 항목이 없습니다.'));
   }
 
   private citizens(city: City, workforce: ReturnType<typeof cityWorkforce>, y: ReturnType<typeof computeCityYields>) {
     const needed = foodToGrow(city.population);
     const turns = turnsToFinish(needed,city.foodProgress,y.netFood);
-    const growth = entry('Population ' + city.population, turns ? 'Next citizen in ' + turns + (turns === 1 ? ' turn' : ' turns') : 'Growth stalled', asset('citizens'));
-    id('city-growth').replaceChildren(growth, progress('Population growth', city.foodProgress, needed),
-      el('p', Math.floor(city.foodProgress) + ' / ' + needed + ' food stored'),
-      el('p', y.food + ' food harvested · ' + city.population * 2 + ' consumed per turn'),
-      el('p', 'Happiness supports ' + workforce.happyCap + ' workers.'));
+    const growth = entry('인구 ' + city.population, turns ? '다음 시민까지 ' + turns + (turns === 1 ? ' 턴' : ' 턴') : '성장 정체', asset('citizens'));
+    id('city-growth').replaceChildren(growth, progress('인구 성장', city.foodProgress, needed),
+      el('p', Math.floor(city.foodProgress) + ' / ' + needed + '식량 저장'),
+      el('p', y.food + '수확 식량 · ' + city.population * 2 + '턴당 소모'),
+      el('p', '행복도가 지원하는 일꾼: ' + workforce.happyCap + '명.'));
     this.focus.value = city.focus;
-    id('city-workers').textContent = workforce.workers + ' working · ' + city.lockedTiles.length + ' pinned · City center worked automatically';
+    id('city-workers').textContent = workforce.workers + '작업 중 · ' + city.lockedTiles.length + ' 고정됨 · 도심은 자동 작업';
     const pinsFull = city.lockedTiles.length >= workforce.workers;
     const state = this.state();
     const width = state.map.width;
@@ -369,31 +369,31 @@ export class CityScreen {
     const switchMode = id('city-earthworks') as HTMLButtonElement;
     switchMode.setAttribute('aria-pressed', String(engineering));
     switchMode.disabled = !civ.unlockedTechs.includes(EARTHWORKS_TECH.id);
-    switchMode.textContent = switchMode.disabled ? 'Earthworks · requires ' + EARTHWORKS_TECH.name :
-      engineering ? 'Back to improvements' : 'Survey earthworks';
+    switchMode.textContent = switchMode.disabled ? '토목 · 필요: ' + EARTHWORKS_TECH.name :
+      engineering ? '개선 목록으로' : '토목 측량';
     id('city-growth').hidden = planning;
     id('city-growth-heading').hidden = planning;
     id('growth-plan').hidden = !planning;
     id('growth-result').hidden = !planning;
-    id('growth-title').textContent = remaining ? remaining + (remaining === 1 ? ' improvement ready' : ' improvements ready') : 'Improved land';
-    id('growth-help').textContent = choices.length ? 'Choose a numbered plot on the map or in the list. Review the improvement, then choose Build.' :
-      remaining ? 'Your improvement is saved. Look for a luxury or strategic deposit, or eligible land beside the city or another improvement.' :
-      'Each new citizen earns one tile improvement. Improve a luxury or strategic deposit for extra supply, or improve land for a citizen to work.';
+    id('growth-title').textContent = remaining ? remaining + (remaining === 1 ? '개선 준비 완료' : '개선 준비 완료') : '개선된 토지';
+    id('growth-help').textContent = choices.length ? '지도나 목록에서 번호가 매겨진 토지를 고르세요. 개선을 검토한 뒤 건설을 선택하세요.' :
+      remaining ? '개선이 저장되었습니다. 사치품·전략 매장지나 도시·기존 개선 옆의 적합한 땅을 찾으세요.' :
+      '새 시민마다 타일 개선 1회를 얻습니다. 사치품·전략 매장지를 개선해 추가 공급을 얻거나, 시민이 일할 땅을 개선하세요.';
     id('city-governor').hidden = id('worker-help').hidden = planning;
-    id('city-plots-title').textContent = planning ? (choices.length ? 'Choose a plot' : 'Built improvements') : 'Workable land';
-    if (planning) id('city-workers').textContent = choices.length ? 'Resource copies are available for trade. Food, production and trade yields require a citizen.' :
-      workforce.plots.some(p => p.tile.improvement) ? '' : 'No improvements built yet.';
+    id('city-plots-title').textContent = planning ? (choices.length ? '토지 선택' : '건설된 개선') : '작업 가능 토지';
+    if (planning) id('city-workers').textContent = choices.length ? '자원은 교역에 쓸 수 있습니다. 식량·생산·교역 산출에는 시민이 필요합니다.' :
+      workforce.plots.some(p => p.tile.improvement) ? '' : '아직 건설된 개선이 없습니다.';
     const options = new Map(choices.map((p, index) => [p.tile, { ...p.improvement, extraCopies: p.extraCopies, number: index + 1 }]));
     const surveys = new Map(works.map(({tile, work}, index) => [tile, {
       name: TERRAIN_BY_ID[work.from]!.name + ' → ' + TERRAIN_BY_ID[work.to]!.name,
       number:index + 1, work,
     }]));
     if (engineering) {
-      id('growth-title').textContent = 'Terraform terrain';
-      id('growth-help').textContent = 'Choose a numbered plot to preview a permanent change. Deposits, rivers and roads stay in place.';
-      id('city-plots-title').textContent = 'Earthworks survey';
-      id('city-workers').textContent = works.length ? 'Treasury · ' + civ.gold + ' gold' :
-        'No eligible mountains or hills in this city’s territory. Settlements, occupied enemy positions and discovery sites are excluded.';
+      id('growth-title').textContent = '지형 변경';
+      id('growth-help').textContent = '번호 토지를 골라 영구 변경을 미리 보세요. 매장지·강·도로는 그대로 남습니다.';
+      id('city-plots-title').textContent = '토목 측량';
+      id('city-workers').textContent = works.length ? '금고 · ' + civ.gold + '금' :
+        '이 도시 영토에 대상 산·언덕이 없습니다. 정착지·적 점령지·발견지는 제외됩니다.';
     }
     const preview = (key: string) => {
       this.previewPlot = key;
@@ -407,9 +407,9 @@ export class CityScreen {
     const lead = recommendations[0];
     if (lead) {
       const option = options.get(lead.tile)!;
-      const title = option.name + ' on plot ' + option.number;
-      advice.append(entry(offices[lead.office] + ' advisor recommends ' + title, lead.reason, portrait(lead.office)),
-        action('Preview plot ' + option.number, 'Preview ' + title, 'advisor-preview', () => preview(lead.tile.x + ', ' + lead.tile.y)));
+      const title = option.name + ' — 토지 ' + option.number;
+      advice.append(entry(offices[lead.office] + ' 조언자 추천: ' + title, lead.reason, portrait(lead.office)),
+        action('토지 미리보기: ' + option.number, '미리보기: ' + title, 'advisor-preview', () => preview(lead.tile.x + ', ' + lead.tile.y)));
     }
     const panel = id('growth-preview');
     panel.replaceChildren();
@@ -420,31 +420,31 @@ export class CityScreen {
       const {tile, work} = earthwork;
       const before = tileYields(tile, civ, city);
       const after = tileYields({...tile, terrain:work.to, improvement:undefined}, civ, city);
-      const report = (v: typeof after) => v.food + ' food · ' + v.prod + ' production · ' + v.trade + ' trade';
-      panel.append(entry('Plot ' + surveys.get(tile)!.number + ' · ' + surveys.get(tile)!.name,
-        'Now · ' + report(before) + '. After grading · ' + report(after) + ' when worked.',
+      const report = (v: typeof after) => v.food + ' 식량 · ' + v.prod + ' 생산 · ' + v.trade + ' 교역';
+      panel.append(entry('토지 ' + surveys.get(tile)!.number + ' · ' + surveys.get(tile)!.name,
+        '현재 · ' + report(before) + ' · 정지 후 · ' + report(after) + ' (작업 시).',
         '/assets/terrain_connected/portraits/' + work.to + '.png'),
-        el('p', work.from === 'mountain' ? 'Opens the pass to ordinary land units. Hills give defenders cover.' :
-          'Removes the hills’ defensive cover. Land units move faster on open plains.'));
+        el('p', work.from === 'mountain' ? '일반 육상 유닛에게 고갯길을 엽니다. 언덕은 수비병에게 엄폐를 줍니다.' :
+          '언덕의 방어 엄폐를 없앱니다. 육상 유닛은 트인 평원에서 더 빨리 움직입니다.'));
       if (tile.improvement) {
-        panel.append(el('p', 'Removes the ' + IMPROVEMENTS_BY_ID[tile.improvement]!.name + ' on this plot.'));
+        panel.append(el('p', '제거 대상: ' + IMPROVEMENTS_BY_ID[tile.improvement]!.name + ' (이 토지).'));
         if (tile.resource && tile.connectedResource && depositCopies(tile) > 1) {
-          panel.append(el('p', RESOURCES_BY_ID[tile.resource]!.name + ' supply falls from ' + depositCopies(tile) + ' copies to 1. An export may end.'));
+          panel.append(el('p', RESOURCES_BY_ID[tile.resource]!.name + ' 공급 감소: ' + depositCopies(tile) + '개에서 1개로. 수출이 끝날 수 있습니다.'));
         }
       }
-      const build = action('Spend ' + work.gold + ' gold', 'Spend ' + work.gold + ' gold to terraform plot ' + surveys.get(tile)!.number,
+      const build = action('지출: ' + work.gold + '금', '지출: ' + work.gold + ' 금 — 지형 변경 토지: ' + surveys.get(tile)!.number,
         'fund-earthworks', () => {
           this.previewPlot = '';
           this.dispatch({type:'TERRAFORM_TILE', cityId:city.id, tile:{x:tile.x,y:tile.y}, from:work.from});
           if (this.state().map.tiles[tile.y * width + tile.x]?.terrain === work.to) {
-            id('growth-result').textContent = TERRAIN_BY_ID[work.to]!.name + ' at ' + tile.x + ', ' + tile.y + ' · ' + work.gold + ' gold spent.';
+            id('growth-result').textContent = TERRAIN_BY_ID[work.to]!.name + ' 비용 ' + tile.x + ', ' + tile.y + ' · ' + work.gold + ' 금 지출됨.';
             id('growth-result').focus();
           }
         });
       build.disabled = civ.gold < work.gold;
       build.classList.add('hud-btn-primary');
       panel.append(build);
-      if (build.disabled) panel.append(el('small', 'Needs ' + (work.gold - civ.gold) + ' more gold.'));
+      if (build.disabled) panel.append(el('small', '부족: ' + (work.gold - civ.gold) + ' 금.'));
     }
     if (selected) {
       const {tile, improvement} = selected;
@@ -452,25 +452,25 @@ export class CityScreen {
       const after = tileYields({...tile, improvement: improvement.id}, civ, city);
       const changes = (['food', 'prod', 'trade'] as const).filter(key => before[key] !== after[key])
         .map(key => before[key] + ' → ' + after[key] + ' ' + yieldNames[key]);
-      panel.append(entry('Plot ' + options.get(tile)!.number + ' · ' + improvement.name,
-        (changes.length ? changes.join(' · ') + ' per turn when worked' : 'Worked tile yields stay the same') + insightNote(state, civ, improvement.id),
+      panel.append(entry('토지 ' + options.get(tile)!.number + ' · ' + improvement.name,
+        (changes.length ? changes.join(' · ') + ' /턴 (작업 시)' : '작업 타일 산출 변화 없음') + insightNote(state, civ, improvement.id),
         improvementArt(improvement.id)));
       let supply = '';
       if (selected.extraCopies && tile.resource) {
         const name = RESOURCES_BY_ID[tile.resource]!.name;
         const copies = depositCopies(tile, improvement.id);
-        supply = tile.connectedResource ? name + ' supply · ' + depositCopies(tile) + ' → ' + copies + ' copies' :
-          name + ' supply · ' + copies + ' copies once connected';
-        panel.append(entry(supply, 'This plot supplies your empire even without a citizen working here.', entries.get('resources/' + tile.resource)?.image));
+        supply = tile.connectedResource ? name + ' 공급 · ' + depositCopies(tile) + ' → ' + copies + '개' :
+          name + ' 공급 · ' + copies + '개 (연결 시)';
+        panel.append(entry(supply, '시민이 일하지 않아도 이 토지는 제국에 공급합니다.', entries.get('resources/' + tile.resource)?.image));
       }
-      if (tile.improvement) panel.append(el('p', 'Replaces the ' + IMPROVEMENTS_BY_ID[tile.improvement]!.name + '.'));
+      if (tile.improvement) panel.append(el('p', '대체 대상: ' + IMPROVEMENTS_BY_ID[tile.improvement]!.name + '.'));
       const pick = recommendations.find(p => p.tile === tile);
       if (pick) panel.append(el('p', pick.reason));
-      const build = action('Build ' + improvement.name, 'Build ' + improvement.name, 'build-improvement', () => {
+      const build = action('건설: ' + improvement.name, '건설: ' + improvement.name, 'build-improvement', () => {
         this.dispatch({type: 'IMPROVE_TILE', cityId: city.id, tile: {x: tile.x, y: tile.y}});
         if (this.state().map.tiles[tile.y * width + tile.x]?.improvement === improvement.id) {
           this.previewPlot = '';
-          id('growth-result').textContent = improvement.name + ' built at ' + tile.x + ', ' + tile.y + '. ' + supply;
+          id('growth-result').textContent = improvement.name + ' 건설 완료: ' + tile.x + ', ' + tile.y + '. ' + supply;
           id('growth-result').focus();
         }
       });
@@ -490,15 +490,15 @@ export class CityScreen {
     const cols = Math.max(...xs) - left + 2, rows = Math.max(...ys) - top + 2;
     const territory = id('city-territory');
     territory.classList.toggle('improvement-map', planning);
-    territory.setAttribute('aria-label', engineering ? 'Choose a plot to terraform' : planning ? (choices.length ? 'Choose a plot to improve' : 'Improved land') : 'City territory and worker assignments');
+    territory.setAttribute('aria-label', engineering ? '지형을 변경할 토지 선택' : planning ? (choices.length ? '개선할 토지 선택' : '개선된 토지') : '도시 영토와 일꾼 배정');
     territory.style.aspectRatio = (2 * cols) + ' / ' + rows;
     territory.replaceChildren(...cells.map(({ tile, x, y }, i) => {
       const plot = workforce.plots[i - 1];
       const coord = tile.x + ', ' + tile.y;
       const pinned = plot?.locked ?? false;
       const option = engineering ? surveys.get(tile) : options.get(tile);
-      const label = i === 0 ? 'City center' : planning ? (option ? 'Preview ' + option.name + ', plot ' + option.number : tile.improvement ? IMPROVEMENTS_BY_ID[tile.improvement]!.name : 'Unavailable') + ' at ' + coord :
-        (pinned ? 'Unpin' : 'Pin') + ' ' + tile.terrain + ' at ' + coord;
+      const label = i === 0 ? '도심' : planning ? (option ? '미리보기: ' + option.name + ', 토지 ' + option.number : tile.improvement ? IMPROVEMENTS_BY_ID[tile.improvement]!.name : 'Unavailable') + ' 비용 ' + coord :
+        (pinned ? '고정 해제:' : '고정:') + ' ' + tile.terrain + ' 비용 ' + coord;
       const tileButton = action('', label, 'map-' + tile.x + '-' + tile.y, () =>
         planning ? preview(coord) : this.dispatch({ type: 'TOGGLE_WORK_TILE', cityId: city.id, tile: { x: tile.x, y: tile.y } }));
       tileButton.className = 'city-land';
@@ -525,7 +525,7 @@ export class CityScreen {
           tileButton.append(site);
         }
         tileButton.setAttribute('aria-pressed', String(pinned));
-        const assignment = working ? (pinned ? 'Working · pinned' : 'Working · governor assigned') : (pinned ? 'Idle · pinned' : 'Idle');
+        const assignment = working ? (pinned ? '작업 중 · 고정' : '작업 중 · 총독 배정') : (pinned ? '유휴 · 고정' : '유휴');
         tileButton.setAttribute('aria-description', assignment);
         tileButton.dataset.tip = assignment + ' · ' + label;
         if (working) {
@@ -547,14 +547,14 @@ export class CityScreen {
       const coord = tile.x + ', ' + tile.y;
       if (engineering) {
         const survey = surveys.get(tile)!;
-        const row = action('', 'Preview ' + survey.name + ' at ' + coord, 'earthwork-' + coord, () => preview(coord));
+        const row = action('', '미리보기: ' + survey.name + ' 비용 ' + coord, 'earthwork-' + coord, () => preview(coord));
         row.className = 'plot-choice';
         row.setAttribute('aria-pressed', String(earthwork?.tile === tile));
         const number = el('span', String(survey.number));
         number.className = 'plot-number';
         const copy = el('span');
         copy.append(el('strong', survey.name), el('small', coord));
-        row.append(number, image('/assets/terrain_connected/portraits/' + tile.terrain + '.png'), copy, el('span', survey.work.gold + ' gold'));
+        row.append(number, image('/assets/terrain_connected/portraits/' + tile.terrain + '.png'), copy, el('span', survey.work.gold + '금'));
         return earthwork?.tile === tile ? [row, panel] : [row];
       }
       if (planning && choices.length) {
@@ -564,12 +564,12 @@ export class CityScreen {
         const terrain = TERRAIN_BY_ID[tile.terrain]!.name;
         const site = resource && (!resource.revealTech || civ.unlockedTechs.includes(resource.revealTech))
           ? terrain + ' · ' + resource.name : terrain;
-        const row = action('', 'Preview ' + option.name + ', plot ' + option.number + ' at ' + coord,
+        const row = action('', '미리보기: ' + option.name + ', 토지 ' + option.number + ' 비용 ' + coord,
           'preview-' + coord, () => preview(coord));
         row.className = 'plot-choice';
         const pick = recommendations.find(p => p.tile === tile);
-        const advice = pick ? offices[pick.office] + ' advisor: ' + pick.reason : '';
-        const benefit = option.extraCopies && resource ? '+' + option.extraCopies + ' ' + resource.name + (tile.connectedResource ? '' : ' once connected') :
+        const advice = pick ? offices[pick.office] + ' 조언자: ' + pick.reason : '';
+        const benefit = option.extraCopies && resource ? '+' + option.extraCopies + ' ' + resource.name + (tile.connectedResource ? '' : ' (연결 시)') :
           '+' + option.bonus + ' ' + yieldNames[option.yield];
         row.setAttribute('aria-description', [site, benefit, advice].filter(Boolean).join(' '));
         row.setAttribute('aria-pressed', String(coord === this.previewPlot));
@@ -583,19 +583,19 @@ export class CityScreen {
         if (pick) {
           const note = el('span');
           note.className = 'plot-advice';
-          note.append(image(portrait(pick.office)), offices[pick.office] + ' advisor’s pick');
+          note.append(image(portrait(pick.office)), offices[pick.office] + ' 조언자 선택');
           row.append(note);
         }
         return selected && selected.tile === tile ? [row, panel] : [row];
       }
       if (planning && !tile.improvement) return [];
-      const status = i < workforce.workers ? 'Working' : 'Idle';
+      const status = i < workforce.workers ? '작업 중' : '유휴';
       const row = entry(TERRAIN_BY_ID[tile.terrain]!.name + ' · ' + coord,
         (tile.improvement ? IMPROVEMENTS_BY_ID[tile.improvement]!.name + ' · ' : '') + status + ' · ' +
-          yields.food + ' food · ' + yields.prod + ' production · ' + yields.trade + ' trade',
+          yields.food + ' 식량 · ' + yields.prod + ' 생산 · ' + yields.trade + ' 교역',
         tile.improvement ? improvementArt(tile.improvement) : '/assets/terrain_connected/portraits/' + tile.terrain + '.png');
       if (planning) return [row];
-      const btn = action(locked ? 'Unpin' : 'Pin', (locked ? 'Unpin' : 'Pin') + ' plot ' + coord, 'plot-' + tile.x + '-' + tile.y, () =>
+      const btn = action(locked ? '고정 해제' : '고정', (locked ? '고정 해제' : '고정') + ' 토지 ' + coord, 'plot-' + tile.x + '-' + tile.y, () =>
         this.dispatch({ type: 'TOGGLE_WORK_TILE', cityId: city.id, tile: {x: tile.x, y: tile.y} }));
       btn.disabled = !locked && pinsFull;
       btn.setAttribute('aria-pressed', String(locked));
@@ -614,21 +614,21 @@ export class CityScreen {
     destinations.replaceChildren();
     const picture = asset('projects/caravan'), rail = '/assets/trade/rail-freight.webp';
     if (!fleet.capacity) {
-      ledger.append(entry('Research Currency', 'Currency unlocks caravan production and overland trade.', picture));
-      destinations.textContent = 'Explore land between cities and meet their rulers to open foreign markets.';
+      ledger.append(entry('화폐 연구', '화폐는 상인 생산과 육상 교역을 엽니다.', picture));
+      destinations.textContent = '도시 사이의 땅을 탐험하고 통치자들을 만나 외국 시장을 여세요.';
       return;
     }
-    ledger.append(entry(ready + ' ready in ' + city.name,
-      fleet.built + ' outfitted · ' + fleet.queued + ' queued · ' + fleet.capacity + ' empire capacity', picture));
-    const queued = city.productionQueue.some(p => p.id === 'caravan');
-    const build = action(queued ? 'Caravan queued' : 'Outfit caravan · ' + BUILDINGS_BY_ID.caravan!.cost + ' production',
-      'Queue a caravan in ' + city.name, 'trade-build', () => this.dispatch({type:'QUEUE_PRODUCTION',cityId:city.id,kind:'project',id:'caravan'}));
+    ledger.append(entry(ready + ' 완료까지 ' + city.name,
+      fleet.built + ' 꾸려짐 · ' + fleet.queued + ' 대기 중 · ' + fleet.capacity + ' 제국 수용량', picture));
+    const queued = city.productionQueue.some(p => p.id === '상인');
+    const build = action(queued ? '상인 대기 중' : '상인 꾸리기 · ' + BUILDINGS_BY_ID.caravan!.cost + ' 생산',
+      '에 상인 대기: ' + city.name, 'trade-build', () => this.dispatch({type:'QUEUE_PRODUCTION',cityId:city.id,kind:'project',id:'상인'}));
     build.disabled = queued || fleet.built + fleet.queued >= fleet.capacity;
-    ledger.append(build, el('p','Your empire supports one caravan, plus one for every ' + CARAVANS.populationPerSlot + ' citizens.'));
+    ledger.append(build, el('p','제국은 상인 1개와 시민 ' + CARAVANS.populationPerSlot + '명당 1개를 더 부양합니다.'));
     const railUnlocked = civ.unlockedTechs.includes('railroads');
     if (railUnlocked) {
-      const office = entry('Build a railway', 'Send a caravan and let it pave the road to its destination. Then commission that route below. ' +
-        (freightPowered(state,civ.id) ? 'Coal supplied.' : 'Connect or import Coal to start work.'), rail);
+      const office = entry('철도 부설', '상인을 보내 목적지까지 도로를 포장하게 하세요. 그다음 아래에서 그 경로를 의뢰하세요. ' +
+        (freightPowered(state,civ.id) ? '석탄 공급됨.' : '작업을 시작하려면 석탄을 연결하거나 수입하세요.'), rail);
       office.id = 'city-rail-office';
       ledger.append(office);
     }
@@ -636,58 +636,58 @@ export class CityScreen {
       const length = route.path.length - 1;
       const name = state.cities[route.destinationId]!.name;
       const service = caravanService(state,civ.id,route.path,route.step);
-      const row = entry(name, (service.train ? 'Rail freight · ' : '') + (route.step < length ? 'Outbound' : 'Homeward') +
-        ' · ' + service.turns + (service.turns === 1 ? ' turn' : ' turns') + ' until payment', service.train ? rail : picture);
+      const row = entry(name, (service.train ? '철도 화물 · ' : '') + (route.step < length ? '출발' : '귀환') +
+        ' · ' + service.turns + (service.turns === 1 ? ' 턴' : ' 턴') + ' 지급까지', service.train ? rail : picture);
       const reward = caravanReturns(length, route.partnerId !== civ.id);
       row.querySelector('div')!.append(el('small', reward.food
-        ? '+' + reward.food + ' food to ' + city.name : '+' + reward.gold + ' gold home · +' + reward.hostGold + ' gold to host'));
+        ? '+' + reward.food + ' 식량 → ' + city.name : '+' + reward.gold + ' 금 본국 · +' + reward.hostGold + ' 금 상대'));
       const copy = row.querySelector('div')!;
       if (railUnlocked) {
         const quote = railwayQuote(state,city,route);
         if (quote.remaining) {
-          const estimate = quote.remaining + (quote.remaining === 1 ? ' tile' : ' tiles') + ' · ' + quote.gold +
-            ' gold remaining · ' + quote.remaining + (quote.remaining === 1 ? ' working turn' : ' working turns');
-          copy.append(el('strong', route.buildingRail ? 'Railway under construction' : 'Railway estimate'), el('small',estimate));
+          const estimate = quote.remaining + (quote.remaining === 1 ? '타일' : '타일') + ' · ' + quote.gold +
+            ' 남은 금 · ' + quote.remaining + (quote.remaining === 1 ? ' 작업 턴' : ' 작업 턴');
+          copy.append(el('strong', route.buildingRail ? '철도 공사 중' : '철도 견적'), el('small',estimate));
           if (route.buildingRail) {
-            copy.append(progress('Track laid to ' + name,route.path.length - quote.remaining,route.path.length),
-              el('small',quote.reason ? 'Work paused. ' + quote.reason : CARAVANS.railGoldPerTile + ' gold per turn. Recall ends work and keeps the track.'));
+            copy.append(progress('선로 부설 완료 구간: ' + name,route.path.length - quote.remaining,route.path.length),
+              el('small',quote.reason ? '작업 일시 중지. ' + quote.reason : CARAVANS.railGoldPerTile + ' 턴당 금. 소환은 작업을 끝내고 선로는 남습니다.'));
           } else {
-            const commission = action('Commission railway', 'Commission railway to ' + name,'rail-' + route.destinationId,
+            const commission = action('철도 부설 의뢰', '철도 부설 의뢰: ' + name,'rail-' + route.destinationId,
               () => this.dispatch({type:'COMMISSION_RAILWAY',cityId:city.id,destinationId:route.destinationId}));
             commission.disabled = !!quote.reason;
-            copy.append(el('small',quote.reason ?? ('Pay ' + CARAVANS.railGoldPerTile + ' gold as each tile is laid.')),commission);
+            copy.append(el('small',quote.reason ?? ('지급: ' + CARAVANS.railGoldPerTile + ' 금 (타일 부설마다).')),commission);
           }
-        } else if (!quote.paved) copy.append(el('small','The caravan is joining the road between existing rail tiles.'));
-        else copy.append(el('small',service.train ? 'Track complete.' : 'Track complete. Connect Coal to run freight.'));
+        } else if (!quote.paved) copy.append(el('small','상인이 기존 철도 타일 사이 도로로 합류 중입니다.'));
+        else copy.append(el('small',service.train ? '선로 완성.' : '선로 완성. 화물 운행에는 석탄을 연결하세요.'));
       }
       const recallKey = 'recall-' + route.destinationId;
       const confirmingRecall = this.confirmKey === recallKey;
       row.append(action(
-        confirmingRecall ? 'Confirm recall' : 'Recall',
-        (confirmingRecall ? 'Confirm recalling ' : 'Recall ') + (service.train ? 'rail freight' : 'caravan') + ' from ' + name + ' and forfeit this trip’s payment',
+        confirmingRecall ? '소환 확정' : '소환',
+        (confirmingRecall ? '소환 확정: ' : '소환: ') + (service.train ? '철도 화물' : '상인') + ' — 출발: ' + name + ' — 이번 왕복의 대금 포기',
         recallKey,
         () => this.requireConfirm(recallKey, () => this.dispatch({type:'RECALL_CARAVAN',cityId:city.id,destinationId:route.destinationId})),
       ));
       ledger.append(row);
     }
     const options = caravanDestinations(state,city);
-    destinations.append(el('p','Caravans lay one road segment per turn. They pay on returning home and repeat until recalled.'));
+    destinations.append(el('p','상인은 턴당 도로 1구간을 포장합니다. 귀환 시 지급하고 소환 전까지 반복합니다.'));
     for (const {city:target,path} of options) {
       const foreign = target.ownerCivId !== civ.id, distance = path.length-1;
       const reward = caravanReturns(distance,foreign);
       const nation = state.civs.find(c => c.id === target.ownerCivId)!;
       const service = caravanService(state,civ.id,path);
       const row = entry(target.name, (foreign ? CIVS_BY_ID[nation.templateId]!.name : 'Domestic') + ' · ' +
-        (service.train ? 'Rail · ' : '') + distance + ' tiles · ' + service.turns + ' turns round trip',service.train ? rail : undefined);
-      const payoff = el('small',foreign ? '+' + reward.gold + ' gold home · +' + reward.hostGold + ' gold to host' + insightNote(state, civ, 'foreign_delivery') : '+' + reward.food + ' food to ' + city.name);
+        (service.train ? '철도 · ' : '') + distance + '타일 · ' + service.turns + '턴 왕복',service.train ? rail : undefined);
+      const payoff = el('small',foreign ? '+' + reward.gold + ' 금 본국 · +' + reward.hostGold + ' 금 상대' + insightNote(state, civ, 'foreign_delivery') : '+' + reward.food + ' 식량 → ' + city.name);
       row.querySelector('div')!.append(payoff);
-      const send = action(service.train ? 'Send by rail' : 'Send', 'Send ' + (service.train ? 'rail freight' : 'caravan') + ' to ' + target.name, 'trade-' + target.id,
+      const send = action(service.train ? '철도로 보내기' : '보내기', '보내기: ' + (service.train ? '철도 화물' : '상인') + ' → ' + target.name, 'trade-' + target.id,
         () => this.dispatch({type:'SEND_CARAVAN',cityId:city.id,destinationId:target.id}));
       send.disabled = ready <= 0;
       row.append(send);
       destinations.append(row);
     }
-    if (!options.length) destinations.append(el('p', 'Survey a land route of up to ' + CARAVANS.range + ' tiles to reach another city. Water, mountains, camps and hostile territory block caravans.'));
+    if (!options.length) destinations.append(el('p', '최대 육로 답사 거리: ' + CARAVANS.range + '타일. 물·산·야영지·적대 영토는 상인을 막습니다.'));
   }
 
   private holdings(state: GameState, city: City) {
@@ -699,9 +699,9 @@ export class CityScreen {
         const wonder = entries.get(wonderKey(key));
         return entry(key, wonder?.kind ?? 'Wonder', wonder?.image);
       }
-      return entry(def.name, def.description + (def.maintenance ? ' · ' + def.maintenance + ' gold upkeep' : ''), asset('projects/' + key));
+      return entry(def.name, def.description + (def.maintenance ? ' · ' + def.maintenance + ' 금 유지비' : ''), asset('projects/' + key));
     }));
-    if (!inventory.length) buildings.append(el('p', 'No completed buildings or wonders yet.'));
+    if (!inventory.length) buildings.append(el('p', '아직 완성된 건물이나 불가사의가 없습니다.'));
     const tiles = state.map.tiles.filter(t => t.ownerCityId === city.id);
     const resources = new Map<string, number>();
     for (const tile of tiles) if (tile.connectedResource && tile.resource) {
@@ -712,11 +712,11 @@ export class CityScreen {
     const owner = state.civs.find(c => c.id === city.ownerCivId)!;
     const gpThreshold = greatPersonThreshold(owner);
     id('city-survey').replaceChildren(
-      entry('Territory', tiles.length + ' plots · ' + Math.floor(city.cultureTotal) + ' accumulated culture', asset('survey')),
-      entry('Great People', Math.floor(owner.greatPersonCulture ?? 0) + ' / ' + gpThreshold + ' empire culture toward next automatic cultural milestone (not a map unit)'),
-      entry('Connected resources', [...resources].map(([name, count]) => name + ' ×' + count).join(', ') || 'No connected resources'),
-      entry('Garrison', garrison.map(u => UNITS_BY_ID[u.typeId]!.name + (u.isArmy ? ' army' : '')).join(', ') || 'No stationed units'),
-      entry('Building upkeep', city.buildings.reduce((sum, key) => sum + (BUILDINGS_BY_ID[key]?.maintenance ?? 0), 0) + ' gold per turn'),
+      entry('Territory', tiles.length + ' 토지 · ' + Math.floor(city.cultureTotal) + ' 누적 문화', asset('survey')),
+      entry('위인', Math.floor(owner.greatPersonCulture ?? 0) + ' / ' + gpThreshold + ' 다음 자동 문화 이정표까지의 제국 문화 (지도 유닛 아님)'),
+      entry('연결된 자원', [...resources].map(([name, count]) => name + ' ×' + count).join(', ') || '연결된 자원 없음'),
+      entry('Garrison', garrison.map(u => UNITS_BY_ID[u.typeId]!.name + (u.isArmy ? ' 군단' : '')).join(', ') || '주둔 유닛 없음'),
+      entry('건물 유지비', city.buildings.reduce((sum, key) => sum + (BUILDINGS_BY_ID[key]?.maintenance ?? 0), 0) + ' 턴당 금'),
     );
   }
 }

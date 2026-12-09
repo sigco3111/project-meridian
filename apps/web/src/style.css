@@ -1,9 +1,11 @@
 @import '@fontsource-variable/cinzel/wght.css';
 @import '@fontsource-variable/source-sans-3/wght.css';
+@import '@fontsource-variable/noto-sans-kr/wght.css';
+@import '@fontsource-variable/noto-serif-kr/wght.css';
 :root {
   color-scheme: light;
-  --font-display: 'Cinzel Variable', Georgia, serif;
-  --font-body: 'Source Sans 3 Variable', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cinzel Variable', 'Noto Serif KR Variable', Georgia, serif;
+  --font-body: 'Source Sans 3 Variable', 'Noto Sans KR Variable', system-ui, -apple-system, sans-serif;
   --bg-walnut: rgba(29, 22, 16, 0.93);
   --bg-walnut-solid: #1d1610;
   --bg-parchment-dark: rgba(45, 34, 24, 0.92);

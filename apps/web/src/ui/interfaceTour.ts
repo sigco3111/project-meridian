@@ -1,18 +1,18 @@
 const sections = [
-  { id: 'overview', title: 'Your empire at a glance', targets: '.turn-counter, .topbar-stat, #current-research',
-    text: 'The top bar shows the turn and year, your gold, and how much science you earn each turn. Select the research panel to choose a discovery.' },
-  { id: 'map', title: 'The world map', targets: '#app canvas',
-    text: 'Each diamond is a tile. Inspect it for terrain and yields, select a unit for orders, or select a city’s ribbon to manage it. Drag to pan. Pinch or scroll to zoom.' },
-  { id: 'unit', title: 'The selected unit', targets: '#unit-bar',
-    text: 'Check the name, health and moves of the unit you selected. Use the buttons below its name to give it an order.' },
-  { id: 'minimap', title: 'Minimap and map layers', targets: '.minimap-dock',
-    text: 'The minimap helps you find your way back to a city or a distant army. Use the buttons above it to show the grid, tile yields, resources, or map effects.' },
-  { id: 'reference', title: 'Advice and reference', targets: '#btn-advisors, #btn-victory, #btn-diplomacy, #btn-codex',
-    text: 'Advisors suggest what to do next. Victory tracks your goals, Diplomacy opens talks with other leaders, and the Codex explains the rules.' },
-  { id: 'history', title: 'Event history', targets: '#btn-history',
-    text: 'Open the chronicle to reread a battle result, discovery, or city report. Reports are grouped by turn and year.' },
-  { id: 'turn', title: 'Your next action', targets: '#btn-end-turn',
-    text: 'Follow the picture and label to the city, discovery or unit that needs you. When your orders are complete, the hourglass lets you end the turn. Select Orders to review the list or end early.' },
+  { id: 'overview', title: '제국 한눈에 보기', targets: '.turn-counter, .topbar-stat, #current-research',
+    text: '상단 바는 턴과 연도, 금, 턴당 과학 수입을 보여 줍니다. 연구 패널을 선택해 발견을 고르세요.' },
+  { id: 'map', title: '세계 지도', targets: '#app canvas',
+    text: '마름모 하나가 타일입니다. 조사하면 지형과 산출을 보고, 유닛을 선택해 명령하고, 도시 리본을 선택해 관리합니다. 드래그로 이동, 핀치나 스크롤로 확대·축소합니다.' },
+  { id: 'unit', title: '선택한 유닛', targets: '#unit-bar',
+    text: '선택한 유닛의 이름·체력·이동력을 확인하세요. 이름 아래 버튼으로 명령을 내립니다.' },
+  { id: 'minimap', title: '미니맵과 지도 레이어', targets: '.minimap-dock',
+    text: '미니맵은 도시나 먼 군대로 돌아가는 길을 찾게 도와줍니다. 위의 버튼으로 격자·타일 산출·자원·지도 효과를 켜고 끕니다.' },
+  { id: 'reference', title: '조언과 참고', targets: '#btn-advisors, #btn-victory, #btn-diplomacy, #btn-codex',
+    text: '조언자가 다음 할 일을 제안합니다. 승리는 목표를 추적하고, 외교는 다른 지도자와의 대화를 열며, 대백과는 규칙을 설명합니다.' },
+  { id: 'history', title: '사건 기록', targets: '#btn-history',
+    text: '연대기를 열어 전투 결과·발견·도시 보고를 다시 읽으세요. 보고는 턴과 연도별로 묶입니다.' },
+  { id: 'turn', title: '다음 행동', targets: '#btn-end-turn',
+    text: '그림과 라벨을 따라 당신이 필요한 도시·발견·유닛으로 가세요. 명령을 모두 끝내면 모래시계로 턴을 끝낼 수 있습니다. 명령을 선택해 목록을 검토하거나 일찍 끝내세요.' },
 ];
 
 export async function showInterfaceTour(start: string, save: (progress: string) => Promise<void>) {
@@ -33,10 +33,10 @@ export async function showInterfaceTour(start: string, save: (progress: string) 
       .map(el => el.getBoundingClientRect());
     let text = step.text;
     if (step.id === 'reference' && !document.getElementById('scenario-tracker')!.hidden)
-      text = 'Open the scenario tracker on the map for your objectives and first orders. Advisors explain your options, Diplomacy opens talks, and the Codex explains the rules.';
+      text = '지도의 시나리오 추적기를 열어 목표와 첫 명령을 확인하세요. 조언자가 선택지를 설명하고, 외교가 대화를 열며, 대백과가 규칙을 설명합니다.';
     if (step.id === 'reference' && !rects.length) {
       rects.push(document.getElementById('btn-actions')!.getBoundingClientRect());
-      text = 'Open Menu to find these tools. ' + text;
+      text = '메뉴를 열어 이 도구들을 찾으세요. ' + text;
     }
     if (description.textContent !== text) description.textContent = text;
     const w = dialog.clientWidth, h = dialog.clientHeight;
@@ -73,9 +73,9 @@ export async function showInterfaceTour(start: string, save: (progress: string) 
     while (index < steps.length) {
       const step = steps[index]!;
       dialog.dataset.section = step.id;
-      dialog.querySelector('#tour-position')!.textContent = 'Map tour · ' + (index + 1) + ' of ' + steps.length;
+      dialog.querySelector('#tour-position')!.textContent = '지도 둘러보기 · ' + (index + 1) + ' / ' + steps.length;
       dialog.querySelector('#tour-title')!.textContent = step.title;
-      next.textContent = index === steps.length - 1 ? 'Start playing' : 'Next';
+      next.textContent = index === steps.length - 1 ? '플레이 시작' : '다음';
       back.disabled = index === 0;
       position();
       const decision = new Promise<number>(resolve => {
