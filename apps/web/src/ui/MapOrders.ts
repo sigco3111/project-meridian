@@ -223,7 +223,7 @@ export class MapOrders {
         }));
       } else this.cityOrders(state, civ, city);
     } else {
-      this.title.textContent = 'Research';
+      this.title.textContent = '연구';
       this.more.textContent = '전체 기술 트리 보기';
       this.more.dataset.mapOrder = 'tree';
       this.researchOrders(state, civ);

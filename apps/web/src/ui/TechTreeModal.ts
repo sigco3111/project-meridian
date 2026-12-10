@@ -9,7 +9,7 @@ import {
 } from '@meridian/sim-core';
 import { governmentRow } from './governmentChoice.js';
 import { governmentStanding } from './perks.js';
-import { art, eras, governmentBenefit, techKey, unlocks } from './codexEntries.js';
+import { art, eras, ERA_KO, governmentBenefit, techKey, unlocks } from './codexEntries.js';
 import { codexLink } from './codexLinks.js';
 import { turnsToFinish } from './cityPlanning.js';
 
@@ -211,7 +211,7 @@ export class TechTreeModal {
     const locked = tiers.filter(t => !civ.unlockedTechs.includes(t.id));
     this.dialog.querySelector('.government-list')!.replaceChildren(...[...known, ...locked].map(tech => {
       const section = document.createElement('section'), heading = document.createElement('h3');
-      heading.textContent = eras[tech.era - 1] + ' · ' + tech.name;
+      heading.textContent = ERA_KO[eras[tech.era - 1]!] + ' · ' + tech.name;
       section.append(heading);
       if (!civ.unlockedTechs.includes(tech.id)) {
         section.append(codexLink(techKey(tech.id), '연구: ' + tech.name + ' — 해금: ' + (tech.governments!.length === 4 ? 'four' : 'three') + '개 정부'));
@@ -274,7 +274,7 @@ export class TechTreeModal {
       const image = document.createElement('img');
       image.src = art('eras', 'era_' + name.toLowerCase());
       image.alt = '';
-      header.append(image, name + ' 시대');
+      header.append(image, ERA_KO[name] + ' 시대');
       header.style.left = start + 'px';
       header.style.width = Math.max(...xs) - start + width + 'px';
       this.board.append(header);
@@ -283,7 +283,7 @@ export class TechTreeModal {
       const count = document.createElement('small');
       count.textContent = `${done}/${techs.length}`;
       jump.className = 'era-jump';
-      jump.append(name + ' ', count);
+      jump.append(ERA_KO[name] + ' ', count);
       jump.onclick = () => {
         this.showAvailable(false);
         this.panTo(start - margin, 0);

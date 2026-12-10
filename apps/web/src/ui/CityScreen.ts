@@ -11,7 +11,7 @@ import {
 } from '@meridian/sim-core';
 import { CartographyDropdown } from './CartographyDropdown.js';
 import { cityOutlook, renderLoyalty } from './loyaltySurvey.js';
-import { art, entries, eras, wonderKey } from './codexEntries.js';
+import { art, entries, eras, ERA_KO, wonderKey } from './codexEntries.js';
 import { advisorSeal } from './advisorSeal.js';
 import { offices, portrait } from './AdvisorCouncil.js';
 import { unitPortrait } from './unitArt.js';
@@ -151,12 +151,12 @@ export class CityScreen {
     const era = eras[civ.era - 1]!;
     (id('city-panorama') as HTMLImageElement).src = asset(era.toLowerCase());
     id('city-name').textContent = city.name;
-    id('city-context').textContent = (city.isCapital ? 'Capital' : 'City') + ' · ' + era + ' 시대';
+    id('city-context').textContent = (city.isCapital ? '수도' : '도시') + ' · ' + ERA_KO[era] + ' 시대';
     id('city-population').textContent = String(city.population);
     id('city-pop-label').textContent = '인구 ' + city.population + ' ·';
     const change=cityOutlook(state,city).projected-city.loyalty;
     id('city-loyalty').querySelector('span')!.textContent = '충성심 ' + city.loyalty + '/100'+
-      (change ? ' · '+(change>0?'+':'−')+Math.abs(change)+'/turn' : '');
+      (change ? ' · '+(change>0?'+':'−')+Math.abs(change)+'/턴' : '');
     const stats = [
       ['food', '식량 잉여', y.netFood], ['production', 'Production', y.prod],
       ['gold', '순수입 금', y.gold], ['science', 'Science', y.science], ['culture', 'Culture', y.culture],

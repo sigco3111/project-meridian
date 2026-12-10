@@ -160,10 +160,10 @@ export function victoryAdvice(state: GameState, selectedPath?: Path): VictoryAdv
     const bankLevel = chartered ? 9 : underway ? 7 : standingReady && economics ? 6 : standing >= targetStanding * 0.6 ? 5 :
       standing >= targetStanding * 0.25 ? 4 :
       banking || has('bank') ? 3 : has('market') || effects.interest ? 2 : coast ? 1 : 0;
-    const standingLabel = number(standing) + ' / ' + number(targetStanding) + ' 경제 위상 (+' + standingRate + '/turn)';
+    const standingLabel = number(standing) + ' / ' + number(targetStanding) + ' 경제 위상 (+' + standingRate + '/턴)';
     const bankReason = underway ? '수도가 세계 은행 설립 인가를 진행 중입니다.' :
       chartered ? '세계 은행이 수도에서 설립 인가되었습니다.' : bankLevel >= 4 ? '제국 보유: ' + standingLabel + '.' :
-      banking ? '은행과 교역로가 경제 위상을 키웁니다 (+' + standingRate + '/turn).' :
+      banking ? '은행과 교역로가 경제 위상을 키웁니다 (+' + standingRate + '/턴).' :
       has('market') ? '시장과 상인이 경제 위상을 쌓습니다.' :
       effects.interest ? '금고는 캠페인 시작부터 이자를 얻습니다.' :
       coast ? '당신의 문명은 작업한 해안 타일에서 추가 금을 얻습니다.' : '제국 보유: ' + standingLabel + '.';

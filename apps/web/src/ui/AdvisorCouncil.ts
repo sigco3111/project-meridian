@@ -12,14 +12,14 @@ import { victoryAdvice, type VictoryRecommendation } from './victoryAdvice.js';
 import { paths, type Path } from './victoryPaths.js';
 import type { HistoryEntry } from './eventHistory.js';
 import './councilVictory.css';
-import { eras } from './codexEntries.js';
+import { eras, ERA_KO } from './codexEntries.js';
 
 export const offices = {
-  military: 'Military',
-  science: 'Science',
-  trade: 'Trade',
-  foreign: 'Foreign',
-  attitude: 'Attitude',
+  military: '군사',
+  science: '과학',
+  trade: '교역',
+  foreign: '외교',
+  attitude: '민심',
 } satisfies Record<AdvisorOffice, string>;
 const seats = Object.keys(offices) as AdvisorOffice[];
 export const portrait = (office: AdvisorOffice) => '/assets/advisors/' + office + '.webp';
@@ -212,7 +212,7 @@ export class AdvisorCouncil {
     this.renderCounsel(state);
     const advice = councilBriefing(state)[this.office];
     this.dialog.querySelector('#council-turn')!.textContent =
-      eras[state.civs.find((c) => c.isHuman)!.era - 1] + ' · 턴 ' + state.turn;
+      ERA_KO[eras[state.civs.find((c) => c.isHuman)!.era - 1]!] + ' · 턴 ' + state.turn;
     for (const button of this.dialog.querySelectorAll<HTMLButtonElement>('[data-office]'))
       button.setAttribute('aria-pressed', String(button.dataset.office === this.office));
     const next = this.dialog.querySelector<HTMLButtonElement>('#advice-next')!;

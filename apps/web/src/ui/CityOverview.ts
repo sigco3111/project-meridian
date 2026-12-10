@@ -40,7 +40,7 @@ export class CityOverview {
     const plans = cityPlans(state);
     const needed = plans.filter(row => row.priority < 3).length;
     document.getElementById('overview-position')!.textContent = '턴 ' + state.turn + ' · ' +
-      plans.length + (plans.length === 1 ? '개 도시' : '개 도시') + (needed ? ' · ' + needed + ' 필요' + (needed === 1 ? 's' : '') + ' 주의' : '');
+      plans.length + (plans.length === 1 ? '개 도시' : '개 도시') + (needed ? ' · ' + needed + ' 필요 주의' : '');
     document.getElementById('overview-order')!.textContent = plans.length
       ? '주의가 필요한 도시가 먼저, 그다음 현재 속도에서 가장 가까운 성과 순입니다.' : '정착민으로 도시를 세워 첫 프로젝트를 고르세요.';
     document.getElementById('overview-columns')!.hidden = !plans.length;

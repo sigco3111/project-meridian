@@ -218,7 +218,7 @@ export class VictoryPanel {
     const overview = document.getElementById('victory-overview')!;
     overview.innerHTML = state.conquestOnly
       ? '<strong>Total conquest:</strong> Control every city to win the campaign.'
-      : 'Complete <strong>any one</strong> of the four victory paths below before a rival does. Select a path to review its requirements or pin it to the map.';
+      : '<strong>네 가지 승리 경로 중 하나</strong>를 라이벌보다 먼저 달성하세요. 경로를 선택하면 조건을 확인하거나 지도에 고정할 수 있습니다.';
     for (const button of this.screen.querySelectorAll<HTMLButtonElement>('[data-path]')) {
       const key = button.dataset.path as Path;
       button.hidden = !!state.conquestOnly && key !== 'domination';

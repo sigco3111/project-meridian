@@ -796,8 +796,8 @@ export class HudController {
     this.yearEl.textContent = campaignDate(this.state);
     this.victory.render();
     const income = computeEmpireIncome(this.state, human);
-    this.goldEl.textContent = `${human.gold} (${income.gold >= 0 ? '+' : '−'}${Math.abs(income.gold)}/turn)`;
-    this.scienceEl.textContent = `+${income.science}/turn`;
+    this.goldEl.textContent = `${human.gold} (${income.gold >= 0 ? '+' : '−'}${Math.abs(income.gold)}/턴)`;
+    this.scienceEl.textContent = `+${income.science}/턴`;
 
     const techCost = human.activeTechId && TECHS_BY_ID[human.activeTechId]
       ? researchCost(human, TECHS_BY_ID[human.activeTechId]!, this.state) : 0;

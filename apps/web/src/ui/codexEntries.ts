@@ -22,16 +22,17 @@ import {
 } from '@meridian/content';
 
 export const eras = ['Ancient', 'Medieval', 'Industrial', 'Modern'] as const;
+export const ERA_KO: Record<string, string> = { Ancient: '고대', Medieval: '중세', Industrial: '산업', Modern: '현대' };
 export function eraBonus(nation: CivDef, era: typeof eras[number]) {
   return nation.eraBonuses[era.toLowerCase() as keyof CivDef['eraBonuses']];
 }
 export const categories = {
   mechanics: '게임 규칙',
-  units: 'Units',
-  buildings: 'Buildings',
-  techs: 'Technologies',
+  units: '유닛',
+  buildings: '건물',
+  techs: '기술',
   terrain: '지형과 자원',
-  civs: 'Civilizations',
+  civs: '문명',
 };
 export type Category = keyof typeof categories;
 export function art(set: string, id: string) {
@@ -112,7 +113,7 @@ for (const u of units) {
     key: 'units/' + u.id,
     category: 'units',
     name: u.name,
-    kind: eras[u.era - 1] + (u.refitOf ? ' 야전 개장' : ' 유닛'),
+    kind: ERA_KO[eras[u.era - 1]!] + (u.refitOf ? ' 야전 개장' : ' 유닛'),
     image: unitPortrait(u.id),
     description: u.role,
     sections: [['야전에서', u.special], ['업그레이드 경로', u.refitOf ? '최종 야전 개장입니다.' : route.join(' → ')]],
@@ -147,7 +148,7 @@ for (const [index, era] of eras.entries()) {
   add({
     key: 'buildings/city_era_' + (index + 1),
     category: 'buildings',
-    name: era + ' 도시',
+    name: ERA_KO[era] + ' 도시',
     kind: '도시 건축',
     image: '/assets/cities/frames/city_era_' + (index + 1) + '.png',
     description: '도시는 이 건축 양식을 다음 시대에 표시합니다: ' + era + ' 시대. 새 정착지는 인구 3에서 더 풍성한 스카이라인을 얻습니다. 수도는 처음부터 큰 배치를 씁니다.',

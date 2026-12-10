@@ -10,7 +10,7 @@ import {
   type Civilization, type CourtAction, type GameCommand, type GameState, type GridCoord, type SimEvent,
 } from '@meridian/sim-core';
 import { describeSide, renderDealTable } from './dealTable.js';
-import { eras } from './codexEntries.js';
+import { eras, ERA_KO } from './codexEntries.js';
 import { courtStatus } from './unitAllegiance.js';
 import './diplomacy.css';
 
@@ -145,7 +145,7 @@ export class DiplomacyScreen {
     }
     byId('dip-content').hidden = !rival;
     byId('dip-empty').hidden = !!rival;
-    byId('dip-date').textContent = eras[human.era - 1] + ' · 턴 ' + state.turn;
+    byId('dip-date').textContent = ERA_KO[eras[human.era - 1]!] + ' · 턴 ' + state.turn;
     const incoming = this.incomingOffers;
     const inbox = byId('dip-inbox'), list = byId('dip-inbox-list');
     const dispatch = rival && [...this.history()].reverse().find(entry => entry.dispatchFrom === rival.id);
@@ -255,7 +255,7 @@ export class DiplomacyScreen {
     byId<HTMLImageElement>('dip-portrait').src = portrait(rival);
     byId('dip-nation').textContent = def.name;
     byId('dip-leader').textContent = def.leader;
-    byId('dip-style').textContent = def.personality.style + ' · ' + eras[rival.era - 1] + ' 시대 · ' + def.agenda.likeLabel + '; ' + def.agenda.dislikeLabel;
+    byId('dip-style').textContent = def.personality.style + ' · ' + ERA_KO[eras[rival.era - 1]!] + ' 시대 · ' + def.agenda.likeLabel + '; ' + def.agenda.dislikeLabel;
     byId('dip-trait').querySelector('b')!.textContent = def.alwaysOnTrait.name;
     byId('dip-trait').querySelector('span')!.textContent = def.alwaysOnTrait.description;
     const friends = (pair.friendshipUntil ?? 0) > state.turn;

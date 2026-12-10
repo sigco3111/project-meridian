@@ -115,7 +115,7 @@ export const mechanicsGuides: Guide[] = [
     related: ['mechanics/roads', 'mechanics/research', 'buildings/library', 'mechanics/victory'],
   },
   {
-    id: 'treasury', name: 'Gold', illustration: ['icons', 'gold'],
+    id: 'treasury', name: '금화', illustration: ['icons', 'gold'],
     introduction: '금은 금고로 들어갑니다. 캠페인 머리글에 잔액과 턴당 순수입이 표시됩니다.',
     sections: [
       ['수입 읽기', '금고의 금과 괄호 안 턴당 변화를 비교하세요. 도시 교역은 금을 더하고 건물 유지비는 수입을 줄입니다. 유지비가 금고를 비울 상황이면 턴 종료 시 가장 비싼 건물이 매각되니 수입을 0 이상으로 유지하세요. 교역·업그레이드·토목의 일시불은 금고에서 바로 나갑니다. 상인은 귀환할 때 지급합니다.'],

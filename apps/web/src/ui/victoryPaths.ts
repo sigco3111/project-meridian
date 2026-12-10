@@ -6,16 +6,16 @@ import {
 } from '@meridian/sim-core';
 
 export const paths = {
-  domination: { name: 'Domination', image: '/assets/cities/frames/city_era_2.png',
+  domination: { name: '지배', image: '/assets/cities/frames/city_era_2.png',
     objective: '원래 수도 전체 중 이 수를 제외하고 점령: ' + BALANCE.conquest.sparedCapitals + '개 (문명이 ' + (BALANCE.conquest.spareFromCourts - 1) + '개 이하면 모든 수도). 일반 마을은 승리를 막지 않습니다.',
     rule: '원래 수도는 함락 후에도 셈합니다. 문명 5개 이상의 게임에서는 수도 하나가 남의 손에 있어도 됩니다. 나머지를 턴 종료 시점에 유지하세요.' },
-  tech: { name: 'Spaceflight', image: '/assets/city-ledger/projects/apollo_program.webp',
+  tech: { name: '우주 비행', image: '/assets/city-ledger/projects/apollo_program.webp',
     objective: '발사: ' + MODULES.length + '모듈 우주선, 비행 기간 ' + ARRIVAL_TURNS + '턴.',
     rule: '아폴로 계획을 짓고, 기술이 도착하는 대로(로켓 공학, 컴퓨터, 우주 비행) 네 개의 선체 모듈을 지은 뒤 원래 수도에서 발사하세요. 도착할 때까지 수도를 지키세요.' },
-  economic: { name: 'Economic', image: '/assets/city-ledger/projects/world_bank.webp',
+  economic: { name: '경제', image: '/assets/city-ledger/projects/world_bank.webp',
     objective: '건설: ' + BALANCE.standing.target.toLocaleString('en-US') + ' 경제 위상, 세계 은행 설립 인가, 라이벌 수도에 지점 개설.',
     rule: '매 턴 경제 위상을 얻으세요: 국내외 교역로, 서로 다른 사치품·전략 자원, 철도 연결 공장 도시(석탄 필요), 시장, 은행. 금을 써도 위상은 줄지 않습니다. 위상 ' + BALANCE.standing.target.toLocaleString('en-US') + ' 달성과 경제학 연구 후 수도에 세계 은행을 지어 설립 인가를 받고, 외교로 라이벌 수도에 상설 지점을 여세요.' },
-  cultural: { name: 'Cultural', image: '/assets/city-ledger/projects/united_nations.webp',
+  cultural: { name: '문화', image: '/assets/city-ledger/projects/united_nations.webp',
     objective: '획득: ' + CULTURAL_TARGET + '개 이정표, 그리고 국제 연합 보유.',
     rule: '도시들의 문화가 제국 전체 풀을 채워 자동으로 위인을 끌어들입니다(위인당 이정표 +1, 지도 유닛 아님). 불가사의, 문화 업적(각각 가장 먼저 완수한 문명이 보너스), 충성심으로 얻은 도시도 이정표를 줍니다. 국제 연합을 짓거나 점령해 불가사의를 확보하세요.' },
 };
@@ -119,7 +119,7 @@ export function pathStatus(state: GameState, civ: Civilization, path: Path, view
     const rate = economicStandingRate(state, civ.id);
     const bd = standingBreakdown(state, civ.id);
     const standingReady = standing >= target;
-    const standingText = standing.toLocaleString('en-US') + ' / ' + target.toLocaleString('en-US') + ' (+' + rate + '/turn)';
+    const standingText = standing.toLocaleString('en-US') + ' / ' + target.toLocaleString('en-US') + ' (+' + rate + '/턴)';
     const needed = branchesRequired(state, civ.id);
     const opened = openBranchCount(state, civ.id);
     const rivals = livingRivals(state, civ.id);

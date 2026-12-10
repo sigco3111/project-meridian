@@ -8,8 +8,8 @@ import { paths, pathStatus, type Path } from './victoryPaths.js';
 import './endgameReport.css';
 
 type NationSample = CampaignSample['nations'][string];
-const metrics = {population:'Population', cities:'Cities', gold:'Treasury', discoveries:'Discoveries'} as const;
-const categories = ['Empire','Economy','무력','지식과 문화','승리 경로'] as const;
+const metrics = {population:'인구', cities:'도시', gold:'금고', discoveries:'발견'} as const;
+const categories = ['제국','경제','무력','지식과 문화','승리 경로'] as const;
 type Category = typeof categories[number];
 const ink = ['#76362d','#27544b','#364b78','#825c19','#6f4372','#54472d'];
 const nameOf = (c: Civilization) => CIVS_BY_ID[c.templateId]!.name;
@@ -35,20 +35,20 @@ function nationStats(state: GameState, civ: Civilization, category: Category): R
   const cities = Object.values(state.cities).filter(c => c.ownerCivId === civ.id);
   const units = Object.values(state.units).filter(u => u.ownerCivId === civ.id);
   switch (category) {
-    case 'Empire': return {Cities:cities.length, Population:cities.reduce((n,c) => n+c.population,0),
+    case '제국': return {도시:cities.length, 인구:cities.reduce((n,c) => n+c.population,0),
       '육지와 바다 타일':state.map.tiles.filter(t => t.ownerCivId === civ.id).length,
-      Buildings:cities.reduce((n,c) => n+c.buildings.length,0),
+      건물:cities.reduce((n,c) => n+c.buildings.length,0),
       '보유 불가사의':cities.reduce((n,c) => n+(c.wonders ?? []).filter(id => BUILDINGS_BY_ID[id]?.kind === 'wonder').length,0)};
-    case 'Economy': {
+    case '경제': {
       const income = computeEmpireIncome(state,civ);
-      return {Treasury:civ.gold,'턴당 금':income.gold,'턴당 과학':income.science,
+      return {금고:civ.gold,'턴당 금':income.gold,'턴당 과학':income.science,
         '활성 교역로':cities.reduce((n,c) => n+(c.tradeRoutes?.length ?? 0),0)};
     }
-    case '무력': return {'야전 유닛':units.length,'Armies':units.filter(u => u.isArmy).length,
+    case '무력': return {'야전 유닛':units.length,군단:units.filter(u => u.isArmy).length,
       '베테랑 유닛':units.filter(u => u.veteranTier > 0).length,'방어 태세 유닛':units.filter(u => u.fortified).length,
       '함재 유닛':units.filter(u => u.transportId).length,
       '생존 유닛이 이긴 전투':units.reduce((total,u) => total + u.winsCount,0)};
-    case '지식과 문화': return {Discoveries:civ.unlockedTechs.length,'문화 이정표':civ.culturalMilestones,
+    case '지식과 문화': return {발견:civ.unlockedTechs.length,'문화 이정표':civ.culturalMilestones,
       '도시 문화':cities.reduce((n,c) => n+c.cultureTotal,0),'선체 모듈':civ.spaceshipModules.length,
       '위인':civ.greatPeople ?? 0,'획득한 승리 단계':civ.victoryStages?.length ?? 0};
     case '승리 경로': return Object.fromEntries((Object.keys(paths) as Path[]).filter(path => !state.conquestOnly || path === 'domination')
@@ -99,7 +99,7 @@ function drawHistory(samples: CampaignSample[], nations: Civilization[], metric:
 
 export class EndgameReport {
   private page = 'result';
-  private category: Category = 'Empire';
+  private category: Category = '제국';
   private metric: keyof NationSample = 'population';
   private key = '';
   render(state: GameState, human: Civilization, campaign: string, history: HistoryEntry[]) {
@@ -108,7 +108,7 @@ export class EndgameReport {
     const path = state.winner?.victoryType === 'scenario' ? undefined : state.winner?.victoryType, turn = state.victoryTurn ?? state.turn;
     const key = [campaign,state.seed,human.id,path,turn,state.conquestOnly].join('/');
     if (key !== this.key || !document.querySelector<HTMLDialogElement>('#endgame')!.open) {
-      this.page = 'result'; this.category = 'Empire'; this.metric = 'population'; this.key = key;
+      this.page = 'result'; this.category = '제국'; this.metric = 'population'; this.key = key;
     }
     // An eliminated multiplayer seat can still be followed by live rival turns.
     const privateSeat = !!state.sharedSeats && !winner;
@@ -117,7 +117,7 @@ export class EndgameReport {
     const won = winner === human;
     if (scenario && won) recordScenarioWin(scenario.id,turn);
     byId('endgame-scenarios').hidden = !scenario;
-    const title = scenario && won ? scenario.name + ' 완료' : won && path ? paths[path].name + ' 승리' : 'Defeat';
+    const title = scenario && won ? scenario.name + ' 완료' : won && path ? paths[path].name + ' 승리' : '패배';
     byId('endgame-title').textContent = title;
     byId('endgame-date').textContent = campaignDate(state,turn) + ' · 턴 ' + turn + (state.difficulty ? ' · ' + state.difficulty : '');
     const summary = won ? nameOf(human)+' · '+CIVS_BY_ID[human.templateId]!.leader : winner && path ? nameOf(winner) + ' 승리: ' + (path === 'economic' ? '' : '') + paths[path].name.toLowerCase() + '' :
@@ -176,7 +176,7 @@ export class EndgameReport {
       byId('record-legend').replaceChildren(...(samples.length > 1 ? nations.map((c,i) => {
         const label = el('span',nameOf(c)), swatch = el('i'); swatch.style.backgroundColor=ink[i%ink.length]!; label.prepend(swatch); return label;
       }) : []));
-      table('record-table',['Turn',...nations.map(nameOf)],samples.slice().reverse().map(s => [s.turn,...nations.map(c => s.nations[c.id]?.[this.metric] ?? '—')]));
+      table('record-table',['턴',...nations.map(nameOf)],samples.slice().reverse().map(s => [s.turn,...nations.map(c => s.nations[c.id]?.[this.metric] ?? '—')]));
     };
     const showPage = (page:string) => {
       this.page = page;

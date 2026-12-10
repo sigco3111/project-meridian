@@ -28,7 +28,7 @@ export class CodexModal {
         icon,
         element(
           'span',
-          id === 'techs' ? 'Techs' : id === 'terrain' ? 'Terrain' : id === 'civs' ? 'Civs' : name,
+          id === 'techs' ? '기술' : id === 'terrain' ? '지형' : id === 'civs' ? '문명' : id === 'units' ? '유닛' : id === 'buildings' ? '건물' : name,
         ),
       );
       if (button.textContent !== name) button.setAttribute('aria-label', button.textContent + ' · ' + name);

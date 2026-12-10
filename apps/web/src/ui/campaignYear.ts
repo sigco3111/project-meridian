@@ -5,7 +5,7 @@ export function campaignDate(state: {turn:number; scenarioId?:Scenario['id']}, t
   if (!scenario) return campaignYear(turn);
   const {firstYear,yearsPerTurn} = scenario.calendar;
   const year = firstYear + (turn-1)*yearsPerTurn;
-  return year < 0 ? -year + ' BCE' : (firstYear < 0 ? year + 1 : year) + ' CE';
+  return year < 0 ? '기원전 ' + -year + '년' : '기원후 ' + (firstYear < 0 ? year + 1 : year) + '년';
 }
 
 // Years advance in smaller steps as Meridian's short campaign approaches the present.
@@ -21,5 +21,5 @@ export function campaignYear(turn: number): string {
   const phase = calendar.find(p => turn >= p.fromTurn) ?? { fromTurn: 1, year: -4000, step: 100 };
   const year = phase.year + (turn - phase.fromTurn) * phase.step;
   // The calendar passes from BCE to CE without displaying a year zero.
-  return year < 0 ? -year + ' BCE' : Math.max(1, year) + ' CE';
+  return year < 0 ? '기원전 ' + -year + '년' : '기원후 ' + Math.max(1, year) + '년';
 }

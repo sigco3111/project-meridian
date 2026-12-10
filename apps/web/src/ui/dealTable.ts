@@ -35,7 +35,7 @@ export function renderDealTable(state: GameState, human: Civilization, rival: Ci
     gold.setAttribute('aria-label', heading + ' 금 보유');
     const treasury = document.createElement('small');
     treasury.textContent = owner.gold + ' 가능';
-    label.append('Gold', gold, treasury);
+    label.append('금화', gold, treasury);
     field.replaceChildren(legend, label);
     const chart = document.createElement('input'), chartLabel = document.createElement('label');
     const tiles = newChartTiles(state, owner, owner.id === human.id ? rival : human);
