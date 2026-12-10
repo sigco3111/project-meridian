@@ -1,77 +1,106 @@
-<div align="center">
+# 프로젝트 메리디안 (Project Meridian) — 한글판
 
-<img src="docs/readme-header.png?v=2.0.11" alt="Project Meridian" width="768" />
+> **비공식 한글화 포크입니다.** 원작은 **[Jdiller-86/project-meridian](https://github.com/Jdiller-86/project-meridian)** 입니다. 원작 저장소에는 라이선스 파일이 없습니다. 이 포크는 개인적인 번역·학습 목적의 비공식 한글판으로, 원작자에게 모든 권리가 있으며 원작자가 요청하면 공개를 중단하고 저장소를 내립니다. 게임 내 아트·음악은 AI로 생성된 에셋으로 알려져 있어 별도의 권리 관계가 명확하지 않습니다. 상업적 이용은 하지 마세요.
+>
+> 원작 영문 README: [README.en.md](README.en.md)
 
-Found cities, explore uncharted continents, research technologies across four eras, and lead your civilization to victory.
+**한글판 데모 (GitHub Pages): https://sigco3111.github.io/project-meridian/**
 
-<p>
-  <a href="https://project-meridian-11s.pages.dev"><img src="docs/readme-play-button.png" alt="Play in Browser" width="260" /></a>
-</p>
+원작 데모: https://project-meridian-11s.pages.dev
 
-</div>
+---
 
-## What is Project Meridian?
+## 프로젝트 메리디안이란?
 
-Project Meridian is a streamlined, classic-feeling 4X strategy game painted in a hand-inked storybook pen-and-wash style and designed to be finished in a sitting or two. Guide your nation from its first Settler in the Ancient Era through the Medieval, Industrial, and Modern eras — trading with neighbors, expanding your borders, and racing rival civilizations to one of four victories:
+프로젝트 메리디안은 손으로 그린 펜화 수채 스타일로 그려낸, 한두 번 앉아서 끝낼 수 있도록 설계된 간결한 고전 감성의 4X 전략 게임입니다. 고대 시대의 첫 정착민부터 중세, 산업, 현대 시대까지 문명을 이끌며, 이웃과 교역하고 국경을 넓히고 라이벌 문명과 네 가지 승리를 향해 경주합니다.
 
-- **Domination** — Conquer or flip all but two original capitals in a six-civ game (every capital with four or fewer civilizations). Ordinary towns do not block victory.
-- **Spaceflight** — Build the Apollo Program and four spaceship modules as late-era research unlocks them, launch from your original capital with Space Flight, and hold it until the ship arrives.
-- **Economic** — Amass 15,000 gold and construct the World Bank in your capital.
-- **Cultural** — Earn 16 cultural milestones through wonders, Great People and cultural achievements, and hold the United Nations.
+- **지배** — 6개 문명 게임에서 원래 수도를 두 개만 남기고 모두 정복하거나 귀순시키세요(문명이 4개 이하라면 모든 수도). 일반 마을은 승리를 막지 않습니다.
+- **우주 비행** — 후반 연구가 열리면 아폴로 계획과 네 개의 우주선 모듈을 건설하고, 우주 비행 기술로 원래 수도에서 발사한 뒤 우주선이 도착할 때까지 지키세요.
+- **경제** — 금 15,000을 모으고 수도에 세계 은행을 건설하세요.
+- **문화** — 불가사의, 위인, 문화 업적으로 문화 이정표 16개를 달성하고 국제 연합을 보유하세요.
 
-Play solo across eight difficulty levels and 10 handcrafted scenarios, or play with 2–6 friends via local **Hot Seat** or **Private Online Rooms**.
+8단계 난이도와 손으로 다듬은 시나리오 10개로 혼자 플레이하거나, 로컬 **핫시트**와 **비공개 온라인 방**으로 2~6명이 함께 플레이할 수 있습니다(온라인 방은 아래 '알려진 제약' 참고).
 
-## Screenshots
+## 스크린샷 (한글판 실제 화면)
+
+아래 화면은 모두 이 저장소의 한글판 GitHub Pages 빌드를 실제로 플레이하며 촬영했습니다.
 
 <table>
   <tr>
-    <td width="50%">
-      <img src="docs/readme-map.jpg?v=2.6.1" alt="World map and HUD" />
-    </td>
-    <td width="50%">
-      <img src="docs/readme-city.jpg?v=2.6.1" alt="City management screen" />
-    </td>
+    <td width="50%"><img src="docs/ko/01-start.png" alt="시작 화면" /></td>
+    <td width="50%"><img src="docs/ko/02-setup.png" alt="새 캠페인 설정" /></td>
   </tr>
   <tr>
-    <td width="50%">
-      <img src="docs/readme-tech.jpg?v=2.6.1" alt="Technology tree" />
-    </td>
-    <td width="50%">
-      <img src="docs/readme-victory.jpg?v=2.6.1" alt="Victory screen" />
-    </td>
+    <td width="50%"><img src="docs/ko/03-tutorial.png" alt="튜토리얼" /></td>
+    <td width="50%"><img src="docs/ko/04-game.png" alt="본게임 지도" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/ko/05-city-founded.png" alt="수도 건설" /></td>
+    <td width="50%"><img src="docs/ko/06-cities.png" alt="도시 개요" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/ko/07-research.png" alt="연구 선택" /></td>
+    <td width="50%"><img src="docs/ko/08-codex.png" alt="메리디안 대백과" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/ko/09-victory.png" alt="승리 화면" /></td>
+    <td width="50%"><img src="docs/ko/10-advisors.png" alt="대평의회 조언자" /></td>
   </tr>
 </table>
 
-## Play or Download
+## 플레이 방법
 
-Play right away at **[project-meridian-11s.pages.dev](https://project-meridian-11s.pages.dev)**, or grab an offline desktop build (soundtrack included) from the **[latest release](https://github.com/Jdiller-86/project-meridian/releases/latest)**:
+**첫 캠페인**을 고르면 정착민과 전사로 시작합니다. 정착민의 입지 조사를 읽고 수도를 세우세요. 전사는 첫 턴부터 탐험하거나 도시 곁을 지킬 수 있습니다. 지도에서 프로젝트를 선택하면 완료 시점을 볼 수 있고, **연구**를 열어 발견을 선택하세요. **전체 생산 목록**과 전체 기술 트리로 미리 계획을 세울 수 있습니다. 선택 사항인 **지도 둘러보기**가 조작법을 알려주고, `F1` 또는 `?`를 누르면 메리디안 대백과가 열립니다.
 
-| Platform | How to play |
-| :--- | :--- |
-| **Browser** | Open **[project-meridian-11s.pages.dev](https://project-meridian-11s.pages.dev)** — no install needed. |
-| **Windows** | Download the `.exe` from the **[latest release](https://github.com/Jdiller-86/project-meridian/releases/latest)** and run it. |
-| **Fedora** | Install the `.rpm` from the **[latest release](https://github.com/Jdiller-86/project-meridian/releases/latest)** and launch **Project Meridian** from Applications. |
-| **Other Linux** | Extract the `.tar.gz` from the **[latest release](https://github.com/Jdiller-86/project-meridian/releases/latest)** and run `project-meridian`. |
+오른쪽 아래 버튼이 다음에 할 일을 알려줍니다. **수도 정착**으로 정착민을 살피고, **연구 선택**이나 **생산 선택**으로 해당 패널을 열고, **명령 내리기**로 그림에 나온 유닛을 선택하세요. 명령이 끝나면 모래시계가 **턴 종료**로 바뀝니다. **명령** 수를 열면 목록에서 외교 제안, 멈춘 프로젝트, 교역 기회도 검토할 수 있고 **지금 턴 종료**도 가능합니다. 유닛 명령에서 **턴 넘기기**를 고르면 다음 턴까지 제자리에 둡니다. `N`으로 준비된 유닛을 순환하고 `Shift+Enter`로 일찍 턴을 끝낼 수 있습니다.
 
-Choose **First campaign** to start with a Settler and a Warrior. Read the Settler’s site survey and found your capital. Your Warrior can explore on turn one or stay nearby to guard the city. Select a project on the map to see when it will finish. Open **Research** to choose a discovery. The **Full production catalogue** and the full technology tree are available for planning ahead. The optional **Map tour** introduces the controls. Press `F1` or `?` to open the Meridian Codex.
+**조언자 → 승리 조언**을 열면 어떤 승리 경로가 제국에 맞는지, 왜 맞는지, 이번 턴에 무엇을 할 수 있는지 보여줍니다. 적이 전략 자원 공급을 끊으면 해당 도시를 선택해 매장지를 살피거나, 공급자에게 연락하거나, 프로젝트를 바꾸세요. 선전포고 목표는 평화 조항이 될 수 있습니다. 서명 전에 자원 약정이나 지명된 도시를 검토하세요.
 
-The bottom-right button shows what to do next. Use **Settle capital** to inspect your settler, **Choose research** or **Choose production** to open the relevant panel, and **Give orders** to select the pictured unit. Once your orders are clear, the hourglass reads **End Turn**. The **Orders** count opens the list, where you can also review diplomatic proposals, stalled projects and trade opportunities, or choose **End turn now**. Select **Skip turn** in a unit’s orders to leave it in place until next turn. Press **N** to cycle ready units or **Shift+Enter** to end early. Open **Cities** on the map to find idle workshops, stalled orders and upcoming payoffs. Select an entry to act in that city. From turn two, **Turn report** shows recent events and the projects closest to completion, including when you return to a save. If a rival launches a ship or starts the World Bank, select its deadline on the map to see how to intervene.
+## 게임 시스템
 
-Choose **Advisors → Victory counsel** to see which path fits your empire, why it fits, and what you can do this turn. Select the suggested discovery or city project to review it before giving an order. If an enemy cuts a strategic supply, select the affected city to inspect the deposit, contact a supplier, or change its project. A stated war aim can become a peace term. Review the resource commitment or named city before signing. Zoom out for a wider view of known cities, troops, and victory deadlines.
+- **시대 진행** — 고대, 중세, 산업, 현대의 네 시대. 문명마다 시대별 보너스가 다르며, 시대가 바뀌면 유닛·건물·정부 선택지가 넓어집니다.
+- **연구와 발견** — 기술과 시민 제도를 연구해 유닛, 건물, 불가사의, 정부를 해금합니다. 우호 마을과 유적에서 할인이나 과학 보너스를 얻을 수 있습니다.
+- **도시 경영** — 식량, 생산, 금, 과학, 문화 산출로 도시를 키우고, 곡물 창고·성벽·보루·법원·신전 같은 건물과 아폴로 계획·세계 은행·국제 연합 같은 불가사의를 건설합니다. 프로젝트(도시 계획)로 산출을 전환할 수 있습니다.
+- **전략 자원과 교역** — 말, 철, 석탄 같은 전략 자원을 확보해 상급 유닛을 생산하고, 교역로로 금과 자원을 주고받습니다. 공급 협정과 금고 관리가 후반 승부를 가릅니다.
+- **외교** — 사절단, 공급 협정, 동맹, 선전포고와 평화 협상. 선전포고 목표를 평화 조항으로 바꿀 수 있고, 라이벌의 승리 마감(우주선 발사, 세계 은행 착공)에 개입할 수 있습니다.
+- **전투** — 정착민, 전사, 정찰병, 궁수, 기마병, 검사, 창병, 기사, 투석기, 카라벨선, 머스킷병, 대포, 석궁병, 프리깃함, 기병, 개틀링포, 소총병, 순양함, 수송선, 보병, 전차, 야포, 항공기까지 시대를 따라 무장이 바뀝니다. 베테랑 계급, 방어 태세, 함재 수송, 야만인 야영지와 약탈자가 전장을 만듭니다.
+- **문화와 위인** — 문화 이정표 16개가 문화 승리의 길입니다. 불가사의, 위인, 도시 문화가 이정표를 쌓습니다.
+- **조언자와 대평의회** — 군사, 과학, 교역, 외교, 민심 다섯 조언자가 상황에 맞는 조언을 건네고, 대평의회가 승리 조언과 경고를 모아 보여줍니다.
+- **메리디안 대백과** — 게임 규칙, 유닛, 건물, 기술, 지형과 자원, 문명을 망라한 게임 내 백과사전(`F1`). 각 항목은 관련 항목으로 서로 연결됩니다.
+- **난이도와 시나리오** — 8단계 난이도와 손으로 만든 시나리오 10개. 시나리오는 전용 승리 조건과 달력을 가집니다.
+- **저장과 기록** — 브라우저에 캠페인이 자동 저장되고, 사건 기록과 턴 보고서로 지난 사건을 되짚을 수 있습니다.
 
-When your empire reaches a major milestone, look for a small mark on **Advisors** or, on a phone, **Turn report**. You can keep giving orders. Open either to read what happened. A rival’s spaceship arrival or World Bank deadline stays on the map while you can still intervene.
+## 기술 스택과 구조
 
-Play the [turn-63 Iron Blockade campaign](docs/verification/iron-blockade/README.md) to try a negotiated peace, relieve an occupied mine or change a city’s production.
+- **모노레포(pnpm 워크스페이스)** — `apps/web`(웹 앱), `packages/` 아래 콘텐츠·규칙·시뮬레이션 코어 패키지로 구성됩니다.
+- **게임 엔진** — TypeScript 시뮬레이션 코어가 턴 진행, 전투, AI 문명, 승리 판정을 처리합니다. Zod 스키마가 저장 데이터와 상태를 검증합니다.
+- **렌더링** — 등각(isometric) 지도는 Three.js/WebGL로 그리고, UI는 바닐라 DOM으로 구성됩니다. 아트는 손으로 그린 펜화 수채 스타일의 프레임 이미지입니다.
+- **오프라인/PWA** — 서비스 워커가 애셋을 캐시해 설치 후 오프라인에서도 플레이할 수 있습니다(브라우저 빌드). 데스크톱 빌드(Windows `.exe`, Fedora `.rpm`, 기타 Linux `.tar.gz`)는 원작 릴리스에서 배포합니다.
+- **멀티플레이** — Cloudflare Workers 기반 비공개 방( rooms 워커)과 핫시트를 지원합니다.
+- **빌드** — Vite. GitHub Pages용 하위 경로 빌드는 `pnpm build:pages`(이 포크에서 추가)가 `--base=/project-meridian/`로 빌드한 뒤 `scripts/pages-base.mjs`가 번들·매니페스트의 루트 절대 경로를 하위 경로로 고칩니다.
 
-To try the council in a running campaign, download the turn-80 Rome save and choose **Load game → Import file**. Read the turn report and decide which city needs your attention before ending the turn. [Download the campaign](https://github.com/Jdiller-86/project-meridian/raw/refs/tags/v1.90.0/docs/verification/strategic-council/rome-antium-frontier-turn-80.meridian.json)
+### 로컬에서 실행
 
-## Run from Source
-
-```sh
+```bash
 pnpm install
-pnpm dev              # Local dev server
-pnpm -r test          # Run tests
-pnpm -r build         # Production web build
+pnpm dev          # 개발 서버
+pnpm --filter @meridian/web build:pages   # GitHub Pages용 빌드 (dist/)
 ```
 
-For architecture and design notes, see [DESIGN.md](DESIGN.md) and the docs in [`docs/`](docs/).
+### 한글화 방식
+
+- 원본 저장소의 파일 구조, 리소스 ID, 코드의 열거값·조회 키(난이도명, 기술 ID 등)는 모두 영어 원문 그대로 유지하고, **화면에 보이는 표시층만 한국어로 번역**했습니다. 예: 시대 키 `Ancient`는 그대로 두고 표시 시 `고대`로 변환합니다.
+- UI 문자열, 콘텐츠 JSON(문명·기술·유닛·건물 설명), 조언자 문구, 튜토리얼, 대백과 본문까지 전부 한국어입니다.
+- 폰트는 **Noto Sans KR / Noto Serif KR**(fontsource)을 적용했고, 캔버스 렌더러의 폰트 목록과 문서 폰트 프리로드도 함께 조정했습니다.
+- 원작 크레딧은 모든 화면과 이 README에 유지했습니다.
+
+### 알려진 제약
+
+- **멀티플레이 방**은 원작자가 호스팅하는 워커(`project-meridian-11s.pages.dev`)를 바라봅니다. 이 포크에서는 방 생성·참가가 동작하지 않을 수 있고, 캠페인 보고서 전송도 실패합니다. 핫시트와 싱글 플레이는 정상입니다.
+- **웹 UI 단위 테스트**는 영어 문자열을 단언하도록 작성되어 있어, 한글화된 빌드에서는 문자열 단언이 실패합니다(게임 동작에는 영향 없음).
+- 게임 내 아트·음악은 AI로 생성된 에셋이라 원작 README 기준으로도 권리 관계가 명확하지 않습니다.
+
+## 크레딧
+
+- 원작: **Project Meridian** by [Jdiller-86](https://github.com/Jdiller-86) — https://github.com/Jdiller-86/project-meridian
+- 한글화: 이 저장소(sigco3111/project-meridian)의 비공식 번역 포크. 원작자의 요청이 있으면 즉시 내립니다.
